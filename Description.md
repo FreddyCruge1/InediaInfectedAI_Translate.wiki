@@ -59,7 +59,7 @@
 
 Если вы получили это сообщение об ошибке, это означает, что вам необходимо проверить файл конфигурации на наличие ошибок.
 
-Сначала проверьте содержимое файла конфигурации, используя : [JSON validator](https://jsonlint.com/). Просто скопируйте содержимое файла, вставьте его в текстовую область и нажмите кнопку «Проверить JSON», валидатор выдаст ошибки, если они есть.
+Сначала проверьте содержимое файла конфигурации, используя : [JSON validator](https://jsonlint.com/). Просто скопируйте содержимое файла, вставьте его в текстовую область и нажмите кнопку "Проверить JSON", валидатор выдаст ошибки, если они есть.
 
 Также обязательно проверьте отчет о сбое сервера, так как онлайн-валидатор не может обнаружить ошибки несоответствия типов параметров:
 
@@ -191,9 +191,9 @@
     }
 
 
-An exact class name takes precedence over a base class, while a base class takes precedence over a group, and a group takes precedence over "all".
+Точное имя класса имеет приоритет над базовым классом, базовый класс имеет приоритет над группой, а группа имеет приоритет над "все".
 
-You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
+Более подробную информацию о группах можно найти в описании параметра [Zombies.Groups](Description#zombiesgroups).
 
 Некоторые параметры, ⚠ **это указано в их описании** ⚠, также можно настроить для животных или выживших. При настройке параметра для выживших используется специальный класс SurvivorBase. Если в описании параметра не указано, к каким существам он применяется, он ⚠ **работает только для зараженных и не распространяется на выживших или животных** ⚠.
 
@@ -201,11 +201,11 @@ You can find more detailed information about the groups in the description of pa
 
 ### Zombies.Groups
 
-This parameter represents a global list of groups and is not configured individually for each creature.
+Этот параметр представляет собой глобальный список групп и не настраивается индивидуально для каждого существа.
 
-The parameter contains creature groups that can be used in configuration options instead of specifying the exact class of the creature.
+Параметр содержит группы существ, которые можно использовать в параметрах конфигурации вместо указания точного класса существа.
 
-By default, the following groups are created for infected:
+По умолчанию для зараженных создаются следующие группы:
 * city
 * villagers
 * industrial
@@ -218,7 +218,7 @@ By default, the following groups are created for infected:
 * fishermen
 * priests
 
-Special groups have also been created for infected, allowing for quick configuration of protection and damage by associating the infected or their group with one of these groups:
+Для зараженных также были созданы специальные группы, позволяющие быстро настроить защиту и повреждения, связав зараженного или его группу с одной из этих групп:
 * lowstr
 * lowdef
 * mediumstr
@@ -226,42 +226,42 @@ Special groups have also been created for infected, allowing for quick configura
 * highstr
 * highdef
 
-Following groups were created for animals:
+Для животных были созданы следующие группы:
 * bears
 * wolves
 
-**All groups support nesting**
+**Все группы поддерживают вложенность**
 
-That is, for example, we can add groups "police" and "military" inside the "highstr" group. After that, all settings configured for the "highstr" group will also apply to the "police" and "military" groups.
-The maximum allowed nesting is 10. If exceeded, the game's crash log will display a corresponding warning about the recursion depth. This is done to prevent situations where groups loop back on themselves, for example, if in the above example, the "highstr" group is added inside the "police" group, these two groups will loop back on themselves, resulting in a crash log message with the name of the group where the looping occurred.
+То есть, например, мы можем добавить группы "police" и "military" внутри группы "highstr". После этого все настройки, настроенные для группы "highstr", будут также применяться к группам "police" и "military".
+Максимально допустимое вложение — 10. При превышении в журнале сбоев игры будет отображено соответствующее предупреждение о глубине рекурсии. Это сделано для предотвращения ситуаций, когда группы зацикливаются сами на себя, например, если в приведенном выше примере группа "highstr" добавляется внутри группы "police", эти две группы будут зацикливаться на себе, что приведет к созданию журнала сбоев. сообщение с именем группы, в которой произошло зацикливание.
 
-**One infected in multiple groups**
+**Один зараженный в нескольких группах**
 
-If an infected belongs to multiple groups, and these groups are used in the same configuration parameter, the multiplier of the first encountered group will be selected. Currently, there is no implemented priority between groups, and due to the peculiarities of the JSON parser's operation, the priority is independent of the sequence, thus, a completely random group may be selected.
+Если зараженный принадлежит к нескольким группам, и эти группы используются в одном параметре конфигурации, будет выбран множитель первой встреченной группы. На данный момент не реализован приоритет между группами, а из-за особенностей работы парсера JSON приоритет не зависит от последовательности, таким образом, может быть выбрана совершенно случайная группа.
 
-Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the exact or base class of that zombie, as the exact or base class takes precedence over the group.
+Следовательно, если зомби принадлежит к нескольким группам, оптимальным решением было бы указать множитель для точного или базового класса этого зомби, поскольку точный или базовый класс имеет приоритет над группой.
 
-**The default content of the groups**
+**Содержимое групп по умолчанию**
 
-The contents of the groups can be viewed in the [default configuration file](Default-configuration-file). You can modify or add your own groups in your configuration file.
+Содержимое групп можно посмотреть в [default configuration file](Default-configuration-file). Вы можете изменить или добавить свои собственные группы в файл конфигурации..
 
-Classes within groups are not case-sensitive, and base classes are also supported.
+Классы внутри групп не чувствительны к регистру, также поддерживаются базовые классы..
 
 ***
 
 ### Zombies.CustomIrritants
 
-This parameter represents a global list of custom irritants and is not configured individually for each infected. To customize the infected's reaction to these irritants, there are parameter [Zombies.ReactCustomIrritants](#zombiesreactcustomirritants).
+Этот параметр представляет собой глобальный список пользовательских раздражителей и не настраивается индивидуально для каждого зараженного. Для настройки реакции зараженного на эти раздражители существуют параметры [Zombies.ReactCustomIrritants](#zombiesreactcustomirritants).
 
 Here you can define a list of custom zombie irritant items.
 
-You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod objects that inherit from them here. The reaction to vanilla irritants is adjusted by  parameters _Zombies.React#IRRITANT#_ and _Zombies.ReactAndDestroy#IRRITANT#_. The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
+Здесь нельзя указать ванильные раздражители (фонарики, химический свет и т. д.) и наследуемые от них объекты мода. Реакция на ванильные раздражители регулируется параметрами _Zombies.React#IRRITANT#_ и _Zombies.ReactAndDestroy#IRRITANT#_. Радиусы ванильных раздражителей фиксированы и на данный момент на них нельзя повлиять. Информацию о радиусах ванильных раздражителей можно найти [здесь](Description#more-information-about-zombiesreactirritant-parameters).
 
-Now, about custom irritants...
+Теперь о индивидуальных раздражителях...
 
-A mandatory condition is that the custom irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it). If your item does not meet these conditions, the custom irritants functionality will not work for it. In this case, the only way to make your item or trigger work is to call a special static method of this mod in your scripts, which allows switching infected in a specific area to search mode. For more details, see [here](FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts).
+Обязательным условием является то, что пользовательский элемент раздражителя должен быть потомком "ItemBase". класс, и он должен работать через "ComponentEnergyManager". (все ванильные предметы, которые можно включать и выключать, работают через него). Если ваш товар не соответствует этим условиям, функция пользовательских раздражителей не будет работать для него. В этом случае единственный способ заставить ваш предмет или триггер работать - вызвать в своих скриптах специальный статический метод этого мода, позволяющий переключить зараженную в определенной области область в режим поиска. Более подробную информацию см. [здесь](FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts).
 
-If your item meets the conditions above, let's look at adding a custom irritant using matches and candles from the "SimpleMatch" modification as an example:
+Если ваш предмет соответствует вышеуказанным условиям, давайте рассмотрим возможность добавления пользовательского раздражителя с помощью спичек и свечей из "SimpleMatch". модификация в качестве примера:
 
     "Zombies": {
         ...
@@ -295,30 +295,30 @@ If your item meets the conditions above, let's look at adding a custom irritant 
         ...
     }
 
-Where:
+Где:
 * "_matches, othercustomirritantname_"
-    * The irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
+    * Название раздражителя, оно должно быть уникальным среди других раздражителей. С его помощью можно настроить реакцию на раздражитель для определенного типа зомби.
 * "_Classes_"
-    * Item classes related to this irritant, for which the irritant's radius and priority settings will apply. You can specify not only the exact irritant class name but also the name of the base class from which it inherits. The class name is not case-sensitive.
+    * Классы предметов, связанные с этим раздражителем, для которых применяются настройки радиуса и приоритета раздражителя. Вы можете указать не только точное имя класса раздражителя, но и имя базового класса, от которого он наследуется. Имя класса не чувствительно к регистру.
 * "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_"
-    * The radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
+    * Радиус действия ирританта в различных условиях (днем, ночью, в помещении или на открытом воздухе).
 * "_Type_"
-    * An integer, type of irritant. "0" - visual irritant, "1" - noise irritant.
-    * The type of irritant determines whether certain features will affect the radius of irritation. For example, noise irritants can be heard worse when it is raining. Also, the type of irritant affects the mechanics of the _Zombies.ReactBehind*Multiplier_ multipliers.
+    * Целое число, тип раздражителя. "0" - Зрительный раздражитель, "1" - шумовой раздражитель.
+    * Тип раздражителя определяет, будут ли определенные характеристики влиять на радиус раздражения. Например, шумовые раздражители хуже слышны во время дождя. Кроме того, тип раздражителя влияет на механику множителей _Zombies.ReactBehind*Multiplier_.
 * "_Priority_"
-    * An integer, the irritant's priority.
-    * The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
+    * Целое число, приоритет раздражителя.
+    * Чем выше номер, тем выше приоритет этого раздражителя для зомби по сравнению с другими раздражителями. Это означает, что если зомби находится в зоне действия нескольких раздражителей, он предпочтет раздражитель с наивысшим приоритетом. Если приоритеты равны, зомби будет следовать за тем раздражителем, на который он среагировал первым.
 
-By default, vanilla irritants in the game have the following priorities:
+По умолчанию ванильные раздражители в игре имеют следующие приоритеты:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps/Voice/Falls/Symptoms, Zombie Scream - **777**;
 * Fireplace, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds, Hard Mining - **4**;
 * Roadflare, Torch/Broom, Portable Gas Lamp, Smoke Grenade, Light Mining, Building, Saw Planks - **3**;
 * Flashlights, Kitchen Timer, Alarm Clock - **2**;
 * Chemlight, Bodyfall, Bodyfall Backstab - **1**;
 
-The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
+Параметры _LightInHouseMultiplier_ и _SoundInHouseMultiplier_ не влияют на пользовательские раздражители, этот эффект настраивается в самом раздражителе (_RadiusOutdoor*_, _RadiusIndoor*_).
 
-Configuring the reaction of a specific type of zombie to custom irritants can be done in the _Zombies.ReactCustomIrritants_ parameter.
+Настроить реакцию определенного типа зомби на пользовательские раздражители можно в параметре _Zombies.ReactCustomIrritants_.
 
 ***
 
