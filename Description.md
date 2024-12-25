@@ -49,95 +49,95 @@ Other features:
 * Животные могут умереть от потери крови;
 * Животные могут получить дебафф скорости передвижения при повреждении ног;
 
-# Configuration file
+# Файл конфигурации
 
-The configuration file is available here (created after server starts):
+Файл конфигурации доступен здесь (создается после запуска сервера):
 
     %DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json
 
-If an error is present in the configuration file, upon entering the game, the administrator will be issued a corresponding message, and the default configuration file will be used. However, to receive this message, it is necessary to add your SteamID to the admin config file (how to do this read [here](#admin-privileges-and-commands)). Also, administrators have access to the **\ireload** command (entered in the game chat), allowing them to reload the mod configuration without restarting the server.
+Если в файле конфигурации присутствует ошибка, то при входе в игру администратору будет выдано соответствующее сообщение и будет использован файл конфигурации по умолчанию. Однако, чтобы получить это сообщение, необходимо добавить свой SteamID в файл конфигурации администратора. (как это сделать читай [here](#admin-privileges-and-commands)). Также администраторы имеют доступ к **\ireload** команда (вводится в игровой чат), позволяя им перезагрузить конфигурацию мода без перезапуска сервера.
 
-If you have received this error message, it means you need to check your configuration file for errors.
+Если вы получили это сообщение об ошибке, это означает, что вам необходимо проверить файл конфигурации на наличие ошибок.
 
-First, check content of the config file using : [JSON validator](https://jsonlint.com/). Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+Сначала проверьте содержимое файла конфигурации, используя : [JSON validator](https://jsonlint.com/). Просто скопируйте содержимое файла, вставьте его в текстовую область и нажмите кнопку «Проверить JSON», валидатор выдаст ошибки, если они есть.
 
-Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
+Также обязательно проверьте отчет о сбое сервера, так как онлайн-валидатор не может обнаружить ошибки несоответствия типов параметров:
 
     %DayZserverDir%/profiles/crash_*.log
 
-#### Updating the configuration file
+#### Обновление файла конфигурации
 
-You don't need to update the configuration after the modification update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs.
+Вам не нужно обновлять конфигурацию после обновления модификации. Если некоторые параметры отсутствуют, будут использоваться значения по умолчанию. Добавлять новые параметры следует только в том случае, если вы хотите изменить значение по умолчанию, если оно не соответствует вашим потребностям.
 
-You can always check the default configuration file [here](Default-configuration-file). This file is updated after each modification update.
+Вы всегда можете проверить файл конфигурации по умолчанию [здесь](Default-configuration-file). Этот файл обновляется после каждого обновления модификации.
 
-Additionally, there is a parameter _SaveConfigAfterInit_ that allows automatic addition of new parameters to the file after the update.
+Кроме того, есть параметр _SaveConfigAfterInit_, который позволяет автоматически добавлять новые параметры в файл после обновления.
 
-I believe that auto-editing your configuration file after an update is a bad practice, so you should enable this feature yourself, but please read the description carefully:
+Я считаю, что автоматическое редактирование конфигурационного файла после обновления - плохая практика, поэтому вы должны включить эту функцию самостоятельно, но, пожалуйста, внимательно прочитайте описание:
 
 [SaveConfigAfterInit](#saveconfigafterinit)
 
-# Admin privileges and commands
+# Привилегии и команды администратора
 
-To access admin commands and functions, you need to add your SteamID to the administrators configuration file. This file will be created upon the server's first launch:
+Чтобы получить доступ к командам и функциям администратора, необходимо добавить свой SteamID в файл конфигурации администратора. Этот файл будет создан при первом запуске сервера:
 
     %DayZserverDir%/profiles/Inedia/InediaAdminsConfig.json
 
-⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
+⚠️ Важно, чтобы SteamID был строкой, иначе файл конфигурации будет полностью проигнорирован.
 
-✅ Correct:
+✅ Правильно:
 
     {
         "AdminsSteamIds": ["77777777777777777", "78888888888888888"]
     }
 
-❌ Incorrect:
+❌ Неправильно:
 
     {
         "AdminsSteamIds": [77777777777777777, 78888888888888888]
     }
 
-After adding your SteamID, you will become an administrator, and if there are any errors in the configuration file, you will receive a notification about them in the game chat when joining the server as an administrator.
+После добавления вашего SteamID вы станете администратором, и если в файле конфигурации есть какие-либо ошибки, вы получите уведомление о них в игровом чате, когда присоединитесь к серверу в качестве администратора.
 
-Also after adding the SteamID, the following testing commands (entered in the game chat) become available for this player:
-* **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat. Please note that the configs for creatures are reloaded only for living beings;
-* **\idmgdebug** - The command enables the damage debugging mode for incoming damage to infected/animals/players. When activated, administrators will receive chat messages with information about the damage received by the infected or players (source class, ammo, target class, damage zone, damage, shock damage, remaining HP);
-* **\iirrdebug** - The command enables the output of debug messages about various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected;
-* **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player. There is also a command \ifgm, which activates invisibility, invincibility, infinite ammo, and automatic equipment repair (the command only enables all these features, they will have to be disabled individually);
-* **\iheal [playerName|playerSteamID]** - Heals the current or specified player, including this mod's specialized debuffs. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\irep [playerName|playerSteamID]** - Repairs all equipment of the current or specified player to pristine condition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\ieq [playerName|playerSteamID]** - Removes all equipment of the current or specified player and replaces it with test equipment. If [playerName|playerSteamID] is not specified, the command will be executed for the current player. There are also other equipment setups **\ieq2 \ieq3 \ieq4 \ieq5** for testing suppressed shots, submachine gun, shotgun, crossbow, and testing heavy defence or heavy load;
-* **\iammo [playerName|playerSteamID]** - Activates unlimited ammo mode and also fills the current weapon in the player's hands with ammunition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\iday**, **\inight** - Activates day or night on the server (for quick testing of light irritants);
-* **\irain \<0...100\>** - The command sets the rain intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
-* **\isnow \<0...100\>** - The command sets the snowfall intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
-* **\iwind \<0...20\>** - The command sets the wind speed in m/s, or disables it if set to "0". The wind direction is set according to the player's view. Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
-* **\icar** - The command spawns a car ("Hatchback_02_Blue") in the direction the player is looking, 3 meters away from them;
-* **\izmb [distance] [amount]** - The command removes all infected within a 1-kilometer radius around the player and spawns [amount] random low STR/DEF infected in the direction the player is looking, [distance] meters away from them.
-    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
-* **\izmbm [distance] [amount]** - Similar to the \izmb command, but spawns only medic zombies (medium STR/DEF).
-* **\izmbs [distance] [amount]** - Similar to the \izmb command, but spawns only military zombies (high STR/DEF).
-* **\iplayer [distance] [armor] [reversepain]** - The command removes all test players within a 1-kilometer radius around the player and spawns one test player in the direction the player is looking, [distance] meters away from them.
-    * The [armor] parameter takes two values, "0" or "1". If set to "0", a test player will spawn without armor, otherwise, they will spawn with armor.
-    * The [reversepain] parameter also takes two values, "0" or "1". If set to 1, the spawned test player will have activated reverse pain damage against whoever inflicts damage upon them, if set to "0", such reverse damage will be disabled.
-    * The parameters [distance], [armor], [reversepain] optional, if not specified, a [distance] = 10, [armor] = 1 and [reversepain] = 1 will be used;
-* **\iwolf [distance] [amount]** - The command removes all wolves within a 1-kilometer radius around the player and spawns [amount] wolves in the direction the player is looking, [distance] meters away from them.
-    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
-* **\ibear [distance] [amount]** - The command removes all bears within a 1-kilometer radius around the player and spawns [amount] bears in the direction the player is looking, [distance] meters away from them.
-    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
-* **\ideer [distance] [amount]** - The command removes all deers within a 1-kilometer radius around the player and spawns [amount] deers in the direction the player is looking, [distance] meters away from them.
-    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
-* **\iclear [radius]** - Removes all zombies, animals, test players, items and vehicles within a radius of [radius] meters around the player.
-    * The [radius] parameter is optional, if not specified, a value of 500 meters will be used.
+Также после добавления SteamID для этого игрока становятся доступны следующие команды тестирования (вводимые в игровой чат):
+* **\ireload** - С помощью этой команды вы можете перезагрузить файл конфигурации игры (InediaInfectedAIConfig.json) без перезапуска сервера. То есть после внесения изменений в конфигурационный файл перезапускать сервер не нужно, достаточно выполнить эту команду. Если после перезагрузки в файле конфигурации будут обнаружены ошибки, будет использован файл конфигурации по умолчанию, а во внутриигровом чате появится соответствующее предупреждение. Обратите внимание, что конфиги для существ перезагружаются только для живых существ;
+* **\idmgdebug** - Команда включает режим отладки урона для входящего урона по зараженным/животным/игрокам. При активации администраторы будут получать сообщения в чате с информацией об уроне, полученном зараженным или игроками (класс источника, боеприпасы, класс цели, зона урона, урон, шоковый урон, оставшееся HP).;
+* **\iirrdebug** - Команда позволяет выводить отладочные сообщения о различных раздражителях Inedia, влияющих на активацию режима поиска зараженных (имя раздражителя, тип раздражителя, радиус раздражения и т.д.). Обратите внимание, что команда показывает фиксированный радиус действия раздражителя, не учитывая чувствительность зараженного, которая настраивается индивидуально для каждого зараженного;
+* **\ihide [playerName|playerSteamID]** - Активирует/деактивирует режим скрытия для текущего или указанного игрока. Это означает, что существа перестанут видеть игрока, а зараженные перестанут реагировать на раздражители игрока, такие как запахи, шаги, выстрелы, свет и т. д. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока;
+* **\igm [playerName|playerSteamID]** - Активирует/деактивирует режим бога (неуязвимости) для текущего или указанного игрока. Это значит, что существа перестанут наносить урон игроку, но будут реагировать на него как обычно. Кроме того, эта команда отключает любые другие повреждения, например, от падений, столкновений, взрывов и т.д. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока. Также есть команда \ifgm, которая активирует невидимость, неуязвимость, бесконечные патроны и автоматический ремонт снаряжения (команда только включает все эти функции, их придется отключать по отдельности).;
+* **\iheal [playerName|playerSteamID]** - Лечит текущего или указанного игрока, включая специализированные дебаффы этого мода.. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока;
+* **\irep [playerName|playerSteamID]** - Ремонтирует все снаряжение текущего или указанного игрока до первозданного состояния. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока;
+* **\ieq [playerName|playerSteamID]** - Удаляет все снаряжение текущего или указанного игрока и заменяет его тестовым снаряжением. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока. Есть и другие установки **\ieq2 \ieq3 \ieq4 \ieq5** для тестирования стрельбы с подавлением, пистолета-пулемета, дробовика, арбалета, а также для тестирования тяжелой защиты или тяжелого груза;
+* **\iammo [playerName|playerSteamID]** - Активирует режим неограниченных патронов, а также заполняет боеприпасами текущее оружие в руках игрока. Если [playerName|playerSteamID] не указан, команда будет выполнена для текущего игрока;
+* **\iday**, **\inight** - Активируется днем или ночью на сервере (для быстрого тестирования световых раздражителей);
+* **\irain \<0...100\>** - Команда устанавливает интенсивность дождя в процентах или отключает ее, если установлено значение "0". Имейте в виду, что в целях тестирования эта команда фиксирует погоду и не позволяет ей меняться в течение 10 часов или до следующего перезапуска сервера;
+* **\isnow \<0...100\>** - Команда устанавливает интенсивность снегопада в процентах или отключает ее, если установлено значение "0". Имейте в виду, что в целях тестирования эта команда фиксирует погоду и не позволяет ей меняться в течение 10 часов или до следующего перезапуска сервера;
+* **\iwind \<0...20\>** - Команда задает скорость ветра в м/с или отключает ее, если установлено значение "0". Направление ветра устанавливается в зависимости от вида игрока. Имейте в виду, что в целях тестирования эта команда фиксирует погоду и не позволяет ей меняться в течение 10 часов или до следующего перезапуска сервера;
+* **\icar** - Команда порождает автомобиль ("Hatchback_02_Blue") в том направлении, куда смотрит игрок, в 3 метрах от него;
+* **\izmb [расстояние] [количество]** - Команда удаляет всех зараженных в радиусе 1 км вокруг игрока и порождает [количество] случайных зараженных с низким STR/DEF в направлении, куда смотрит игрок, на расстоянии [расстояние] метров от них.
+    * Параметры [расстояние] и [количество] являются необязательными, если они не указаны, то будет использоваться [расстояние] = 10 и [количество] = ;
+* **\izmbm [расстояние] [количество]** - Аналогично команде \izmb, но порождает только зомби-медиков (средний STR/DEF).
+* **\izmbs [расстояние] [количество]** - Аналогично команде \izmb, но порождает только военных зомби (с высоким STR/DEF).
+* **\iplayer [расстояние] [защита] [обратныйурон]** - Команда удаляет всех тестовых игроков в радиусе 1 км вокруг игрока и порождает одного тестового игрока в направлении, куда смотрит игрок, на расстоянии [расстояние] метров от него.
+    * Параметр [защита] принимает два значения: "0" или "1". Если установлено значение "0", тестовый игрок будет появляться без брони, в противном случае он будет появляться с броней.
+    * Параметр [обратныйурон] также принимает два значения: "0" или "1". Если установлено значение 1, то порожденный тестовый игрок будет активировать обратный болевой урон против того, кто наносит ему урон, если установлено значение "0", то такой обратный урон будет отключен.
+    * Параметры [расстояние], [защита], [обратныйурон] необязательны, если они не указаны, то будет использоваться [расстояние] = 10, [броня] = 1 и [обратныйурон] = 1;
+* **\iwolf [расстояние] [количество]** - Команда удаляет всех волков в радиусе 1 км вокруг игрока и порождает [количество] волков в том направлении, куда смотрит игрок, на расстоянии [расстояние] метров от него.
+    * Параметры [расстояние] и [количество] являются необязательными, если они не указаны, то будет использоваться [расстояние] = 10 и [количество] = 1 метр;
+* **\ibear [расстояние] [количество]** - Команда удаляет всех медведей в радиусе 1 км вокруг игрока и порождает [количество] медведей в том направлении, куда смотрит игрок, на расстоянии [расстояние] метров от него.
+    * Параметры [расстояние] и [количество] являются необязательными, если они не указаны, то будет использоваться [расстояние] = 10 и [количество] = 1 метр;
+* **\ideer [расстояние] [количество]** - Команда удаляет всех оленей в радиусе 1 км вокруг игрока и порождает [количество] оленей в том направлении, куда смотрит игрок, на расстоянии [расстояние] метров от него.
+    * Параметры [расстояние] и [количество] являются необязательными, если они не указаны, то будет использоваться [расстояние] = 10 и [количество] = 1 метр;
+* **\iclear [радус]** - Удаляет всех зомби, животных, подопытных игроков, предметы и транспортные средства в радиусе [радус] метров вокруг игрока.
+    * Параметр [радус] является необязательным, если он не указан, будет использоваться значение 500 метров.
 
-# Configuration options
+# Параметры конфигурации
 
-⚠ **ANY** ⚠ _Zombies.*_ configuration parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be set for a specific class, for a base class, for a group, or for all zombies on the server.
+⚠ **ANY** ⚠ _Zombies.*_ параметр конфигурации (за исключением списков конфигурации _Zombies.Groups_, _Zombies.CustomIrritants_ и _Zombies.ThrowingProjectiles_) может быть установлен для определенного класса, для базового класса, для группы или для всех зомби на сервере.
 
-Class names of zombies are not case-sensitive.
+Имена классов зомби не чувствительны к регистру.
 
-For example, this is how you can set resistance to toxic zones only for NBC zombies:
+Например, так можно задать сопротивление токсичным зонам только для зомби NBC:
 
     "Zombies": {
         ...
@@ -149,14 +149,14 @@ For example, this is how you can set resistance to toxic zones only for NBC zomb
         ...
     }
 
-In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
+В этом случае зомби NBC будут иметь иммунитет к токсичным зонам, а все остальные зомби - нет.
 
-"all" - means that this value will be applied to all zombies on the server if a separate value is not configured for them, "all" is a sort of default value applied to creatures that don't have their own settings,
-"all" is always present, even if you delete "all" in the config, the mod will set it to the default value hardcoded in the code.
+"all" - означает, что это значение будет применяться ко всем зомби на сервере, если для них не настроено отдельное значение, "all" это своего рода значение по умолчанию, применяемое к существам, у которых нет собственных настроек,
+"all" всегда присутствует, даже если вы удалите "все". в конфиге, мод установит значение по умолчанию, жестко заданное в коде.
 
-You can also set parameter for specific group of zombies (уou can read more about the groups in the description of the [Zombies.Groups](Description#zombiesgroups) parameter).
+Вы также можете задать параметр для определенной группы зомби (подробнее о группах вы можете прочитать в описании параметра [Zombies.Groups](Description#zombiesgroups)).
 
-For example, this is how you can give all military zombies immunity to toxic zones:
+Например, так можно дать всем военным зомби иммунитет к токсичным зонам:
 
     "Zombies": {
         ...
@@ -167,7 +167,7 @@ For example, this is how you can give all military zombies immunity to toxic zon
         ...
     }
 
-Or, for example, in chase mode, we'll limit the speed of all zombies to walking, while fast-running zombies (will specify their base classes) will jog:
+Или, например, в режиме погони мы ограничим скорость всех зомби ходьбой, а быстро бегающие зомби (укажем их базовые классы) будут бегать трусцой:
 
     "Zombies": {
         ...
