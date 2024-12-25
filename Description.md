@@ -179,7 +179,7 @@
         ...
     }
 
-There are also base classes that allow you to set values for any type of creature (ZombieBase, AnimalBase, SurvivorBase). For example, this is how you can disable weapon knocking for players for all zombies while keeping this ability for other creatures:
+Также существуют базовые классы, которые позволяют задавать значения для любого типа существ (ZombieBase, AnimalBase, SurvivorBase). Например, вот как можно отключить сбивание оружия для игроков для всех зомби, сохранив при этом эту способность для других существ:
 
     "Zombies": {
         ...
@@ -195,7 +195,7 @@ An exact class name takes precedence over a base class, while a base class takes
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
-Some parameters, ⚠ **this is indicated in their description** ⚠, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it ⚠ **works only for infected and does not apply to survivors or animals** ⚠.
+Некоторые параметры, ⚠ **это указано в их описании** ⚠, также можно настроить для животных или выживших. При настройке параметра для выживших используется специальный класс SurvivorBase. Если в описании параметра не указано, к каким существам он применяется, он ⚠ **работает только для зараженных и не распространяется на выживших или животных** ⚠.
 
 ***
 
