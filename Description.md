@@ -253,7 +253,7 @@
 
 Этот параметр представляет собой глобальный список пользовательских раздражителей и не настраивается индивидуально для каждого зараженного. Для настройки реакции зараженного на эти раздражители существуют параметры [Zombies.ReactCustomIrritants](#zombiesreactcustomirritants).
 
-Here you can define a list of custom zombie irritant items.
+Здесь вы можете определить список пользовательских предметов, раздражающих зомби.
 
 Здесь нельзя указать ванильные раздражители (фонарики, химический свет и т. д.) и наследуемые от них объекты мода. Реакция на ванильные раздражители регулируется параметрами _Zombies.React#IRRITANT#_ и _Zombies.ReactAndDestroy#IRRITANT#_. Радиусы ванильных раздражителей фиксированы и на данный момент на них нельзя повлиять. Информацию о радиусах ванильных раздражителей можно найти [здесь](Description#more-information-about-zombiesreactirritant-parameters).
 
@@ -324,11 +324,11 @@ Here you can define a list of custom zombie irritant items.
 
 ### Zombies.ThrowingProjectiles
 
-This parameter represents a global list of projectiles and is not configured individually for each infected. For individual customization of infected, there are parameters [Zombies.ThrowingProjectilesHandler*](#zombiesthrowingprojectileshandlerisactive).
+Этот параметр представляет собой глобальный список снарядов и не настраивается индивидуально для каждого зараженного. Для индивидуальной настройки зараженных имеются параметры [Zombies.ThrowingProjectilesHandler*](#zombiesthrowingprojectileshandlerisactive).
 
-With this parameter, you can define projectiles and their parameters, which can later be added to any type of infected, and they will throw them at players.
+С помощью этого параметра вы можете определить снаряды и их параметры, которые впоследствии можно будет добавить к любому типу зараженных, и они будут бросать их в игроков.
 
-Here is an example of how you can add a projectile, which is ground garbage that infected can pick up to throw at players:
+Вот пример того, как вы можете добавить снаряд, представляющий собой наземный мусор, который зараженные могут поднять и бросить в игроков:
 
     "Zombies": {
         ...
@@ -346,77 +346,77 @@ Here is an example of how you can add a projectile, which is ground garbage that
         ...
     }
 
-Where:
+Где:
 * "_Garbage_"
-    * The name of the projectile to be used when adding this projectile to the infected.
+    * Имя снаряда, которое будет использоваться при добавлении этого снаряда к зараженным.
 * "_ItemClasses_"
-    * Item classes related to this projectile and its parameters. When thrown, a random item is selected. Multiple identical items can be specified, thereby increasing the "weight" of the item, i.e., the likelihood that it will be thrown. Any item class must inherit from "InventoryItem" class, otherwise it won't be able to fly. Keep in mind that some objects in DayZ are replaced by other objects upon destruction, such as car wheels. For these objects, it is recommended to set the parameter _Parameters.DestroyProjectileAfterSeconds_ to "-1" so that they do not get destroyed at all, because otherwise, they will lose their physics after destruction, and they will not be removed from the server after some time following the throw, meaning they will ignore the value of the parameter _Parameters.DeleteProjectileAfterSeconds_. Currently, the only items I know of that behave this way are car wheels, so 99.9% of the other items will work normally. You will understand that it is such an item if, after configuring the projectile, it does not fly but simply appears next to the infected that threw it in a destroyed state.
+    * Классы предметов, относящиеся к этому снаряду и его параметрам. При броске выбирается случайный предмет. Можно указать несколько одинаковых предметов, тем самым увеличивая "вес" предмета, т. е. вероятность того, что он будет брошен. Любой класс предмета должен наследовать от класса "InventoryItem", иначе он не сможет летать. Имейте в виду, что некоторые объекты в DayZ при разрушении заменяются другими объектами, например, колесами автомобиля. Для этих объектов рекомендуется установить параметр _Parameters.DestroyProjectileAfterSeconds_ в значение "-1", чтобы они вообще не уничтожались, так как в противном случае они потеряют свою физику после разрушения и не будут удалены с сервера после некоторое время после броска, то есть они будут игнорировать значение параметра _Parameters.DeleteProjectileAfterSeconds_. В настоящее время единственные известные мне предметы, которые ведут себя таким образом, — это автомобильные колеса, поэтому 99,9% остальных предметов будут работать нормально. Что это за предмет вы поймете, если после настройки снаряда он не полетит, а просто появится рядом с инфицированным, бросившим его в уничтоженном состоянии.
 * "_Parameters_"
-    * The parameters of this projectile. Parameters can influence various characteristics of the projectile such as initial velocity, accuracy, launch conditions, throw chance, damage, grenade activation, and so on. If a parameter is not specified, the default value of the parameter is used. Therefore, in the example above, we obtain a projectile with all default parameters.
+    * Tпараметры этого снаряда. Параметры могут влиять на различные характеристики снаряда, такие как начальная скорость, точность, условия запуска, шанс броска, урон, активация гранаты и так далее. Если параметр не указан, используется значение параметра по умолчанию. Поэтому в примере выше мы получаем снаряд со всеми параметрами по умолчанию.
 
-Now let's explore the parameters further:
+Теперь давайте изучим параметры дальше:
 
 #### _Parameters.HavingProjectileChancePercent_
-* With this parameter, you can specify the percentage chance that this projectile will be available to the infected. The chance is calculated upon the spawn of the infected. If the chance does not trigger, the infected will not have this projectile.
+* С помощью этого параметра вы можете указать процентную вероятность того, что этот снаряд будет доступен зараженным. Шанс рассчитывается по факту появления зараженных. Если шанс не сработает, у зараженного не будет этого снаряда.
 * Default value: 100
 #### _Parameters.InitialSpeed_
-* Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect. Typically, a velocity of 20 m/s is enough to throw projectiles a distance of approximately 25 meters.
-* I do not recommend setting this parameter above 50 m/s, since the projectile hit handler may not have enough frequency to detect a hit.
-* Default value: 20
+* Начальная скорость снаряда (м/с). Он определяет, как далеко полетит снаряд. Перед броском на основе положения цели и начальной скорости снаряда рассчитывается угол броска. Если скорость недостаточна для того, чтобы снаряд достиг цели, броска не будет, учитывайте этот аспект. Обычно скорости 20 м/с достаточно, чтобы бросить снаряд на расстояние примерно 25 метров.
+* Не рекомендую устанавливать этот параметр выше 50 м/с, так как обработчику попадания снаряда может не хватить частоты для обнаружения попадания.
+* Значение по умолчанию: 20
 #### _Parameters.AccuracySpread_
-* Accuracy spread when throwing the projectile. This value ranges from "0" to "1", but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where distanceToTarget is the current distance between the infected and the target.
-* Default value: 0.05
+* Разброс точности при броске снаряда. Это значение варьируется от "0" до "1", но вы можете установить его и выше. Снаряды всегда бросаются в точку, расположенную рядом с головой игрока. Увеличение разброса приводит к смещению этой точки в случайном направлении на расстояние, равное `distanceToTarget * AccuracySpread`, где distanceToTarget — текущее расстояние между зараженным и целью.
+* Значение по умолчанию: 0,05.
 #### _Parameters.TargetHealthDamage_
-* The Health Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
-* If this value is set to -1, the health damage will be determined based on the vanilla health damage of a heavy melee attack with this weapon. If this health damage is zero, then the health damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: -1
+* TУрон здоровью, который снаряд нанесет цели. Значение варьируется от 0 до 100.
+* Если для этого значения установлено значение -1, урон здоровью будет определяться на основе стандартного урона здоровью от тяжелой рукопашной атаки этим оружием. Если этот урон здоровью равен нулю, то ущерб здоровью определяется весом оружия в пределах от 0 (0 кг) до 30 (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 грамм не будут наносить урон, так как имеют очень небольшой вес.
+* Этот урон зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно настроить для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: -1
 #### _Parameters.TargetShockDamage_
-* The Shock Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
-* If this value is set to -1, the shock damage will be determined based on the vanilla shock damage of a heavy melee attack with this weapon. If this shock damage is zero, then the shock damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: -1
+* Ударный урон, который снаряд нанесет цели. Значение варьируется от 0 до 100.
+* Если для этого значения установлено значение -1, шоковый урон будет определяться на основе стандартного шокового урона от тяжелой рукопашной атаки этим оружием. Если этот шоковый урон равен нулю, то шоковый урон определяется весом оружия в пределах от 0 (0 кг) до 30 (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 грамм не будут наносить урон, так как имеют очень небольшой вес.
+* Этот урон зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно настроить для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: -1
 #### _Parameters.TargetPainMultiplier_
-* When receiving damage from a projectile, the player experiences pain (InediaInfectedAI pain system). Pain is determined based on shock damage. For example, if the player receives 20 units of shock damage, they experience 20 units of pain in the limb hit by the projectile. This parameter can be used to specify a multiplier and affect the pain damage. For instance, setting this parameter to "0.5" would result in the player receiving 20 * 0.5 = 10 points of pain damage to the limb.
-* Default value: 1
+* При получении урона от снаряда игрок испытывает боль (система боли InediaInfectedAI). Боль определяется на основании шокового повреждения. Например, если игрок получает 20 единиц шокового урона, он испытывает 20 единиц боли в пораженной снарядом конечности. Этот параметр можно использовать для указания множителя и влияния на болевой урон. Например, установка этого параметра на "0,5" приведет к тому, что игрок получит 20 * 0,5 = 10 очков болевого повреждения конечности.
+* Значение по умолчанию: 1
 #### _Parameters.TargetStaminaDamage_
-* The stamina damage percentage that the projectile will inflict on the target.
-* The value ranges from -1 to 100.
-* If this value is set to -1, the stamina damage will be determined based on the vanilla shock damage of a heavy melee attack with this weapon. If this shock damage is zero, then the stamina damage is determined by the weight of the weapon, ranging from 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: -1
+* Процент урона по выносливости, который снаряд нанесет цели.
+* Значение варьируется от -1 до 100.
+* Если для этого значения установлено значение -1, урон выносливости будет определяться на основе обычного шокового урона от тяжелой рукопашной атаки этим оружием. Если этот шоковый урон равен нулю, то урон выносливости определяется весом оружия в пределах от 0% (0 кг) до 30% (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 грамм не будут наносить урон, так как имеют очень небольшой вес.
+* Этот урон зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно настроить для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: -1
 #### _Parameters.TargetBloodDamage_
-* The blood loss damage percentage that the projectile will inflict on the target.
-* The value ranges from -1 to infinity.
-* 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
-* If this value is set to -1, the blood damage will be determined based on the vanilla health damage of a heavy melee attack with this weapon. If this health damage is zero, then the blood damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: 0
+* Процент урона от кровопотери, который снаряд нанесет цели.
+* Значение варьируется от -1 до бесконечности.
+* 100 % представляет собой количество крови от полного до критического. То есть, если у игрока полная кровь, получение 100% этого урона снизит значение крови до критического. Если полнокровный игрок получит 101% или даже 100,001%, он умрет.
+* Если для этого значения установлено значение -1, урон от крови будет определяться на основе стандартного урона здоровью от тяжелой рукопашной атаки этим оружием. Если этот урон здоровью равен нулю, то урон крови определяется весом оружия в пределах от 0 (0 кг) до 30 (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 грамм не будут наносить урон, так как имеют очень небольшой вес.
+* Этот урон зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно настроить для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: 0
 #### _Parameters.TargetStunChancePercent_
-* The percentage chance that upon hitting the player, the projectile will stun him or her. That is, his or her animation will be interrupted, he or she won't be able to do anything for about a second, and he or she will be slightly knocked back, increasing the likelihood of falling from a height.
-* If this value is set to -1, the chance of stunning will be determined based on the vanilla shock damage from a heavy melee attack with this weapon. If this shock damage is equal to zero, the chance of stunning will be determined by the weight of the weapon, ranging from 0% (0 kg) to 100% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never stun the player as they have a very light weight.
-* This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: -1
+* Процентная вероятность того, что при попадании в игрока снаряд оглушит его. То есть его анимация прервется, он около секунды не сможет ничего делать и его слегка отбросит назад, увеличивая вероятность падения с высоты.
+* Если для этого значения установлено значение -1, вероятность оглушения будет определяться на основе обычного шокового урона от тяжелой рукопашной атаки этим оружием. Если этот шоковый урон равен нулю, шанс оглушения будет определяться весом оружия в пределах от 0% (0 кг) до 100% (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 граммов никогда не будут оглушать игрока, так как они имеют очень небольшой вес.
+* Этот шанс зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно регулировать для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: -1
 #### _Parameters.TargetBleedingChancePercent_
-* The percentage chance that upon hitting the player, the projectile will cause them to bleed.
-* If this value is set to -1, the chance of bleeding will be determined based on the weapon type from the vanilla game configuration. Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never cause bleeding to the player as they have a very light weight.
-* This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-* Please note that this value is influenced by the character's armor.
-* Default value: -1
+* Процентная вероятность того, что при попадании в игрока снаряд вызовет кровотечение.
+* Если для этого значения установлено значение -1, вероятность кровотечения будет определяться на основе типа оружия из конфигурации стандартной игры. Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 граммов никогда не вызовут кровотечение у игрока, так как имеют очень легкий вес.
+* Этот шанс зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно регулировать для изменения урона в зависимости от типа зараженного.
+* Обратите внимание, что на это значение влияет броня персонажа.
+* Значение по умолчанию: -1
 #### _Parameters.TargetBreakChanceMultiplier_
-* Using this multiplier, you can influence the player's chance of sustaining a fracture from projectile damage (Inedia pain system). Setting the multiplier to "0" completely disables fractures for this projectile.
-* Default value: 1
+* Используя этот множитель, вы можете повлиять на вероятность того, что игрок получит перелом в результате урона снарядом (система боли Inedia). Установка множителя на "0" полностью отключает переломы для этого снаряда.
+* Значение по умолчанию: 1
 #### _Parameters.TargetDeepWoundChanceMultiplier_
-* If a projectile causes vanilla bleeding upon impact, the logic for receiving a deep wound (Inedia pain system) is triggered. The player's chance of getting a deep wound is calculated based on the bleeding chance parameter (_Parameters.TargetBleedingChancePercent_). However, using this parameter as a multiplier, you can adjust this chance or completely disable deep wounds for the projectile by setting it to "0".
-* Default value: 1
+* Если снаряд вызывает ванильное кровотечение при ударе, срабатывает логика получения глубокой раны (система боли Inedia). Шанс игрока получить глубокую рану рассчитывается на основе параметра вероятности кровотечения (_Parameters.TargetBleedingChancePercent_). Однако, используя этот параметр в качестве множителя, вы можете отрегулировать этот шанс или полностью отключить глубокие раны для снаряда, установив его на "0"..
+* Значение по умолчанию: 1
 #### _Parameters.TargetArmsPainDisarmMultiplier_
-* TMultiplier used to calculate the chance that upon hitting a player's damaged arm, the projectile will disarm them. This parameter functions similarly to its counterpart for infected _Zombies.PainToPlayerArmsDisarmMultiplier_. For a better understanding of its operation, refer to the description of this parameter.
-* Default value: 0.3
+* Множитель, используемый для расчета вероятности того, что при попадании снаряда в поврежденную руку игрока снаряд обезоружит его. Этот параметр действует аналогично своему аналогу для зараженного _Zombies.PainToPlayerArmsDisarmMultiplier_. Для лучшего понимания его работы обратитесь к описанию этого параметра.
+* Значение по умолчанию: 0.3
 #### _Parameters.ThrowConditionZombieTargetDistanceMax_
 #### _Parameters.ThrowConditionZombieTargetDistanceMin_
 #### _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_
@@ -425,12 +425,12 @@ Now let's explore the parameters further:
 #### _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_
 #### _Parameters.ThrowConditionGroundTargetDistanceMax_
 #### _Parameters.ThrowConditionGroundTargetDistanceMin_
-* Conditions based on various distances between the infected and the target, or between the ground and the target, under which the projectile will be thrown, otherwise, it will not be thrown.
-* Keep in mind that if you want the infected to throw items from top to bottom, the minimum vertical distance to the target (_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_) should be negative.
-* "GroundTargetDistance" is the distance between the ground and the player. Objects on the ground are not considered the ground, therefore, this condition can be used to check if the player is sitting on an obstacle by setting a minimum value greater than zero. For example, "GroundTargetDistance" will increase if the player is sitting on a car, a building, or any other object that is not the ground.
-* A picture is worth a thousand words, this picture shows all the distances used in these conditions.
+* Условия, основанные на различных расстояниях между зараженным и целью или между землей и целью, под которые будет брошен снаряд, в противном случае он не будет брошен.
+* Имейте в виду, если вы хотите, чтобы зараженные бросали предметы сверху вниз, минимальное расстояние по вертикали до цели (_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_) должно быть отрицательным.
+* "GroundTargetDistance" расстояние между землей и игроком. Объекты на земле не считаются землей, поэтому это условие можно использовать, чтобы проверить, сидит ли игрок на препятствии, установив минимальное значение больше нуля. Например, "GroundTargetDistance" увеличится, если игрок сидит на машине, здании или любом другом объекте, не являющемся землей.
+* Картинка стоит тысячи слов, на этой картинке показаны все расстояния, используемые в этих условиях.
 ![distances-explanation](distances-explanation.png)
-* Default values:
+* Значения по умолчанию:
     * _Parameters.ThrowConditionZombieTargetDistanceMax_ = 50
     * _Parameters.ThrowConditionZombieTargetDistanceMin_ = 0
     * _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_ = 25
@@ -440,72 +440,72 @@ Now let's explore the parameters further:
     * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
     * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
 #### _Parameters.ThrowConditionAllowThrowingForCrawlers_
-* Should crawlers (infected with broken legs) be allowed to throw this projectile? This parameter takes a boolean value, either 0 or 1.
-* Default value: 1
+* Следует ли разрешать ползунам (зараженным со сломанными ногами) бросать этот снаряд? Этот параметр принимает логическое значение: 0 или 1.
+* Значение по умолчанию: 1
 #### _Parameters.ThrowConditionAllowThrowingToPlayers_
-* Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
-* Default value: 1
+* Можно ли разрешить зараженным бросать этот снаряд в игроков? Этот параметр принимает логическое значение 0 или 1.
+*Значение по умолчанию: 1
 #### _Parameters.ThrowConditionAllowThrowingToAnimals_
-* Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
-* Default value: 1
+* Следует ли разрешать зараженным бросать этот снаряд в животных? Этот параметр принимает логическое значение 0 или 1.
+* Значение по умолчанию: 1
 #### _Parameters.ThrowConditionAllowThrowingToVehicles_
-* Should infected be allowed to throw this projectile at vehicles? This parameter takes a boolean value, 0 or 1.
-* Since the projectile does not have settings for attacking vehicle elements, the projectile damage parameters will not work for the vehicle. Instead, the car attack settings of the infected who threw the projectile at the vehicle will be used.
-* Default value: 1
+* Можно ли разрешить зараженным бросать этот снаряд в транспортные средства? Этот параметр принимает логическое значение 0 или 1.
+* Поскольку снаряд не имеет настроек для атаки элементов техники, параметры урона снаряда для машины работать не будут. Вместо этого будут использованы настройки автомобильной атаки зараженного, бросившего снаряд в машину.
+* Значение по умолчанию: 1
 #### _Parameters.ThrowConditionAllowThrowingAtDaytime_
 #### _Parameters.ThrowConditionAllowThrowingAtNight_
-* This parameters takes only two values, "0" or "1".
-* Conditions allowing the projectile to be thrown only at specific times of the day.
-* Default values
+* Этот параметр принимает только два значения: "0" или "1".
+* Условия, позволяющие метать снаряд только в определенное время суток.
+* Значения по умолчанию
     * _Parameters.ThrowConditionAllowThrowingAtDaytime_ = 1
     * _Parameters.ThrowConditionAllowThrowingAtNight_ = 1
 #### _Parameters.ThrowConditionThrowChancePercent_
-* The probability of the projectile being thrown if all conditions for throwing are met. Even if the throw attempt fails, a cooldown of _Parameters.ThrowConditionCooldownSeconds_ will be triggered.
-* Default value: 100
+* Вероятность метания снаряда при соблюдении всех условий метания. Даже если попытка броска не удалась, будет активировано время восстановления _Parameters.ThrowConditionCooldownSeconds_.
+* Значение по умолчанию: 100
 #### _Parameters.ThrowConditionCooldownSeconds_
-* For this duration of seconds after throwing the projectile (both successful and unsuccessful, see parameter _Parameters.ThrowConditionThrowChancePercent_), it cannot be thrown again.
-* There is no point in setting the value of this parameter below 3 seconds, as the projectile cannot be thrown more frequently than the animation delay. Therefore, any value below 3 will be adjusted to 3.
-* Default value: 0
+* В течение этого времени в секундах после броска снаряда (как успешного, так и неудачного, см. параметр _Parameters.ThrowConditionThrowChancePercent_), его нельзя бросить повторно.
+* Нет смысла устанавливать значение этого параметра ниже 3 секунд, так как снаряд не может быть брошен чаще, чем задержка анимации. Таким образом, любое значение ниже 3 будет изменено на 3.
+* Значение по умолчанию: 0
 #### _Parameters.ThrowConditionAmountOfProjectiles_
-* The number of projectiles of this type available to the infected. This means that if the quantity, for example, is "2", the infected, having thrown the projectile "2" times, will no longer be able to use this projectile. If you specify the quantity as "-1", the projectile can be thrown infinitely.
-* Default value: -1
+* Количество снарядов данного типа, доступных зараженному. Это означает, что если количество, например, равно "2", зараженный, бросив снаряд "2" раза, больше не сможет использовать этот снаряд. Если указать количество "-1", снаряд можно будет бросать бесконечно.
+* Значение по умолчанию: -1
 #### _Parameters.DestroyProjectileAfterSeconds_
-* This parameter allows you to specify the number of seconds after which the projectile item will be destroyed, i.e., its state will change to destroyed, and players will not be able to use it.
-* If you specify "-1", the projectile item will never be destroyed.
-* If you specify "0", the projectile item will be destroyed upon hitting a player or any other object (for example, it will fall to the ground).
-* This parameter allows for certain tricks with specific items that activate specific logic upon destruction. For example, you can detonate a claymore upon hitting a player or any other object, or detonate it after a certain time. The same can be done, for example, with a gas canister.
-* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-* Keep in mind that some objects in DayZ are replaced by other objects upon destruction, such as car wheels. For these objects, it is recommended to set this parameter to "-1" so that they do not get destroyed at all, because otherwise, they will lose their physics after destruction, and they will not be removed from the server after some time following the throw, meaning they will ignore the value of the parameter _Parameters.DeleteProjectileAfterSeconds_. Currently, the only items I know of that behave this way are car wheels, so 99.9% of the other items will work normally. Уou will understand that it is such an item if, after configuring the projectile, it does not fly but simply appears next to the infected that threw it in a destroyed state.
-* Default value: 0.001
+* Этот параметр позволяет указать количество секунд, через которое предмет-снаряд будет уничтожен, т. е. его состояние изменится на уничтоженное, и игроки не смогут его использовать.
+* Если вы укажете "-1", предмет-снаряд никогда не будет уничтожен.
+* Если вы укажете "0", предмет-снаряд будет уничтожен при попадании в игрока или любой другой объект (например, упадет на землю).
+* Этот параметр позволяет выполнять определенные трюки с конкретными предметами, которые активируют определенную логику при уничтожении. Например, вы можете взорвать клеймор при попадании в игрока или любой другой объект, либо взорвать его через определенное время. То же самое можно сделать, например, с газовым баллончиком.
+* Обратите внимание: если вы установите это время больше "0", предмет будет уничтожен в инвентаре игрока при отключении. Это сделано для предотвращения злоупотреблений, так как после повторного входа в систему предметы теряют свои таймеры.
+* Имейте в виду, что некоторые объекты в DayZ при разрушении заменяются другими объектами, например, колесами автомобиля. Для этих объектов рекомендуется установить этот параметр равным "-1", чтобы они вообще не уничтожались, так как в противном случае они потеряют свою физику после разрушения и не будут удалены с сервера через некоторое время после бросок, то есть они будут игнорировать значение параметра _Parameters.DeleteProjectileAfterSeconds_. В настоящее время единственные известные мне предметы, которые ведут себя таким образом, — это автомобильные колеса, поэтому 99,9% остальных предметов будут работать нормально. Вы поймете, что это такой предмет, если после настройки снаряда он не полетит, а просто появится рядом с инфицированным, бросившим его в уничтоженном состоянии.
+* Значение по умолчанию: 0.001
 #### _Parameters.DeleteProjectileAfterSeconds_
-* Using this parameter, you can set the number of seconds after which the projectile item will be removed from the server. This way, a large number of items won't burden the server.
-* If you specify "-1", the projectile item will never be removed.
-* If you specify "0", the projectile item will be removed upon hitting a player or any other object (for example, it will fall to the ground).
-* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-* Default value: 60
+* Используя этот параметр, вы можете установить количество секунд, через которое предмет-снаряд будет удален с сервера. Таким образом, большое количество элементов не будет нагружать сервер.
+* Если вы укажете "-1", предмет-снаряд никогда не будет удален.
+* Если вы укажете "0", предмет-снаряд будет удален при попадании в игрока или любой другой объект (например, упадет на землю).
+* Обратите внимание: если вы установите это время больше "0", предмет будет уничтожен в инвентаре игрока при отключении. Это сделано для предотвращения злоупотреблений, так как после повторного входа в систему предметы теряют свои таймеры.
+* Значение по умолчанию: 60
 #### _Parameters.ActivateGrenadeAfterSeconds_
-* This parameter only works for explosive grenades inherited from the "Grenade_Base" class. Keep in mind that it will not work for smoke grenades, as they are activated through the Energy Manager, and smoke grenades should be activated using the _Parameters.StartWorkingAfterSeconds_ parameter.
-* Using this parameter, you can specify the number of seconds after which the grenade will explode.
-* If you specify "-1", the projectile item will never be exploded.
-* If you specify "0", the projectile item will be exploded upon hitting a player or any other object (for example, it will fall to the ground).
-* Keep in mind that the gas grenade always explodes upon collision with anything, this is a vanilla script that is not altered by this parameter.
-* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-* Default value: -1
+* Этот параметр работает только для разрывных гранат, унаследованных от класса "Grenade_Base". Имейте в виду, что для дымовых гранат это не сработает, так как они активируются через Energy Manager, а дымовые гранаты следует активировать с помощью параметра _Parameters.StartWorkingAfterSeconds_.
+* С помощью этого параметра вы можете указать количество секунд, через которое граната взорвется.
+* Если вы укажете "-1", предмет-снаряд никогда не будет взорван.
+* Если вы укажете "0", предмет-снаряд взорвется при попадании в игрока или любой другой объект (например, упадет на землю).
+* Имейте в виду, что газовая граната всегда взрывается при столкновении с чем-либо, это ванильный скрипт, который не изменяется этим параметром.
+* Обратите внимание: если вы установите это время больше "0", предмет будет уничтожен в инвентаре игрока при отключении. Это сделано для предотвращения злоупотреблений, так как после повторного входа в систему предметы теряют свои таймеры.
+* Значение по умолчанию: -1
 #### _Parameters.StartWorkingAfterSeconds_
-* This parameter works for items that operate through vanilla Energy Manager, i.e., can be turned on and off. For example, items like Roadflare, Smoke grenades, Flashlights, PowerGenerator (who would need to throw a generator :)), and so on.
-* Using this parameter, you can set the number of seconds after which the projectile item will be activated, for example, Roadflare will start burning.
-* If you specify "-1", the projectile item will never be activated.
-* If you specify "0", the projectile item will be activated upon hitting a player or any other object (for example, it will fall to the ground).
-* If you need instant activation of the item right after the throw, set this parameter in fractions of a second, for example, "0.001".
-* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-* Also, please note that some item will not be able to activate in the player's inventory.
-* Default value: -1
+* Этот параметр работает для элементов, которые работают через vanilla Energy Manager, т.е. могут быть включены и выключены. Например, такие предметы, как Roadflare, Smoke grenades, Flashlights, PowerGenerator (кому нужен генератор :)) и так далее.
+* С помощью этого параметра вы можете задать количество секунд, через которое будет активирован метательный предмет, например, Roadflare начнет гореть.
+* Если вы укажете "-1", снаряд никогда не будет активирован.
+* Если вы укажете "0", снаряд будет активирован при попадании в игрока или любой другой объект (например, он упадет на землю).
+* Если вам нужна мгновенная активация предмета сразу после броска, задайте этот параметр в долях секунды, например, "0.001".
+* Обратите внимание, что если вы установите время больше "0", то при отключении предмет будет уничтожен в инвентаре игрока. Это сделано для предотвращения злоупотреблений, так как после повторного входа в игру предмет теряет свои таймеры.
+* Также обратите внимание, что некоторые предметы не смогут активироваться в инвентаре игрока.
+* Значение по умолчанию: -1
 
 If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters.DeleteProjectileAfterSeconds_, _Parameters.ActivateGrenadeAfterSeconds_, _Parameters.StartWorkingAfterSeconds_ is greater than zero, then having such a projectile item in the player's inventory during disconnection will result in the item being destroyed. This is done to prevent abuses, as upon disconnection, the timers for completion will not be able to execute certain logic with projectile items, and consequently, they will remain on the server and can be used by the player.
 
 **Examples**
 
-Thus, we can modify the projectile "Garbage" described above. For example, we can make it so that infected only throw the projectile at the player when the player is on an obstacle higher than the infected. Additionally, we can prohibit throwing the projectile more often than once every 5 seconds. Also, we will define the various types of damage inflicted by this projectile.
+Таким образом, мы можем модифицировать снаряд "Garbage" описанные выше. Например, мы можем сделать так, чтобы зараженный бросал снаряд в игрока только тогда, когда игрок находится на препятствии выше, чем зараженный. Кроме того, мы можем запретить бросать снаряд чаще, чем раз в 5 секунд. Кроме того, мы определим различные типы урона, наносимого этим снарядом.
 
     "Zombies": {
         ...
