@@ -3528,9 +3528,9 @@ If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these
 
 ### Zombies.ThrowingProjectilesHandlerProjectilesList
 
-With this parameter, you can bind projectiles defined in parameter _Zombies.ThrowingProjectiles_ to the infected.
+С помощью этого параметра вы можете привязать к зараженным снаряды, определенные в параметре _Zombies.ThrowingProjectiles_.
 
-For example, here's how you can make all infected throw ground garbage (sticks, stones, bottles) at players:
+Например, вот как можно заставить всех зараженных бросать в игроков наземный мусор (палки, камни, бутылки):
 
     "Zombies": {
         ...
@@ -3542,7 +3542,7 @@ For example, here's how you can make all infected throw ground garbage (sticks, 
         ...
     }
 
-You can also specify multiple projectiles:
+Вы также можете указать несколько снарядов:
 
     "Zombies": {
         ...
