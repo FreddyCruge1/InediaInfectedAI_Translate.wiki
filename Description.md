@@ -391,7 +391,7 @@
 #### _Parameters.TargetBloodDamage_
 * Процент урона от кровопотери, который снаряд нанесет цели.
 * Значение варьируется от -1 до бесконечности.
-* 100 % представляет собой количество крови от полного до критического. То есть, если у игрока полная кровь, получение 100% этого урона снизит значение крови до критического. Если полнокровный игрок получит 101% или даже 100,001%, он умрет.
+* 100% представляет собой количество крови от полного до критического. То есть, если у игрока полная кровь, получение 100% этого урона снизит значение крови до критического. Если полнокровный игрок получит 101% или даже 100,001%, он умрет.
 * Если для этого значения установлено значение -1, урон от крови будет определяться на основе стандартного урона здоровью от тяжелой рукопашной атаки этим оружием. Если этот урон здоровью равен нулю, то урон крови определяется весом оружия в пределах от 0 (0 кг) до 30 (3 кг). Обратите внимание, что если вы установите значение этого параметра на "-1", предметы весом менее 150 грамм не будут наносить урон, так как имеют очень небольшой вес.
 * Этот урон зависит от множителя _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, который можно настроить для изменения урона в зависимости от типа зараженного.
 * Обратите внимание, что на это значение влияет броня персонажа.
@@ -505,7 +505,7 @@ If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters
 
 **Examples**
 
-Таким образом, мы можем модифицировать снаряд "Garbage" описанные выше. Например, мы можем сделать так, чтобы зараженный бросал снаряд в игрока только тогда, когда игрок находится на препятствии выше, чем зараженный. Кроме того, мы можем запретить бросать снаряд чаще, чем раз в 5 секунд. Кроме того, мы определим различные типы урона, наносимого этим снарядом.
+Таким образом, мы можем модифицировать снаряд "Garbage" из описанния выше. Например, мы можем сделать так, чтобы зараженный бросал снаряд в игрока только тогда, когда игрок находится на препятствии выше, чем зараженный. Кроме того, мы можем запретить бросать снаряд чаще, чем раз в 5 секунд. Кроме того, мы определим различные типы урона, наносимого этим снарядом.
 
     "Zombies": {
         ...
@@ -531,7 +531,7 @@ If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters
         ...
     }
 
-Or, for example, we can create a grenade that will explode after 5 seconds of being thrown:
+Или, например, мы можем создать гранату, которая взорвется через 5 секунд после броска:
 
     "Zombies": {
         ...
@@ -551,37 +551,37 @@ Or, for example, we can create a grenade that will explode after 5 seconds of be
         ...
     }
 
-Using parameters, you can create a projectile for any purpose with practically any characteristics.
+С помощью параметров можно создать снаряд любого назначения практически с любыми характеристиками.
 
-Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
+Имейте в виду, что независимо от условий зараженный не может совершать бросок чаще, чем раз в 3 секунды, а также не может совершать бросок, если расстояние до игрока превышает 50 метров. Это сделано для экономии FPS сервера, уменьшения дальности рейкастов и их количества. Также он может метать снаряды только в состоянии преследования, иначе он просто не видит цель.
 
-Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
+Также обратите внимание, что урон от снарядов не считается уроном от зараженных, поэтому все множители конфигурации урона этого мода не будут влиять на этот урон. Это сделано намеренно, чтобы избежать конфликтов с модами, применяющими различные статусы по урону от зараженных, таких как вирус Z, и эти статусы не должны передаваться через снаряды.
 
-Regarding player clothing damage, due to implementation specifics, this cannot be adjusted through this mod's configuration. However, there is a way to influence this for all projectiles, more details are available [here](FAQ#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players).
+Что касается повреждения одежды игрока, то из-за особенностей реализации его нельзя отрегулировать через конфигурацию этого мода. Однако есть способ повлиять на это для всех снарядов, более подробную информацию можно найти. [здесь](FAQ#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players).
 
-You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+Подробнее о том, как настроить систему метания снарядов, можно прочитать здесь. [здесь](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
 ### Zombies.BreakingDoorsHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Enable or disable door breaking handler.
+Включить или отключить обработчик взлома дверей.
 
-This parameter **will not work and makes no sense if** the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр **не будет работать и не имеет смысла, если** параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
-If the search mode is enabled, then this parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
+Если режим поиска включен, то этот параметр следует отключать только в том случае, если вы используете функцию взлома дверей из другого мода. Если отключить этот функционал, не подключив возможности другого мода, зараженные будут надолго зависать у дверей, пытаясь пройти.
 
-If you are not using other mods but still want to disable the door-breaking feature, do it through parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_ by setting the door-breaking chance to 0%. In this case, the infected will lose interest in the door after one hit, change the target and everything will work correctly.
+Если вы не используете другие моды, но все же хотите отключить функцию взлома дверей, сделайте это через параметры _Zombies.BreakingDoorsOpenChancePercent_ и _Zombies.BreakingDoorsOpenLockPickChancePercent_, установив вероятность взлома двери на 0%. В этом случае зараженный потеряет интерес к двери после одного попадания, смените цель и все будет работать корректно.
 
 ***
 
 ### Zombies.BreakingDoorsRestrictedDoors
 
-Here you can specify doors that zombies cannot break down.
+Здесь вы можете указать двери, которые зомби не смогут сломать.
 
-In this case, zombies will still try to break down such doors, but will not be able to knock them down and will lose interest in it, just as they lose interest when trying to break down a door locked with lockpick.
+В этом случае зомби все равно будут пытаться выломать такие двери, но не смогут их выбить и потеряют к этому интерес, так же, как они теряют интерес при попытке выломать дверь, запертую отмычкой.
 
 Example:
 
@@ -600,12 +600,12 @@ Example:
         ...
     }
 
-Explanation of logic in the example above:
-* Military zombies - can knock down any door of any building;
-* Police zombies are prohibited from knocking down doors with indexes "0", "1", "2" in building "land_house_1w07", as well as door with index "1" in building "land_factory_lathes", they are allowed to knock down all other doors of other buildings;
-* Rest of zombies are prohibited from knocking down all doors of building "land_house_1w07" (if the array of door indexes is left empty, this will mean "all doors"). They are allowed to knock down all doors of other buildings;
+Пояснение логики в примере выше:
+* Военные зомби – могут выбить любую дверь любого здания;
+* Зомби-полицейским запрещено сбивать двери с индексами "0", "1", "2" в здании "land_house_1w07", а также дверь с индексом "1" в здании "land_factory_lathes", им разрешено сбивать все другие двери других зданий;
+* Остальным зомби запрещено выбивать все двери здания "land_house_1w07" (если массив индексов дверей оставить пустым, это будет означать "все двери"). Им разрешено выбивать все двери других зданий;
 
-In case you are using modifications that add custom doors - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example for "DNA Keycards" modification:
+Если вы используете модификации, которые добавляют пользовательские двери - просто добавьте класс двери как здание (поскольку все пользовательские двери являются зданиями) и оставьте массив индексов дверей пустым, пример для модификации "DNA Keycards":
 
     "Zombies": {
         ...
@@ -625,130 +625,130 @@ In case you are using modifications that add custom doors - just add door class 
         ...
     }
 
-You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
+Классы дверей можно найти в документации добавляющей их модификации или связавшись с автором этой модификации.
 
-By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
+По умолчанию в конфиг-файле я уже включил поддержку следующих модов: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". Поэтому, если вы используете какой-либо из этих модов и у вас есть актуальный файл конфигурации, вам не нужно ничего добавлять. Если у вас есть старый файл конфигурации, текущий список дверей можно найти в файле конфигурации по умолчанию, который доступен по адресу ['этой ссылке'](Default-configuration-file).
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+Вы можете указать не только точное имя класса, но и имя базового класса, от которого он наследуется.
 
-The class name of the building is not case-sensitive.
+Имя класса здания не чувствительно к регистру.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
-Chance that door will be broken when opened and can no longer be closed.
+Вероятность того, что дверь сломается при открытии и ее больше нельзя будет закрыть.
 
-With the parameter [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) you can change the type of notification the player receives when attempting to open a destroyed door or disable it entirely.
+С помощью параметра [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) вы можете изменить тип уведомления, которое получает игрок при попытке открыть разрушенную дверь, или полностью отключить его.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsOpenChancePercent
 
-Chance that when hitting door - it will be opened.
+Шанс, что при ударе в дверь - она ​​откроется.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
 
-Chance that when hitting a door locked with lockpick - it will be opened.
+Шанс, что при ударе по двери, запертой отмычкой, она откроется.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
 
-Chance that after hitting a door  - zombie will lose interest in its current goal and choose a new goal.
+Шанс, что после удара в дверь зомби потеряет интерес к своей текущей цели и выберет новую.
 
-This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+Это работает только в режиме поиска. В режиме погони - зомби никогда не поменяет цель, но если зомби не видит цель - режим погони длится недолго.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
 
-Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
+Шанс, что после удара по закрытой отмычкой двери зомби потеряет интерес к своей текущей цели и выберет новую.
 
-This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+Это работает только в режиме поиска. В режиме погони - зомби никогда не поменяет цель, но если зомби не видит цель - режим погони длится недолго.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.BreakingDoorsCrawlersChanceMultiplier
 
-Parameter accepts float values from "0" to infinity.
+Параметр принимает значения с плавающей запятой от "0" до бесконечности.
 
-This parameter allows setting a multiplier for the chance of door-breaking for crawling infected.
+Этот параметр позволяет установить множитель шанса взлома двери при ползании зараженных.
 
-This multiplier is applied to parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_.
+Этот множитель применяется к параметрам _Zombies.BreakingDoorsOpenChancePercent_ и _Zombies.BreakingDoorsOpenLockPickChancePercent_.
 
-For example, if the door-breaking chance (_Zombies.BreakingDoorsOpenChancePercent_) is "30%", and the multiplier value is "0.5", then a crawling infected will break the door on a hit with a chance of 30% * 0.5 = 15%.
+Например, если шанс взлома двери (_Zombies.BreakingDoorsOpenChancePercent_) равен "30%", а значение множителя равно "0,5", то ползающий зараженный сломает дверь при попадании с шансом 30% * 0,5 = 15. %.
 
-Setting this multiplier to "0" will deprive crawling infected of the ability to break the door, i.e., they will lose interest in the door after the first hit.
+Установка этого множителя на "0" лишит ползающих зараженных возможности взломать дверь, т. е. они потеряют интерес к двери после первого попадания.
 
-If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.BreakingDoorsHandlerIsActive_ отключен, этот параметр не будет работать.
 
-This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+Этот параметр не будет работать и не имеет смысла, если параметр _Zombies.SearchHandlerIsActive_ отключен, поскольку зараженные взаимодействия с дверями происходят только в режиме поиска.
 
 ***
 
 ### Zombies.AttackPlayersUnconsciousHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Enables or disables the zombie attack handler for unconscious players.
+Включает или отключает обработчик атаки зомби для игроков, находящихся без сознания.
 
-If this parameter is disabled, the game will use the fully vanilla mechanics or mechanics from other mods.
+Если этот параметр отключен, игра будет использовать полностью ванильную механику или механику из других модов.
 
 ***
 
 ### Zombies.AttackPlayersUnconsciousHitsLimit
 
-The parameters accepts integer values from "-1" to infinity.
+Параметры принимают целочисленные значения от "-1" до бесконечности.
 
-This parameter allows you to specify the number of hits that infected are allowed to make on the player while the player is unconscious.
+Этот параметр позволяет указать количество ударов, которые зараженному разрешено нанести по игроку, пока игрок находится без сознания.
 
-This parameter prevents the infected from hitting the player more than the specified number of times.
-It works as follows:
-* The player has a counter that tracks the number of hits received while unconscious, which is global for all infected.
-* When the player loses consciousness, this counter is reset.
-* The infected checks the value of this parameter (which can be adjusted for any type of infected) against the counter, and if the parameter is greater, the infected hits the player and increases the counter until it reaches the parameter's value.
-Thus, the player loses the ability to safely lose consciousness, as even when unconscious, they can be noticed by the infected and the counter will be completed.
+Этот параметр не позволяет зараженному ударить игрока больше указанного количества раз.
+Это работает следующим образом:
+* У игрока есть счетчик, отслеживающий количество полученных ударов в бессознательном состоянии, который является глобальным для всех зараженных.
+* Когда игрок теряет сознание, этот счетчик сбрасывается.
+* Зараженный сверяет значение этого параметра (которое можно настроить для любого типа зараженных) по счетчику, и если параметр больше, зараженный бьет игрока и увеличивает счетчик до тех пор, пока он не достигнет значения параметра.
+Таким образом, игрок теряет возможность безопасно потерять сознание, так как даже в бессознательном состоянии его могут заметить зараженные и счетчик будет завершен.
 
-The purpose of introducing this parameter is to prevent abuse, where, with attacks on unconscious players disabled, players with fractures could deliberately lose consciousness in dangerous moments to avoid threats.
+Целью введения этого параметра является предотвращение злоупотреблений, когда при отключенных атаках на игроков, находящихся без сознания, игроки с переломами могут намеренно терять сознание в опасные моменты, чтобы избежать угроз.
 
-Now, losing consciousness will always cost the player a certain number of hits, making them think twice about whether it's worth the risk. And at least in the behavior of the zombie, some logic appears. It hits the body for a while, after which it thinks the victim is dead and loses interest in them, as they cannot determine whether the victim is alive or not. There will also no longer be illogical behavior where a zombie immediately loses interest in the prey it's chasing if the prey loses consciousness. With this parameter, the infected will always hit a target a certain number of times before losing interest, preventing her from "hiding" in unconsciousness.
+Теперь потеря сознания всегда будет стоить игроку определенного количества ударов, заставляя его дважды подумать, стоит ли рисковать. И хотя бы в поведении зомби появляется какая-то логика. Он поражает тело на некоторое время, после чего думает, что жертва мертва, и теряет к ней интерес, так как не может определить, жива жертва или нет. Также больше не будет нелогичного поведения, при котором зомби немедленно теряет интерес к жертве, которую преследует, если жертва теряет сознание. Благодаря этому параметру зараженный всегда попадет в цель определенное количество раз, прежде чем потеряет интерес, не давая ей "спрятаться" в бессознательном состоянии.
 
-According to my tests, the ideal value for this parameter in the default configuration was "5" hits, which generally prevents the player from dying but leaves serious consequences from losing consciousness, often resulting in fractures. As a result, players will think twice before engaging in an unequal fight.
+По моим тестам, идеальным значением этого параметра в конфигурации по умолчанию было "5" попаданий, что в целом предотвращает смерть игрока, но оставляет серьезные последствия от потери сознания, часто приводящие к переломам. В результате игроки дважды подумают, прежде чем вступать в неравный бой.
 
-If you want the infected to always kill unconscious players, set the value of this parameter to "-1".
+Если вы хотите, чтобы зараженные всегда убивали игроков без сознания, установите значение этого параметра равным "-1".
 
-If you want the infected to ignore unconscious players, set this parameter value to "0".
+Если вы хотите, чтобы зараженные игнорировали потерявших сознание игроков, установите значение этого параметра на "0".
 
 #### Description of the logic behind the loss of interest by zombies in search mode towards unconscious players.
 
-I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings. After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again. Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely. To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player. In essence, this means that the infected will not scatter away from the unconscious player if another player is within 30 meters.
+Опишу, как сейчас происходит потеря интереса к бессознательному игроку, чтобы избежать лишних вопросов и недоразумений. После потери сознания - игрок становится маяком, который каждые 5 секунд переводит всех зараженных в радиусе 50 метров в ванильный режим на 5 секунд, удерживая таким образом в ванильном режиме всех зараженных вокруг, включая тех, кто зашел в зону действия маяка. снова. Так как в ванильном режиме зараженные не выбивают двери и не ищут игроков - здесь возможен абьюз, когда один игрок без сознания, а другой благополучно убивает зараженного. Чтобы предотвратить это, описанная выше логика переключения зараженных в ванильный режим не будет работать, если в пределах 30 метров от игрока, находящегося без сознания, находится другой игрок. По сути, это означает, что зараженные не будут разбегаться от игрока, находящегося без сознания, если в радиусе 30 метров находится другой игрок.
 
 If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUnconscious_ parameters is disabled, this parameter will not work.
 
@@ -756,111 +756,111 @@ If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUn
 
 ### Zombies.AttackAnimalsHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Disables all _Zombies.AttackAnimal*_ functions.
+Отключает все функции _Zombies.AttackAnimal*_.
 
-I recommend disabling this parameter only if the processing of relationships between infected and animals is handled by another mod, otherwise, by disabling this parameter, all infected and animals will default to being enemies.
+Рекомендую отключать этот параметр только в том случае, если обработка взаимоотношений между зараженными и животными осуществляется другим модом, иначе при отключении этого параметра все зараженные и животные по умолчанию станут врагами.
 
-Keep in mind that _Zombies.AttackAnimals*_ parameters may not function correctly if one of your mods affects the relationships between infected and predators in the config.cpp file. For instance, some mods may make infected and predators friends by altering the parameters:
+Имейте в виду, что параметры _Zombies.AttackAnimals*_ могут работать некорректно, если один из ваших модов влияет на отношения между зараженными и хищниками в файле config.cpp. Например, некоторые моды могут подружить зараженных и хищников, изменив параметры:
 
 `AIParams AgentTeams Predator friends[]` or `AIParams AgentTeams Zombies friends[]`
 
-Be cautious not to waste a lot of time figuring out potential issues.
+Будьте осторожны, чтобы не тратить много времени на выяснение потенциальных проблем.
 
 ***
 
 ### Zombies.AttackAnimalsCow
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack cows.
+Могут ли зомби нападать на коров.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsPig
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack pigs.
+Могут ли зомби нападать на свиней.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsSheep
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack sheeps.
+Могут ли зомби нападать на овец.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsGoat
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack goats.
+Могут ли зомби нападать на коз.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsWildBoar
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack wild boars.
+Могут ли зомби нападать на кабанов.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsDeer
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack deers.
+Могут ли зомби нападать на оленей.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsRoeDeer
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can attack roe deers.
+Могут ли зомби нападать на косуль.
 
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
+Этот параметр влияет на всех животных, унаследованных от базового класса. Если вы используете кастомных животных, унаследованных от того же класса, и вам необходимо настроить их отношения с зараженными отдельно, используйте параметр _Zombies.AttackAnimalsCustom_, поскольку он имеет приоритет над этим параметром.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.AttackAnimalsCustom
 
-If you are using custom animals on your server, you can use this parameter to specify the relationships between these animals and infected. By default, all custom animals and infected are friends.
+Если вы используете на своем сервере пользовательских животных, вы можете использовать этот параметр, чтобы указать отношения между этими животными и зараженными. По умолчанию все пользовательские животные и зараженные являются друзьями.
 
-This parameter takes precedence over any _Zombies.AttackAnimals*_ parameter, so you can use it if you are using custom animals inherited from one of the vanilla classes and you need to customize their relationship with infected separately.
+Этот параметр имеет приоритет над любым параметром _Zombies.AttackAnimals*_, поэтому вы можете использовать его, если вы используете собственных животных, унаследованных от одного из ванильных классов, и вам нужно отдельно настроить их отношения с зараженными.
 
-Here is an example of how you can add several custom animals that will be attacked by the infected:
+Вот пример того, как можно добавить несколько нестандартных животных, на которых будут нападать зараженные:
 
     "Zombies": {
         ...
@@ -880,7 +880,7 @@ The class name of a custom animal can take either the exact class name or the na
 
 If a custom animal is not present in the list and is not inherited from any of the vanilla animal classes, it will use the "all" value. In the example above, this value is set to "0", meaning that such an animal will be friendly with infected.
 
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -915,7 +915,7 @@ This parameter can be set not only for infected classes, but also for animals.
 
 ### Zombies.SearchHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
 
@@ -959,7 +959,7 @@ The maximum radius of search sphere. If this radius is exceeded, the sphere burs
 
 ### Zombies.SpeedHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Switches zombie speed processing to vanilla mode.
 
@@ -1024,7 +1024,7 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not
 
 ### Zombies.SmellsHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Whether smells handler is active. If "1" - zombie will react to players smells.
 
@@ -1040,7 +1040,7 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 ### Zombies.SmellsAllowStealthKills
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
 
@@ -1066,7 +1066,7 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 ### Zombies.UpJumpHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Whether zombies can jump on obstacles up.
 
@@ -1110,7 +1110,7 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ### Zombies.DownJumpHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Whether zombies can jump on obstacles down.
 
@@ -1126,7 +1126,7 @@ This parameter will not work if _Zombies.DownJumpHandlerIsActive_ is disabled.
 
 ### Zombies.StuckJumpHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 In this modification, there is a mechanic that allows the infected to escape from situations when they get stuck, for example, due to a faulty navigation mesh or for some other reasons. In this case, the infected performs a jump towards the player, attempting to get out of the stuck state.
 
@@ -1136,7 +1136,7 @@ With this parameter, you can disable this mechanic if necessary.
 
 ### Zombies.FallHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this option is enabled - the infected may break legs when falling and even die if the height is sufficient.
 
@@ -1202,13 +1202,13 @@ This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ### Zombies.InjuryHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the infected will be susceptible to various debuffs when taking damage. For instance, their attacks may become weaker when their arm is damaged, or they may experience difficulty running and jumping when their legs are injured.
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 ***
 
@@ -1218,7 +1218,7 @@ With this parameter, you can adjust the chance that a creature takes limb injury
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 ***
 
@@ -1228,7 +1228,7 @@ This parameter sets the damage that the arm needs to accumulate to sustain an in
 
 For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1242,7 +1242,7 @@ If you specify 0 seconds, it will mean never.
 
 This parameter does not affect infected that have spawned with damaged arms.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1255,7 +1255,7 @@ This parameters accepts float values from "0" to infinity.
 
 Attack multiplier for the infected when one or both their arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
 
@@ -1270,7 +1270,7 @@ This parameters accepts float values from "0" to infinity.
 
 The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1283,7 +1283,7 @@ This parameters accepts float values from "0" to infinity.
 
 Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1296,7 +1296,7 @@ This parameters accepts float values from "0" to infinity.
 
 A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1311,7 +1311,7 @@ A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPl
 
 This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1325,7 +1325,7 @@ For example, if the infected leg receives several hits, one for 10 HP and anothe
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1341,7 +1341,7 @@ This parameter does not affect infected that have spawned with damaged legs.
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1363,7 +1363,7 @@ Vanilla infected do not support speeds higher than "3", and there is also no pos
 
 To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
 
@@ -1380,7 +1380,7 @@ Multiplier of the infected's maximum up jump height if one or both legs is damag
 
 This multiplier does not affect vanilla jumps, only jumps introduced by this mod.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1397,7 +1397,7 @@ Using these parameters, it is possible to specify the chances that, upon the spa
 
 First and foremost, the chance of damaging both limbs is calculated, and in case of failure, the chance of damaging a single limb is then computed.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1405,7 +1405,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ### Zombies.AttackCarHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If "0" - disables all _Zombies.AttackCar*_ functions.
 
@@ -1616,7 +1616,7 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.ReactHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If "0" - disables all _Zombies.React*_ functions.
 
@@ -1646,7 +1646,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, these parameters will n
 
 Zombie reaction to fireplace at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1656,7 +1656,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1666,7 +1666,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1676,7 +1676,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to red headtorch at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1686,7 +1686,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to roadflare at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1696,7 +1696,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to roadflare at daytime.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1706,7 +1706,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to chemlight at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1716,7 +1716,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to red chemlight at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1726,7 +1726,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to portable gas lamp at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1736,7 +1736,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to flammable items (torches, burning broom) at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1746,7 +1746,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to spotlight at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1756,7 +1756,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car headlights at night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1766,7 +1766,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to power generator noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1776,7 +1776,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car horn noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1788,7 +1788,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to kitchen timer noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1800,7 +1800,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to alarm clock noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1812,7 +1812,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fuel station explosion noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1824,7 +1824,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fireworks explosions noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1836,9 +1836,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to grenade and other explosive items explosion noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
 Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla explosion noise until they exit this mode and calm down.
 
@@ -1852,7 +1852,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car engine noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1864,7 +1864,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to smoke from smoke grenades.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1874,7 +1874,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to other zombies screams.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1884,9 +1884,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to weapon shot noise.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
 Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla gunshot noise until they exit this mode and calm down.
 
@@ -1903,9 +1903,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
 Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
@@ -1922,7 +1922,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise made by doors when player opens or closes them, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1935,7 +1935,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise of the player falling from obstacles, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1952,7 +1952,7 @@ Also, it's important to remember that if a zombie has reacted to a body fall onc
 
 Separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1969,7 +1969,7 @@ Also, it's important to remember that if a zombie has reacted to a body fall onc
 
 Separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1982,7 +1982,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 When the player coughs, sneezes, laughs, makes a heavy pain sound, or when the player vomits, they irritate the infected. This parameter allows adjusting the infected's reaction to player symptoms. Separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1999,7 +1999,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 The infected's reaction to the player's speech, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2014,7 +2014,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the noise of light (resulting in small stones and firewood) and hard (resulting in large stones and logs) mining, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2027,7 +2027,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the noise of building produced by the player, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2040,7 +2040,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the sounds of the player sawing planks from a stack, separate settings for day and night.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2062,7 +2062,7 @@ This parameter does not limit the radius of action of any irritant described in 
 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
+[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2195,7 +2195,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ### Zombies.DamageToPlayerHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
 
@@ -2251,7 +2251,7 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerBleedingHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Enables or disables bleed handler when attacked by zombies.
 
@@ -2357,7 +2357,7 @@ This parameter can be configured not only for infected but also for animals and 
 
 ### Zombies.DiseasesToPlayerHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 When damaging a player, infected have a chance to transmit any disease to them.
 
@@ -2425,7 +2425,7 @@ Where:
     * The parameter accepts float values from "0" to infinity.
     * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
 * _AddOnlyIfBleeding_
-    * The parameter takes a boolean value, "0" or "1".
+    * Параметр принимает логическое значение "0" или "1".
     * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
     * If bleeding occurs at the moment of hit, the agents are also transmitted;
 
@@ -2478,7 +2478,7 @@ Set this value to "0" to disable player's camera shake.
 
 ### Zombies.PainToPlayerHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Completely disables the pain system and debuffs from creature attacks, accordingly, when this parameter is disabled, all _Zombies.PainToPlayer*_ parameters will cease to function.
 
@@ -2512,9 +2512,9 @@ With this parameter, you can specify the multiplier for this injury, or set the 
 
 The _Zombies.PainToPlayer#LIMB#InBlockMultiplier_ multipliers only work for melee damage. If a character takes ranged damage, the _Zombies.PainToPlayer#LIMB#Multiplier_ multipliers are always used, even if the character is in a block.
 
-You can read more about the pain system [here](Inedia-Pain-system-guide).
+You can read more about the pain system [здесь](Inedia-Pain-system-guide).
 
-Keep in mind that if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled, parameters _Zombies.PainToPlayer*InBlockMultiplier_ will not work either, as the disabling of _Zombies.DamageToPlayerHandlerIsActive_ also disables the block penetration animation necessary for calculating shock damage in these parameters. For more details on how the block penetration animation works and under what conditions it is activated, you can read [here](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured).
+Keep in mind that if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled, parameters _Zombies.PainToPlayer*InBlockMultiplier_ will not work either, as the disabling of _Zombies.DamageToPlayerHandlerIsActive_ also disables the block penetration animation necessary for calculating shock damage in these parameters. For more details on how the block penetration animation works and under what conditions it is activated, you can read [здесь](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured).
 
 The parameter _Zombies.PainToPlayerHeadInBlockMultiplier_ currently doesn't make sense and doesn't work because an infected cannot hit a character in the head if the character is blocking the attack. However, a setting might be introduced in the future that allows this to be ignored, so the parameter is retained.
 
@@ -2571,7 +2571,7 @@ Where #CURRENT_ARMS_INJURY_PERCENT# is the current percentage of arms injury.
 
 Keep in mind that fractures and gunshot wounds to the arms increase the chance of items being knocked out of the player's hands.
 
-You can read more about the pain system [here](Inedia-Pain-system-guide).
+You can read more about the pain system [здесь](Inedia-Pain-system-guide).
 
 This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
@@ -2581,7 +2581,7 @@ This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter 
 
 ### Zombies.DamageToZombieHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Disables all _Zombies.DamageToZombie*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to creatures is controlled by another mod.
 
@@ -2719,7 +2719,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieBodyPartsPiercingIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 In DayZ, bullet ballistics allow bullets to pass through various materials depending on the bullet's kinetic energy and the materials' resistance.
 
@@ -2733,7 +2733,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieAlwaysKillOnBackstab
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Since backstab in the vanilla game has ammo and damage, some types of infected with high HP or defense might not die from a single backstab. Despite the backstab damage being quite substantial, it might be insufficient.
 
@@ -2751,7 +2751,7 @@ This parameter is meaningless if parameter _Zombies.CanBeBackstabbed_ is disable
 
 ### Zombies.DamageToZombieShockToStunHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
@@ -2846,7 +2846,7 @@ This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive
 
 ### Zombies.DamageToZombieShockToStunCumulativeDamage
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, then shock damage, which triggers the stun animation, will accumulate cumulatively.
 
@@ -2957,7 +2957,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.MeleeAttacksDodgeHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled - the infected will slow down by a fraction of a second when approaching a player face to face.
 
@@ -2988,7 +2988,7 @@ If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this pa
 
 ### Zombies.JumpAttackHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the infected will jump toward the player when approaching, attempting to stun and knock them down.
 
@@ -3018,11 +3018,11 @@ If the _Zombies.JumpAttackHandlerIsActive_ parameter is disabled, this parameter
 
 ### Zombies.BloodHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If the parameter is enabled, the infected or animal will be able to bleed like a player.
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 If it's disabled, the vanilla mechanic will be used, meaning no bleeding, not even visually.
 
@@ -3036,7 +3036,7 @@ If this parameter is set to "0", the blood volume in liters will be determined f
 
 weightKg * 0.07
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3048,7 +3048,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 This parameter defines the minimum blood loss rate when a wound is sustained.
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3060,7 +3060,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 This parameter defines the maximum blood loss rate when receiving a wound.
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3074,7 +3074,7 @@ This parameter allows you to set the bleeding reduction rate, which is the speed
 
 This should not be confused with the blood regeneration rate, which is a fixed value, "0" for infected and "0.5" for animals.
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3086,7 +3086,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 With this parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
 
-You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3096,7 +3096,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.BloodSplatParticlesIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to enable or disable blood splatter that a creature leaves on the ground and walls when it is damaged by a weapon capable of causing bleeding.
 
@@ -3110,7 +3110,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.BloodTrailParticlesIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can enable or disable blood trails left by creatures when they are wounded and actively bleeding.
 
@@ -3124,7 +3124,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.BloodPoolParticlesIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can enable or disable blood pools left by creatures when they die with an open wound.
 
@@ -3158,7 +3158,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.ResistContaminatedEffectHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Disables ResistContaminatedEffect handler.
 
@@ -3196,7 +3196,7 @@ The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in
 
 ### Zombies.ScreamHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Set "0" to disable attraction zombies by other zombies screaming.
 
@@ -3379,7 +3379,7 @@ Where:
 
 ### Zombies.CanBeBackstabbedHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Disables CanBeBackstabbed handler.
 
@@ -3412,7 +3412,7 @@ These parameters are not related to Inedia light and noise irritants, they are s
 
 ### Zombies.SizeHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Enabling or disabling the zombie size handler.
 
@@ -3437,7 +3437,7 @@ If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will 
 
 ### Zombies.SizeDamageScalingIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the size of the infected, determined by the _Zombies.Size(From/To)Multiplier_ parameters, will affect the damage the infected receive from the player, as well as the damage the infected inflict on the player.
 
@@ -3453,7 +3453,7 @@ If the _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled, the damage
 
 ### Zombies.SizeBloodVolumeScalingIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the size of the infected, determined by the _Zombies.Size(From/To)Multiplier_ parameters, will affect the volume of the infected's blood.
 
@@ -3465,7 +3465,7 @@ If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will 
 
 ### Zombies.SizeSpeedMultiplierScalingIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the size of the infected, determined by the parameters _Zombies.Size(From/To)Multiplier_, will affect the speed multiplier introduced by the _Zombies.SpeedMultiplierIn*_ parameters.
 
@@ -3479,7 +3479,7 @@ If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will 
 
 ### Zombies.ThrowingProjectilesHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can enable or disable the projectiles throwing system. Disable it if another mod handles this.
 
@@ -3492,7 +3492,7 @@ If you want to prevent infected from throwing projectiles but allow projectiles 
         "SurvivorBase": 1
     },
 
-You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+You can read more about how to configure the projectile throwing system [здесь](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
@@ -3506,7 +3506,7 @@ The essence of it is that the same projectile, such as a stick, can inflict diff
 
 This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase".
 
-You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+You can read more about how to configure the projectile throwing system [здесь](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
 
@@ -3520,7 +3520,7 @@ With this parameter, you can adjust the damage multiplier inflicted by projectil
 
 This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase".
 
-You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+You can read more about how to configure the projectile throwing system [здесь](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
 
@@ -3562,7 +3562,7 @@ Keep in mind that regardless of the conditions, the infected cannot make a throw
 
 Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
 
-You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+You can read more about how to configure the projectile throwing system [здесь](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
 
@@ -3570,7 +3570,7 @@ If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these
 
 ### Zombies.RangeAttacksHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can enable the mechanics of ranged attacks by infected, meaning infected will hit the player from farther distances than in the vanilla version of the game.
 
@@ -3597,7 +3597,7 @@ If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settin
 
 ### Zombies.PreventClustering
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, the mechanic preventing clustering of infected at one point will be activated, thereby reducing the likelihood of collisions in the game engine, which could cause the infected to scatter at high speed in different directions.
 
@@ -3609,7 +3609,7 @@ In [this short video](https://www.youtube.com/watch?v=zPKUPPXsqJw), you can see 
 
 ### Players.SmellsHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
 
@@ -3633,7 +3633,7 @@ By default, the parameter value is set to 1000.
 
 ### Players.FootstepsNoiseHandlerIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
@@ -3739,7 +3739,7 @@ The class name of the building is not case-sensitive.
 
 ### Players.DisableVanillaDoorNoiseSystem
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can enable the vanilla mechanic of infected being irritated by the noise of doors.
 
@@ -3749,7 +3749,7 @@ By default, InediaInfectedAI disables this mechanic, as the mod includes its own
 
 ### Players.OverrideGetHitComponentChances
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If enabled, the hit distribution chances for infected attacks across the player's damage zones introduced by InediaInfectedAI will be used.
 
@@ -3761,7 +3761,7 @@ If, for any reason, you are not satisfied with these chances and this logic, you
 
 ### Players.PainSystemIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can completely disable the InediaInfectedAI pain system.
 
@@ -3769,7 +3769,7 @@ This is necessary, for example, for compatibility with modification "Syberia Pro
 
 Or if you simply want to completely disable limb pain debuffs, just set the value of this parameter to "0".
 
-You can read more about the pain system [here](Inedia-Pain-system-guide).
+You can read more about the pain system [здесь](Inedia-Pain-system-guide).
 
 ***
 
@@ -3788,7 +3788,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ShowPainBadges
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 By using this parameter, you can disable debuff badges introduced by the _Zombies.PainToPlayer*_ mechanics.
 
@@ -3800,7 +3800,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ShowPainBlur
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the blur effect that occurs when a player's limbs are injured.
 
@@ -3810,7 +3810,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ShowMedicationInfo
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 Using this parameter, you can disable hints that players receive when performing actions involving medical items introduced by this mod. For example, medication effects and duration will not be displayed, and the success chance for surgical procedures will not be shown.
 
@@ -3900,7 +3900,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.UnconsciousWhenHeadBreak
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, then upon a head break (extended Inedia break system), the character will have a small chance to lose consciousness at any moment.
 
@@ -3910,7 +3910,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.UnconsciousWhenOverPainedHeadReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, when head injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will lose consciousness for a long time.
 
@@ -3920,7 +3920,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.CrouchWhenOverPainedTorsoReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, when torso injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will be forced to crouch.
 
@@ -3930,7 +3930,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ArmsLowerWhenAimingWithPainedArms
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is active, then if the character looks through the sight of the weapon, holding it with injured arms, he will lower his arms after some time has passed. The time the character can hold the weapon depends on the weight of the weapon and the level of arm injury.
 
@@ -3942,7 +3942,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ArmsLowerWhenOverPainedArmsReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is enabled, when arms injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, then if the character takes aim, he will lower his arms.
 
@@ -4005,7 +4005,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.AuditoryHallucinationsWithPainedHead
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable auditory hallucinations caused by head injury (InediaInfectedAI pain system).
 
@@ -4015,7 +4015,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.VomitWithPainedHead
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable player vomiting caused by head injury (InediaInfectedAI pain system).
 
@@ -4025,7 +4025,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.TinnitusWhenHeadReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the tinnitus sound that players hear when they receive head damage (InediaInfectedAI pain system).
 
@@ -4035,7 +4035,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.BlurWhenHeadReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the screen blur that the player gets when receive head damage (InediaInfectedAI pain system).
 
@@ -4045,7 +4045,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.SoundAttenuationWhenHeadReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the reduction in ambient sounds that the player experiences when receive head damage (InediaInfectedAI pain system).
 
@@ -4055,7 +4055,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.MovementCoordinationImpairmentWhenHeadReceivingHits
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 When a character receives a strong blow to the head (InediaInfectedAI pain system), their movement speed is significantly reduced for 20 seconds (time is reduced by head protection, such as a helmet or mask).
 
@@ -4067,7 +4067,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.PainArmsWhenHitWithoutGloves
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable arm injury (pain, not vanilla, but in the InediaInfectedAI pain system) that the character incurs when dealing damage without gloves to entities or walls.
 
@@ -4077,7 +4077,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ShockIfRunsWithPainedLegs
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the shock that the character receives when trying to run with severely damaged legs (InediaInfectedAI pain system).
 
@@ -4087,7 +4087,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.ShockIfAttackingWithPainedArms
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 With this parameter, you can disable the shock that the character receives when attempting a melee attack with damaged arms (InediaInfectedAI pain system).
 
@@ -4097,11 +4097,11 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.LimbsBreakSystemIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is set to "0", the extended limb fracture system will be completely disabled, reverting everything to the vanilla conditions. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
 
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+You can read more about the fracture system [здесь](Inedia-Pain-system-guide#fractures-system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4113,7 +4113,7 @@ This parameter accepts float values from "0" to "100".
 
 With this parameter, you can set the pain threshold of a limb, starting from which a fracture of the limb becomes possible after receiving damage.
 
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+You can read more about the fracture system [здесь](Inedia-Pain-system-guide#fractures-system).
 
 These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
 
@@ -4130,7 +4130,7 @@ These parameters allow you to specify how long fractures of the arm/torso (ribs)
 
 If you set these parameters to "0", the fracture for the given limb will be disabled.
 
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+You can read more about the fracture system [здесь](Inedia-Pain-system-guide#fractures-system).
 
 These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
 
@@ -4138,7 +4138,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsBreakFromFalls
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to disable limbs fractures for the character from falls from height.
 
@@ -4150,7 +4150,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.LegsBreakFromTraps
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to disable leg fractures for the character from bear traps.
 
@@ -4162,11 +4162,11 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.LimbsDeepWoundSystemIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 If this parameter is set to "0", the limb deep wound system will be completely disabled, reverting everything to the vanilla conditions.
 
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+You can read more about the deep wound system [здесь](Inedia-Pain-system-guide#deep-wounds-system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4183,7 +4183,7 @@ These parameters allow you to specify how long deep wounds of the head/arms/legs
 
 If you set these parameters to "0", the deep wound for the given limb will be disabled.
 
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+You can read more about the deep wound system [здесь](Inedia-Pain-system-guide#deep-wounds-system).
 
 These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
 
@@ -4197,7 +4197,7 @@ The bleeding rate of vanilla cuts remained too high in the context of deep wound
 
 This setting does not apply to bots and NPCs, as they have deep wounds disabled because they cannot treat them. Therefore, they should bleed from vanilla cuts just like in the vanilla game.
 
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+You can read more about the deep wound system [здесь](Inedia-Pain-system-guide#deep-wounds-system).
 
 These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
 
@@ -4205,7 +4205,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsDeepWoundFromFalls
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to disable limbs deep wounds for the character from falls from height.
 
@@ -4215,7 +4215,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LegsDeepWoundFromTraps
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to disable leg deep wounds for the character from bear traps.
 
@@ -4227,11 +4227,11 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsBulletSystemIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to enable or disable the character's bullet wound system.
 
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
+You can read more about the bullet system [здесь](Inedia-Pain-system-guide#bullet-wounds-system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4243,7 +4243,7 @@ This parameter accepts float values from "0" to infinity.
 
 This parameter allows you to set the time until the second stage begins if the player does not remove the bullet from the body.
 
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
+You can read more about the bullet system [здесь](Inedia-Pain-system-guide#bullet-wounds-system).
 
 These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
 
@@ -4251,11 +4251,11 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.InternalBleedingSystemIsActive
 
-The parameter takes a boolean value, "0" or "1".
+Параметр принимает логическое значение "0" или "1".
 
 This parameter allows you to enable or disable the character's internal bleeding system.
 
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
+You can read more about the internal bleeding system [здесь](Inedia-Pain-system-guide#internal-bleeding-system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4267,7 +4267,7 @@ This parameter accepts float values from "0" to infinity.
 
 This parameter allows you to set the character's internal bleeding rate (ml/sec) when it is active.
 
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
+You can read more about the internal bleeding system [здесь](Inedia-Pain-system-guide#internal-bleeding-system).
 
 These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
 
