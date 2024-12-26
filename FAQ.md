@@ -361,15 +361,15 @@ Due to the fact that the section describing the pain system is very large, it ha
 
 ### How to affect the Inedia pain system with custom medicines and statuses from other mods?
 
-You can read about the medical items introduced by this mod, as well as how to make your own custom item medical with specific properties, [here](Inedia-Medicine-guide).
+Вы можете прочитать о медицинских предметах, представленных в этом моде, а также о том, как создать свой собственный медицинский предмет с определенными свойствами, [здесь] (Inedia-Medicine-guide).
 
 ***
 
-### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
+### Сильные боссы и мутанты на моем сервере умирают от кровотечения как это настроить?
 
-There are several ways to address this issue.
+Есть несколько способов решить эту проблему.
 
-You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0" for that boss/mutant:
+Вы можете полностью отключить систему кровотечения для конкретного босса/мутанта, установив для параметра _Zombies.BloodHandlerIsActive_ значение «0» для этого босса/мутанта:
 
     {
         "Zombies": {
@@ -462,7 +462,7 @@ The _Zombies.BloodParticlesBirthRateLimit_ parameter allows you to reduce the "b
 
 ***
 
-### Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?
+### Сильные боссы и мутанты на моем сервере получают дебаффы атаки и скорости от урона как это настроить?
 
 There are several ways to address this issue.
 

@@ -1,22 +1,22 @@
-Welcome to the InediaInfectedAI wiki!
+Добро пожаловать на вики InediaInfectedAI!
 
 ### Introduction
 
-📋 [Configuration guide](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
+📋 [Руководство по настройке](Configuration-guide) для настройки модификации, если вы установили модификацию впервые и не знаете с чего начать.
 
-⚠ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
+⚠ Если на вашем сервере используются нестандартные двери, открывающиеся с помощью карточек-ключей, обязательно прочитайте [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
 
-⚠ If you have mutants or bosses on your server, read this FAQ items:
-* [Item 1](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
-* [Item 2](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
+⚠ Если у вас на сервере есть мутанты или боссы, прочитайте следующие вопросы и ответы:
+* [Item 1](FAQ#Сильные-боссы-и-мутанты-на-моем-сервере-умирают-от-кровотечения-как-это-настроить)
+* [Item 2](FAQ#Сильные-боссы-и-мутанты-на-моем-сервере-получают-дебаффы-атаки-и-скорости-от-урона-как-это-настроить)
 
 ### Contents
 
-* 📚 [Description](Description)
-  * 🛠️ [Configuration file](Description#configuration-file)
-  * 🔐 [Admin privileges and commands](Description#admin-privileges-and-commands)
-  * 📄 [Configuration options](Description#configuration-options)
-  * 📄 [Inedia Pain system guide](Inedia-Pain-system-guide)
+* 📚 [Описание](Description)
+  * 🛠️ [Файл конфигурации](Description#Файл-конфигурации)
+  * 🔐 [Привилегии и команды администратора](Description#Привилегии-и-команды-администратора)
+  * 📄 [Параметры конфигурации](Description#Параметры-конфигурации)
+  * 📄 [Руководство по системе Inedia Pain](Inedia-Pain-system-guide)
     * 📄 [Visual guide EN](Inedia-Pain-System-Visual-Guide-EN)
     * 📄 [Visual guide RU](Inedia-Pain-System-Visual-Guide-RU)
   * 📄 [Inedia Medicine guide](Inedia-Medicine-guide)
