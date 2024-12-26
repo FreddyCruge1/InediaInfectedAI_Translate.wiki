@@ -4481,32 +4481,32 @@ Ideally, this setting should have been moved to the client, but since I’m too 
 
 ### BloodParticleDurationSeconds
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-This parameter allows you to set the lifetime of a blood particle on the client in seconds. For 2/3 of this time, the particle will remain unchanged, and for the remaining 1/3, it will slowly fade away.
+Этот параметр позволяет установить время жизни частицы крови на клиенте в секундах. 2/3 этого времени частица останется неизменной, а оставшуюся 1/3 будет медленно угасать.
 
-Ideally, this setting should have been moved to the client, but since I’m too lazy to create an interface, I didn’t do it. However, on the server side, you can influence this value globally for all clients using this parameter.
+В идеале эту настройку надо было перенести на клиент, но так как мне лень создавать интерфейс, я этого не сделал. Однако на стороне сервера вы можете влиять на это значение глобально для всех клиентов, используя этот параметр.
 
-Keep in mind that if this parameter is set to a value greater than zero, the vanilla blood particle system, as well as possibly some modded systems, will be disabled. To restore them, you need to set this parameter to "0", which will disable the blood particle system of "InediaInfectedAI".
+Имейте в виду, что если для этого параметра установлено значение больше нуля, система частиц ванильной крови, а также, возможно, некоторые модифицированные системы, будут отключены. Чтобы их восстановить, вам необходимо установить этот параметр на «0», что отключит систему частиц крови «InediaInfectedAI».
 
 ***
 
 ### SaveConfigAfterInit
 
-If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory after the server starts.
+Если этот параметр включен - файл конфигурации на диске будет синхронизирован с файлом конфигурации в памяти сервера после запуска сервера.
 
-This means that all parameters missing from the configuration file on disk will be added to the file after the server starts.
+Это означает, что все параметры, отсутствующие в файле конфигурации на диске, будут добавлены в файл после запуска сервера.
 
-This will not overwrite the parameters you have already configured, it will only add missing ones.
+Это не перезапишет уже настроенные параметры, а лишь добавит недостающие.
 
-The functionality has not been tested, use it at your own risk. I also recommend saving your current configuration file before use, just in case.
+Функционал не проверялся, используйте на свой страх и риск. Я также рекомендую на всякий случай сохранить текущий файл конфигурации перед использованием.
 
-By default, this parameter is disabled.
+По умолчанию этот параметр отключен.
 
-To enable, set this parameter to "1" and restart the server. All parameters that are missing in the configuration file will appear in it.
+Чтобы включить, установите для этого параметра значение «1» и перезапустите сервер. В нем появятся все параметры, которых нет в файле конфигурации.
 
-Note that if a certain parameter is missing from the configuration, when _SaveConfigAfterInit_ is enabled, the default value of this parameter will be added, which may not match the values during configuration file initialization.
-For example, the parameter _ThrowingProjectilesHandlerProjectilesList_ is empty array by default, so it will appear as empty array when using _SaveConfigAfterInit_. However, during the initial creation of the configuration file, projectile bindings are added to it.
+Обратите внимание: если в конфигурации отсутствует определенный параметр, то при включении _SaveConfigAfterInit_ будет добавлено значение этого параметра по умолчанию, которое может не совпадать со значениями во время инициализации файла конфигурации.
+Например, параметр _ThrowingProjectilesHandlerProjectilesList_ по умолчанию представляет собой пустой массив, поэтому при использовании _SaveConfigAfterInit_ он будет отображаться как пустой массив. Однако при первоначальном создании файла конфигурации в него добавляются привязки снарядов.
 
 ***
 

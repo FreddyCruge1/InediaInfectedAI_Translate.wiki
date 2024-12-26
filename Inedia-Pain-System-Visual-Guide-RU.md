@@ -1,3 +1,3 @@
-[Link](Inedia-Pain-system-guide) to the full description of the pain system.
+[Ссылка](Inedia-Pain-system-guide) к полному описанию болевой системы.
 
 ![Inedia-Pain-System-Visual-Guide-RU](Inedia-Pain-System-Visual-Guide-RU.png)

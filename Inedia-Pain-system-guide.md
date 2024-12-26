@@ -14,27 +14,27 @@ Visual guide for the Inedia Pain System:
 
 # Pain system
 
-When receiving shock damage to any limb (head, arms, legs, torso), the player incurs pain that apply a specific debuff corresponding to that body part.
+При получении шокового повреждения любой конечности (головы, рук, ног, туловища) игрок испытывает боль, которая накладывает определенный дебафф, соответствующий этой части тела.
 
-This can be any damage, damage from infected, from animals, from players, as well as from explosions (explosions always damage the head, and can also damage multiple limbs at the same time). Hitting walls and creatures with your bare hands will also cause damage to your hands, and falling from heights will cause damage to your legs (and other limbs if the height is significant).
+Это могут быть любые повреждения, урон от зараженных, от животных, от игроков, а также от взрывов (взрывы всегда повреждают голову, а также могут повредить несколько конечностей одновременно). Удары по стенам и существам голыми руками также повредят ваши руки, а падение с высоты приведет к повреждению ног (и других конечностей, если высота значительная).
 
-When damage is received, the corresponding icon appears at the bottom right of the screen. The color of the icon changes depending on the intensity of the pain, ranging from yellow to red. The character's screen will blur depending on the number of limbs with pain and the intensity of the pain, but this blur can be disabled using the parameter _Players.ShowPainBlur_.
+При получении урона в правом нижнем углу экрана появляется соответствующий значок. Цвет значка меняется в зависимости от интенсивности боли: от желтого до красного. Экран персонажа будет размываться в зависимости от количества конечностей с болью и интенсивности боли, но это размытие можно отключить с помощью параметра _Players.ShowPainBlur_.
 
-Each limb has a percentage of pain ranging from 0% to 100%. When an pain is sustained to a limb, the percentage increases.
+Каждая конечность имеет процент боли в диапазоне от 0% до 100%. Когда боль сохраняется в конечности, процент увеличивается.
 
-The pain received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. There is also the possibility to influence the resulting damage for any type of infected using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable pain to a particular limb, simply set this multiplier to "0".
+Боль, получаемая конечностями, зависит от брони персонажа, поэтому шлем и жилет имеет смысл носить даже на PvE-серверах, чтобы уменьшить боль и травмы. Также есть возможность влиять на получаемый урон для любого типа зараженных с помощью множителей, параметров _Zombies.PainToPlayer#LIMB#Multiplier_ и _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. Если вы хотите отключить боль в определенной конечности, просто установите этот множитель на «0».
 
-If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0".
+Если вы хотите полностью отключить систему боли, установите параметр _Players.PainSystemIsActive_ на «0».
 
-If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase". Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
-The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
+Если вы хотите отключить систему боли за урон, который игроки получают от других игроков, но оставить ее за урон от зараженных и животных, отключите параметр _Zombies.PainToPlayerHandlerIsActive_ для класса «SurvivorBase». Обратите внимание, что в модификации InediaInfectedAI также присутствует урон от снарядов, которые сами по себе являются отдельными сущностями, наносящими урон и не затронутыми данным параметром. Чтобы отключить боль, причиняемую снарядами, необходимо установить параметр снаряда _Parameters.TargetPainMultiplier_ на «0» для всех снарядов.
+Сами снаряды настраиваются в параметре [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-Pain in each limb naturally decreases at a rate of 0.1% per second by default, but this can be adjusted using parameter _Players.PainHealingRatePerSecondPercent_. If you need to accelerate limb recovery (debuffs will be active for less time), simply increase the value of this parameter.
+По умолчанию боль в каждой конечности естественным образом уменьшается со скоростью 0,1% в секунду, но этот параметр можно настроить с помощью параметра _Players.PainHealingRatePerSecondPercent_. Если вам нужно ускорить восстановление конечностей (дебаффы будут действовать меньше времени), просто увеличьте значение этого параметра.
 
-There are 3 levels of limb pain:
-* Level 1 (yellow icon) - limb pain ranges from 10% to 30%;
-* Level 2 (orange icon) - limb pain ranges from 30% to 50%;
-* Level 3 (red icon) - limb pain ranges from 50% to 100%;
+Существует 3 уровня боли в конечностях:
+* Уровень 1 (желтый значок) - боль в конечности колеблется от 10 до 30 %;
+* Уровень 2 (оранжевый значок) - боль в конечности составляет от 30 до 50 %;
+* Уровень 3 (красный значок) - боль в конечности колеблется от 50 до 100 %;
 
 Depending on the level of pain, corresponding debuffs are applied to the limb:
 
