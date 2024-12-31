@@ -1,5 +1,5 @@
 ### ☑️ 1) New types of injuries have been added to the pain system.
-The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated. Information about the new pain system is available [here](Inedia-Pain-system-guide).
+The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated. Information about the new pain system is available [здесь](Inedia-Pain-system-guide).
 
 In addition to the pain system, this modification introduces a [medical system](Inedia-Medicine-guide) that includes a range of medications and medical tools to counteract debuffs and injuries from the pain system, and also allows you to equip any vanilla or custom items and liquids with these properties.
 
@@ -15,7 +15,7 @@ Links to visual guide of the updated Inedia Pain System:
         * Having a high-quality "Splint Kit" (bone regeneration: x3) and calcium tablets (bone regeneration: x2), you get a bone regeneration factor of x6. As a result, the break will heal in 300 seconds, which matches the duration of one calcium tablet.
         * When consuming Vikasol (wounds regen: x2), the recovery time of a deep wound will be halved, which, in combination with a Hemostatic Dressing (wounds regen : x3), will give a recovery multiplier of 6 times, and the deep wound will heal in 1800 / 6 = 300 seconds, which is the duration of one Vikasol tablet.
         * When treating a deep wound with vanilla bandages, which last for 600 seconds and have a limb regeneration rate of 1.5, you will heal the limb with exactly 1 bandage and 2 Vikasol tablets, i.e., 1800 / (1.5 * 2) = 600 seconds (the duration of one bandage and two tablets).
-* Fixed an issue where performing actions with pain in the arm caused excessive shock damage when a leg fracture was active. Additionally, now actions affecting shock damage from arm pain (parameter _Players.ArmsPainShockDamageActions_) can be configured through base classes. Actions of eating and taking pills are excluded from those causing shock to injured arms, as it is not very logical. To achieve this, these actions were added to the _Players.ArmsPainShockDamageActions_ parameter. Therefore, for this update to work with old configurations, you need to manually update the parameter _Players.ArmsPainShockDamageActions_. The current value of the parameter can be found in the default configuration file, which is always available [here](Default-configuration-file).
+* Fixed an issue where performing actions with pain in the arm caused excessive shock damage when a leg fracture was active. Additionally, now actions affecting shock damage from arm pain (parameter _Players.ArmsPainShockDamageActions_) can be configured through base classes. Actions of eating and taking pills are excluded from those causing shock to injured arms, as it is not very logical. To achieve this, these actions were added to the _Players.ArmsPainShockDamageActions_ parameter. Therefore, for this update to work with old configurations, you need to manually update the parameter _Players.ArmsPainShockDamageActions_. The current value of the parameter can be found in the default configuration file, which is always available [здесь](Default-configuration-file).
 * A major refactoring was made in the update, with the entire pain system being moved from _PlayerBase_ to a separate class. This is one of the largest updates to this modification, so if you have overridden any pain system methods, it is likely that they will stop working. The entire pain system is now contained in the _PainManager_ class. Additionally, if anyone has modified the layout or interacted with the HUD through scripts, be aware that the layout have changed, and the HUD rendering scripts have undergone significant changes.
 * The parameter _Players.LegsBreakDurationSeconds_ now affects the duration of vanilla leg fractures, so keep this in mind if you have modified this duration using scripts, as conflicts may arise. Additionally, the duration of leg fractures is influenced by all the new medicine related to fractures.
 * Parameters have been added to influence the chance of receiving a fracture or deep wound for each type of creature separately:
@@ -32,7 +32,7 @@ The medical system includes a range of medications and medical tools that counte
 
 It also allows you to assign the properties of any new medical item to any vanilla or custom item with flexible configuration options.
 
-A description of the new medical system is available [here](Inedia-Medicine-guide).
+A description of the new medical system is available [здесь](Inedia-Medicine-guide).
 
 **Information that should also be noted:**
 * Painkillers now regenerate HP while they are active, depending on the level of the painkiller.

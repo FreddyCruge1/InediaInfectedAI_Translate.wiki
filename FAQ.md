@@ -25,7 +25,7 @@
 
 ### Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?
 
-You can find a detailed guide on the initial configuration [here](Configuration-guide).
+You can find a detailed guide on the initial configuration [здесь](Configuration-guide).
 
 If the server is ignoring your configuration parameters, please refer to [this FAQ item](#i-set-some-parameters-in-configuration-file-but-server-ignores-them).
 
@@ -49,7 +49,7 @@ Also be sure to check the server crash report, as the online validator cannot de
 
 ### Where can I view the default configuration file?
 
-If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [здесь](Default-configuration-file). It gets updated after each modification update.
 
 ***
 
@@ -337,7 +337,7 @@ You can completely disable the pain system (including fractures/deep wounds/bull
 
 You can also disable any type of injury (fractures/deep wounds/bullet wounds/internal bleedings) individually. More detailed information can be found in the Inedia pain system description.
 
-You can read more about the Inedia pain system [here](Inedia-Pain-system-guide).
+You can read more about the Inedia pain system [здесь](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 
@@ -349,13 +349,13 @@ If you want to disable the pain system for the damage that players receive from 
 Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
 The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-You can find information on how to configure the parameters for different types of entities [here](Description#configuration-options).
+You can find information on how to configure the parameters for different types of entities [здесь](Description#configuration-options).
 
 ***
 
 ### How does the player pain system work?
 
-Due to the fact that the section describing the pain system is very large, it has been moved [here](Inedia-Pain-system-guide).
+Due to the fact that the section describing the pain system is very large, it has been moved [здесь](Inedia-Pain-system-guide).
 
 ***
 
@@ -389,9 +389,9 @@ Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is
 
 This modification also includes a mechanic for blood splatters when a creature takes damage, blood trails when a creature is wounded, and blood pools that form when a creature dies with an open wound. Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable/disable this blood particles.
 
-You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
 
-More information on how the blood and bleeding system works can be found [here](#how-does-the-blood-and-bleeding-system-work).
+More information on how the blood and bleeding system works can be found [здесь](#how-does-the-blood-and-bleeding-system-work).
 
 ***
 
@@ -470,9 +470,9 @@ You can disable the injury system entirely for the specific boss/mutant by setti
 
 If you don't want to disable the injury system entirely, you can try increasing the amount of damage the infected needs to incur limb injury (parameters _InjuryHandlerDamageThresholdToInjury(Arm/Leg)_). By default, it is set to 30 HP, but you can adjust it to 500 HP, 1000 HP, and beyond.
 
-You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
 
-Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-work).
+Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [здесь](#how-does-the-injury-and-debuff-system-work).
 
 ***
 

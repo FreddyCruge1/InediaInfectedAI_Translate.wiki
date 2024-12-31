@@ -154,7 +154,7 @@
 "all" - означает, что это значение будет применяться ко всем зомби на сервере, если для них не настроено отдельное значение, "all" это своего рода значение по умолчанию, применяемое к существам, у которых нет собственных настроек,
 "all" всегда присутствует, даже если вы удалите "все". в конфиге, мод установит значение по умолчанию, жестко заданное в коде.
 
-Вы также можете задать параметр для определенной группы зомби (подробнее о группах вы можете прочитать в описании параметра [Zombies.Groups](Description#zombiesgroups)).
+Вы также можете задать параметр для определенной группы зомби (подробнее о группах вы можете прочитать в описании параметра [Zombies.Groups](Description#ЗомбиГруппы)).
 
 Например, так можно дать всем военным зомби иммунитет к токсичным зонам:
 
@@ -193,13 +193,13 @@
 
 Точное имя класса имеет приоритет над базовым классом, базовый класс имеет приоритет над группой, а группа имеет приоритет над "все".
 
-Более подробную информацию о группах можно найти в описании параметра [Zombies.Groups](Description#zombiesgroups).
+Более подробную информацию о группах можно найти в описании параметра [Zombies.Groups](Description#ЗомбиГруппы).
 
 Некоторые параметры, ⚠ **это указано в их описании** ⚠, также можно настроить для животных или выживших. При настройке параметра для выживших используется специальный класс SurvivorBase. Если в описании параметра не указано, к каким существам он применяется, он ⚠ **работает только для зараженных и не распространяется на выживших или животных** ⚠.
 
 ***
 
-### Zombies.Groups
+### Зомби.Группы
 
 Этот параметр представляет собой глобальный список групп и не настраивается индивидуально для каждого существа.
 
@@ -874,11 +874,11 @@ If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUn
         ...
     }
 
-These settings do not apply to animals from certain mods that manage relationships between these animals and the infected themselves, for example, the "DayZ-Dog" mod.
+Данные настройки не распространяются на животных из некоторых модов, управляющих отношениями между этими животными и самими зараженными, например, мод "DayZ-Dog".
 
-The class name of a custom animal can take either the exact class name or the name of the base class, and it is not case-sensitive.
+Имя класса пользовательского животного может принимать либо точное имя класса, либо имя базового класса, без учета регистра.
 
-If a custom animal is not present in the list and is not inherited from any of the vanilla animal classes, it will use the "all" value. In the example above, this value is set to "0", meaning that such an animal will be friendly with infected.
+Если пользовательское животное отсутствует в списке и не унаследовано ни от одного из ванильных классов животных, оно будет использовать значение «все». В приведенном выше примере это значение установлено на «0», что означает, что такое животное будет дружить с зараженным.
 
 Если параметр _Zombies.AttackAnimalsHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -886,15 +886,15 @@ If a custom animal is not present in the list and is not inherited from any of t
 
 ### Zombies.FriendlyNPC
 
-With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that creatures will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
+С помощью этого параметра вы можете указать классы или базовые классы выживших NPC (включая ботов ИИ), которых существа не будут атаковать. Они также не будут реагировать на раздражители этих NPC, такие как выстрелы, запахи, шум и свет. Важным условием является то, что класс NPC должен быть потомком SurvivorBase.
 
-Thus, it becomes possible to make certain creatures friendly towards NPCs, while leaving others hostile.
+Таким образом, становится возможным сделать одних существ дружественными по отношению к NPC, а других оставить враждебными.
 
-Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the creature cease attacking it, but the NPC will also stop attacking the creature.
+На данный момент полностью реализована поддержка NPC из модификации «DayZ-Expansion-AI». Это означает, что если указан NPC из этой модификации, то не только существо перестанет его атаковать, но и NPC перестанет атаковать существо.
 
-As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by creature on NPCs, but not vice versa. This is because to disable attacks by NPCs on creature, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
+Насчет других модификаций сказать сложно. Скорее всего, использование этого параметра отключит атаки существа на NPC, но не наоборот. Это связано с тем, что для отключения атак NPC на существо необходимо изучить и изменить конкретный мод. Это было сделано для «DayZ-Expansion-AI», но не для других модов.
 
-Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI" friendly to all creatures:
+Вот пример того, как сделать нескольких выживших NPC из «DayZ-Expansion-AI» дружелюбными ко всем существам:
 
     "Zombies": {
         ...
@@ -907,9 +907,9 @@ Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI"
         ...
     }
 
-If you want to make an creatures friendly towards all NPCs on the server, use the "SurvivorBase" class.
+Если вы хотите сделать существо дружественным ко всем NPC на сервере, используйте класс SurvivorBase.
 
-This parameter can be set not only for infected classes, but also for animals.
+Этот параметр можно устанавливать не только для зараженных классов, но и для животных.
 
 ***
 
@@ -917,43 +917,43 @@ This parameter can be set not only for infected classes, but also for animals.
 
 Параметр принимает логическое значение "0" или "1".
 
-Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
+Включает или отключает режим поиска, при котором зомби долго ищут игрока. При отключении этого режима многие другие функции (взлом дверей, реакция на свет, шум, запахи, крики) работать не будут.
 
 ***
 
 ### Zombies.SearchSphereRadiusIncreaseEverySeconds
 
-By how many meters will radius of search sphere increase every second.
+На сколько метров будет увеличиваться радиус сферы поиска каждую секунду?
 
 ***
 
 ### Zombies.SearchSphereDistanceToRadiusMultiplier
 
-Parameter accepts float values from "0" to "1".
+Параметр принимает значения с плавающей запятой от «0» до «1».
 
-The multiplier by which distance from zombie to source of irritation will be multiplied and as a result radius of search sphere will be obtained.
+Множитель, на который будет умножено расстояние от зомби до источника раздражения и в результате получится радиус сферы поиска.
 
 ***
 
 ### Zombies.SearchSphereRadiusMin
 
-Minimum radius of search sphere.
+Минимальный радиус сферы поиска.
 
-If, after creating the sphere, its radius is less than the value specified in this parameter, it will be set to the value specified in this parameter.
+Если после создания сферы ее радиус меньше значения, указанного в этом параметре, ему будет установлено значение, указанное в этом параметре.
 
 ***
 
 ### Zombies.SearchSphereRadiusMax
 
-The maximum radius of search sphere.
+Максимальный радиус сферы поиска.
 
-If, after creating the sphere, its radius exceeds the value specified in this parameter, it will be set to the value specified in this parameter.
+Если после создания сферы ее радиус превышает значение, указанное в этом параметре, ему будет установлено значение, указанное в этом параметре.
 
 ***
 
 ### Zombies.SearchSphereRadiusBurst
 
-The maximum radius of search sphere. If this radius is exceeded, the sphere bursts and zombie goes into vanilla calm mode.
+Максимальный радиус сферы поиска. Если этот радиус превышен, сфера лопается, и зомби переходит в ванильный режим спокойствия.
 
 ***
 
@@ -961,9 +961,9 @@ The maximum radius of search sphere. If this radius is exceeded, the sphere burs
 
 Параметр принимает логическое значение "0" или "1".
 
-Switches zombie speed processing to vanilla mode.
+Переключает обработку скорости зомби в ванильный режим.
 
-If vanilla mechanics are required or zombie speed is handled by another mod - set this parameter to "0".
+Если требуется ванильная механика или скорость зомби обрабатывается другим модом — установите этот параметр на «0».
 
 ***
 
@@ -974,23 +974,23 @@ If vanilla mechanics are required or zombie speed is handled by another mod - se
 ### Zombies.SpeedMinimumInChaseMode
 ### Zombies.SpeedLimitInChaseMode
 
-The parameters accepts float values from "0" to "3".
+Параметры принимают значения с плавающей запятой от «0» до «3».
 
-Using these parameters, you can specify the maximum and minimum speed of infected in calm, search and chase modes.
+Используя эти параметры, вы можете указать максимальную и минимальную скорость зараженных в режимах спокойствия, поиска и погони.
 
-Based on my tests, these values correspond to the following types of movement:
-* "1" - walking
-* "2.1" - jogging
-* "3" - sprinting
+По моим тестам эти значения соответствуют следующим типам движения:
+* "1" - ходьба
+* "2.1" - бег трусцой
+* "3" - спринт
 
-Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation.
+Ванильные зараженные не поддерживают скорость выше «3», а также нет возможности ускорять/замедлять зараженных в анимации ходьбы или бега.
 
-To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
+Чтобы иметь возможность более гибко влиять на эти скорости, вы можете использовать параметры _Zombies.SpeedMultiplier*_. Более подробную информацию о том, как они работают, можно найти в описаниях параметров.
 
-Remember that:
-* The infected speed in search mode cannot be less than "1", so values of parameter _Zombies.SpeedLimitInSearchMode_ below "1" are meaningless.
+Помните, что:
+* Скорость заражения в режиме поиска не может быть меньше "1", поэтому значения параметра _Zombies.SpeedLimitInSearchMode_ ниже "1" не имеют смысла.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
+Если параметр _Zombies.SpeedHandlerIsActive_ отключен, эти параметры не будут работать.
 
 ***
 
@@ -998,27 +998,27 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will no
 ### Zombies.SpeedMultiplierInSearchMode
 ### Zombies.SpeedMultiplierInChaseMode
 
-The parameters accepts float values.
+Параметры принимают значения с плавающей запятой.
 
-Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
+Ванильные зараженные не поддерживают скорость выше «3», а также нет возможности ускорять/замедлять зараженных в анимации ходьбы или бега. Поэтому эти параметры были введены для усиления или уменьшения влияния на скорость зараженных.
 
-If the value of this parameter is different from "1", then each frame the position of the infected will be shifted in the direction or against the direction of its movement depending on the multiplier. A multiplier of "0.5" means that the infected speed will be half of the vanilla speed, while a multiplier of "2" means that the infected speed will be twice the vanilla speed. If the multiplier is "1", there will be no influence on the speed.
+Если значение этого параметра отлично от «1», то каждый кадр положение зараженного будет смещаться по направлению или против направления его движения в зависимости от множителя. Множитель «0,5» означает, что скорость заражения будет равна половине скорости ванили, а множитель «2» означает, что скорость заражения будет в два раза выше скорости ванили. Если множитель равен «1», влияния на скорость не будет.
 
-Thus, this parameter does not alter the animation of the infected but merely nudges them in one direction or another. Therefore, in the case of high speeds, a skating effect will be observed, these are the costs of this functionality.
+Таким образом, этот параметр не меняет анимацию зараженных, а лишь подталкивает их в ту или иную сторону. Поэтому в случае высоких скоростей будет наблюдаться эффект скейтинга, это издержки данного функционала.
 
-No matter what value is set for this parameter, the speed of the infected will never exceed ~50 km/h and will be capped at this value. This is because at high speeds, the distance moved by the infected within one frame becomes very large, allowing them to pass through doors and textures.
+Независимо от того, какое значение установлено для этого параметра, скорость зараженных никогда не превысит ~50 км/ч и будет ограничена этим значением. Это связано с тем, что на высоких скоростях расстояние, проходимое зараженными в пределах одного кадра, становится очень большим, что позволяет им проходить сквозь двери и текстуры.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
+Если параметр _Zombies.SpeedHandlerIsActive_ отключен, эти параметры не будут работать.
 
 ***
 
 ### Zombies.SpeedNoLimitsFromDistanceMeters
 
-This parameter allows specifying the distance in meters between the player and the infected, within which there will be no speed restrictions for the infected.
+Этот параметр позволяет указать расстояние в метрах между игроком и зараженным, в пределах которого для зараженных не будет ограничений скорости.
 
-In this way, for those who prefer slow, walking infected, there is an opportunity to make them slightly more dangerous, as they approach the player, they will be able to accelerate from a certain distance.
+Таким образом, для тех, кто предпочитает медленных, ходячих зараженных, есть возможность сделать их немного опаснее, поскольку при приближении к игроку они смогут ускоряться с определенного расстояния.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.SpeedHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1026,15 +1026,15 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not
 
 Параметр принимает логическое значение "0" или "1".
 
-Whether smells handler is active. If "1" - zombie will react to players smells.
+Активен ли обработчик запахов. Если "1" - зомби будет реагировать на запахи игроков.
 
 ***
 
 ### Zombies.SmellsSphereRadius
 
-The radius of sphere around zombie that it smells inside.
+Радиус сферы вокруг зомби, которую он чувствует внутри.
 
-If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.SmellsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1042,25 +1042,25 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 Параметр принимает логическое значение "0" или "1".
 
-If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
+Если параметр включен, зараженные не будут реагировать на запах игрока, когда тот находится рядом со спиной зараженного. Это исключает ситуации, когда зараженные реагируют на запах игрока, пытающегося совершить скрытное убийство, и не позволяют ему завершить его. Теперь совершить скрытное убийство станет намного проще.
 
-The player being nearby means being within a distance less than _Zombies.SmellsSphereRadius_ * 3 meters.
+Нахождение игрока рядом означает, что он находится на расстоянии менее _Zombies.SmellsSphereRadius_ * 3 метра.
 
-If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.SmellsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.SmellsLossInterestAfterReactionForSeconds
 
-The parameter allows specifying the number of seconds for which the smell mechanics will be disabled after the infected detects the player's smell.
+Параметр позволяет указать количество секунд, в течение которых механика запаха будет отключена после того, как зараженный обнаружит запах игрока.
 
-This is necessary in situations where the radius of the infected's olfaction sphere (parameter _Zombies.SmellsSphereRadius_) is significantly increased.
+Это необходимо в ситуациях, когда радиус обонятельной сферы зараженного (параметр _Zombies.SmellsSphereRadius_) значительно увеличен.
 
-For example, if the olfaction sphere radius is set to 30 meters, infected will constantly react to the player's smell and won't disperse even if the player hides on a rooftop, preventing them from escaping.
+Например, если радиус обонятельной сферы установлен на 30 метров, зараженные будут постоянно реагировать на запах игрока и не разойдутся, даже если игрок спрячется на крыше, не давая ему сбежать.
 
-If you set this parameter to, for example, 300 seconds (5 minutes), after the initial reaction, the infected won't respond to the player's smell for 5 minutes. Consequently, they will disperse while the player remains on the rooftop, thus enabling the player to escape.
+Если вы установите этот параметр, например, на 300 секунд (5 минут), то после первоначальной реакции зараженный не будет реагировать на запах игрока в течение 5 минут. Следовательно, они разойдутся, пока игрок останется на крыше, что позволит игроку сбежать.
 
-If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.SmellsHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1068,43 +1068,43 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can jump on obstacles up.
+Могут ли зомби прыгать по препятствиям вверх.
 
 ***
 
 ### Zombies.UpJumpHeightMax
 
-Maximum height a zombie can jump.
+Максимальная высота, на которую может прыгнуть зомби.
 
-This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.UpJumpHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.UpJumpImpulseDamageChancePercent
 
-With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
+С помощью этого параметра вы можете установить процентную вероятность того, что зомби в момент столкновения с игроком во время прыжка нанесет ему урон.
 
-This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.UpJumpHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.UpJumpChancePercent
 
-With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
+С помощью этого параметра вы можете указать вероятность в процентах, что зараженный прыгнет, когда ему представится такая возможность.
 
-This parameter works well in conjunction with the _Zombies.UpJumpCooldownSeconds_ parameter, allowing you to specify a cooldown in seconds. During this cooldown, the infected is not allowed to jump, whether it is after successfully executing a jump or experiencing a failed attempt.
+Этот параметр хорошо работает в сочетании с параметром _Zombies.UpJumpCooldownSeconds_, позволяя указать время восстановления в секундах. Во время этого периода восстановления зараженному не разрешается прыгать, будь то после успешного прыжка или неудачной попытки.
 
-This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.UpJumpHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.UpJumpCooldownSeconds
 
-With this parameter, you can specify the cooldown in seconds, during which the infected is not allowed to jump after either successfully executing a jump or experiencing a failed attempt.
+С помощью этого параметра вы можете указать время восстановления в секундах, в течение которого зараженному не разрешается прыгать после успешного выполнения прыжка или неудачной попытки.
 
-The cooldown is activated anyway, even if the jump chance failed due to the _Zombies.UpJumpChancePercent_ parameter being less than 100%.
+Перезарядка активируется в любом случае, даже если шанс прыжка не удался из-за того, что параметр _Zombies.UpJumpChancePercent_ меньше 100%.
 
-This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.UpJumpHandlerIsActive_ отключен.
 
 ***
 
@@ -1112,7 +1112,7 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 Параметр принимает логическое значение "0" или "1".
 
-Whether zombies can jump on obstacles down.
+Могут ли зомби прыгать по препятствиям вниз.
 
 ***
 
@@ -1120,17 +1120,17 @@ Whether zombies can jump on obstacles down.
 
 Maximum height a zombie can jump from.
 
-This parameter will not work if _Zombies.DownJumpHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.DownJumpHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.StuckJumpHandlerIsActive
 
-Параметр принимает логическое значение "0" или "1".
+Параметр принимает логическое значение «0» или «1».
 
-In this modification, there is a mechanic that allows the infected to escape from situations when they get stuck, for example, due to a faulty navigation mesh or for some other reasons. In this case, the infected performs a jump towards the player, attempting to get out of the stuck state.
+В этой модификации присутствует механика, позволяющая заражённым избегать ситуаций, когда они застревают, например, из-за неисправной навигационной сетки или по каким-то другим причинам. В этом случае зараженный совершает прыжок в сторону игрока, пытаясь выйти из состояния застревания.
 
-With this parameter, you can disable this mechanic if necessary.
+С помощью этого параметра вы можете отключить эту механику при необходимости.
 
 ***
 
@@ -1138,31 +1138,31 @@ With this parameter, you can disable this mechanic if necessary.
 
 Параметр принимает логическое значение "0" или "1".
 
-If this option is enabled - the infected may break legs when falling and even die if the height is sufficient.
+Если эта опция включена - зараженный может сломать ноги при падении и даже умереть, если высота достаточна.
 
-The fall logic is calculated after the infected has made a jump, so in the case of infected flying as a result of glitches or collisions - they will not be damaged.
+Логика падения рассчитывается после того, как зараженные совершили прыжок, поэтому в случае полета зараженных в результате сбоев или столкновений - они не будут повреждены.
 
 ***
 
 ### Zombies.FallHandlerLegBreakHeightMin
 
-The minimum fall height, after exceeding which the infected has a chance of breaking their legs.
+Минимальная высота падения, при превышении которой у зараженного есть шанс сломать ногу.
 
-The percentage chance that an infected will break their legs is calculated using a formula:
+Процентная вероятность того, что зараженный сломает ногу, рассчитывается по формуле:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
 
-If _Zombies.FallHandlerLegBreakHeightMax_ and _Zombies.FallHandlerLegBreakHeightMin_ are equal, then if the jump height is less or equal than _Zombies.FallHandlerLegBreakHeightMax_ - the chance will be 0%, and if greater than - 100%.
+Если _Zombies.FallHandlerLegBreakHeightMax_ и _Zombies.FallHandlerLegBreakHeightMin_ равны, то если высота прыжка меньше или равна _Zombies.FallHandlerLegBreakHeightMax_ - шанс будет 0%, а если больше - 100%.
 
-This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.FallHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.FallHandlerLegBreakHeightMax
 
-The height of the fall, after exceeding which the infected will break their legs with a 100% chance.
+Высота падения, превысив которую, зараженный с вероятностью 100% сломает себе ногу.
 
-The percentage chance that an infected will break their legs is calculated using a formula:
+Процентная вероятность того, что зараженный сломает ногу, рассчитывается по формуле:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
 
@@ -1174,29 +1174,29 @@ This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ### Zombies.FallHandlerDeathHeightMin
 
-The minimum fall height, after exceeding which the infected has a chance of dying.
+Минимальная высота падения, при превышении которой у зараженного есть шанс умереть.
 
-The percentage chance that an infected will die is calculated using a formula:
+Процентная вероятность того, что зараженный умрет, рассчитывается по формуле:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
 
-If _Zombies.FallHandlerDeathHeightMax_ and _Zombies.FallHandlerDeathHeightMin_ are equal, then if the jump height is less or equal than _Zombies.FallHandlerDeathHeightMax_ - the chance will be 0%, and if greater than - 100%.
+Если _Zombies.FallHandlerDeathHeightMax_ и _Zombies.FallHandlerDeathHeightMin_ равны, то если высота прыжка меньше или равна _Zombies.FallHandlerDeathHeightMax_ - шанс будет 0%, а если больше - 100%.
 
-This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.FallHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.FallHandlerDeathHeightMax
 
-The height of the fall, after exceeding which the infected will die with a 100% chance.
+Высота падения, превысив которую, зараженный погибнет со 100% вероятностью.
 
-The percentage chance that an infected will die is calculated using a formula:
+Процентная вероятность того, что зараженный умрет, рассчитывается по формуле:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
 
-If _Zombies.FallHandlerDeathHeightMax_ and _Zombies.FallHandlerDeathHeightMin_ are equal, then if the jump height is less or equal than _Zombies.FallHandlerDeathHeightMax_ - the chance will be 0%, and if greater than - 100%.
+Если _Zombies.FallHandlerDeathHeightMax_ и _Zombies.FallHandlerDeathHeightMin_ равны, то если высота прыжка меньше или равна _Zombies.FallHandlerDeathHeightMax_ - шанс будет 0%, а если больше - 100%.
 
-This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.FallHandlerIsActive_ отключен.
 
 ***
 
@@ -1204,130 +1204,130 @@ This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 Параметр принимает логическое значение "0" или "1".
 
-If this parameter is enabled, the infected will be susceptible to various debuffs when taking damage. For instance, their attacks may become weaker when their arm is damaged, or they may experience difficulty running and jumping when their legs are injured.
+Если этот параметр включен, зараженные будут подвержены различным дебаффам при получении урона. Например, их атаки могут стать слабее, если у них повреждена рука, или им может быть трудно бегать и прыгать, если у них повреждены ноги.
 
-This parameter can be set not only for infected classes, but also for animals.
+Этот параметр можно устанавливать не только для зараженных классов, но и для животных.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 ***
 
 ### Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent
 
-With this parameter, you can adjust the chance that a creature takes limb injury when it takes explosion damage.
+С помощью этого параметра вы можете настроить вероятность того, что существо получит травму конечности при получении урона от взрыва.
 
-This parameter can be set not only for infected classes, but also for animals.
+Этот параметр можно устанавливать не только для зараженных классов, но и для животных.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 ***
 
 ### Zombies.InjuryHandlerDamageThresholdToInjuryArm
 
-This parameter sets the damage that the arm needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter. The received damage ignores the protective multipliers of the infected _Zombies.DamageToZombie*Multiplier_.
+Этот параметр устанавливает урон, который рука должна накопить, чтобы получить травму. С этим параметром сравнивается накопленный урон. Полученный урон игнорирует защитные множители зараженных _Zombies.DamageToZombie*Multiplier_.
 
-For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
+Например, если зараженная рука получит несколько ударов, один на 10 HP, другой на 15 HP, а значение этого параметра равно 20 HP, то рука будет повреждена, потому что (10 + 15) > 20.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerRestoreInjuredArmAfterSeconds
 
-This parameter allows you to set the time in seconds, after which the arm of the infected will completely regenerate after being damaged.
+Этот параметр позволяет установить время в секундах, по истечении которого рука зараженного полностью регенерирует после повреждения.
 
-If you specify 0 seconds, it will mean never.
+Если вы укажете 0 секунд, это будет означать никогда.
 
-This parameter does not affect infected that have spawned with damaged arms.
+Этот параметр не влияет на зараженных, появившихся с поврежденными руками.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmAttackMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier
 
-This parameters accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Attack multiplier for the infected when one or both their arms is damaged.
+Множитель атаки зараженного при повреждении одной или обеих рук.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.DamageToPlayerHandlerIsActive_ отключен.
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
+Множитель шанса, что зараженные сломают двери, если одна или обе их руки повреждены.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
+Множитель шанса оглушить игрока (механика _Zombies.StunToPlayer*_), применяется при повреждении одной или обеих рук зараженного.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmPainMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsPainMultiplier
 
-This parameters accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
+Множитель боли, причиняемой игроку (механика _Zombies.PainToPlayer*_), применяемый при повреждении одной или обеих рук зараженного.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when one or both infected's arms is damaged.
+Множитель шанса вызвать кровотечение у игрока (механика _Zombies.DamageToPlayerBleeding*_), применяемый при повреждении одной или обеих рук зараженного.
 
-This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
+Это будет работать только с механикой кровотечения, представленной этим модом (параметры _Zombies.DamageToPlayerBleeding*_), и не будет работать с ванильной механикой.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.InjuryHandlerDamageThresholdToInjuryLeg
 
-This parameter sets the damage that the leg needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter. The received damage ignores the protective multipliers of the infected _Zombies.DamageToZombie*Multiplier_.
+Этот параметр задает урон, который нога должна накопить, чтобы получить травму. С этим параметром сравнивается накопленный урон. Полученный урон игнорирует защитные множители зараженных _Zombies.DamageToZombie*Multiplier_.
 
-For example, if the infected leg receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the leg will be injured because (10 + 15) > 20.
+Например, если зараженная нога получит несколько ударов, один на 10 HP, другой на 15 HP, а значение этого параметра равно 20 HP, то нога будет повреждена, потому что (10 + 15) > 20.
 
-This parameter can be set not only for infected classes, but also for animals.
+Этот параметр можно задать не только для зараженных классов, но и для животных..
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
@@ -1341,9 +1341,9 @@ This parameter does not affect infected that have spawned with damaged legs.
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
@@ -1363,11 +1363,11 @@ Vanilla infected do not support speeds higher than "3", and there is also no pos
 
 To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
@@ -1380,9 +1380,9 @@ Multiplier of the infected's maximum up jump height if one or both legs is damag
 
 This multiplier does not affect vanilla jumps, only jumps introduced by this mod.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
@@ -1397,9 +1397,9 @@ Using these parameters, it is possible to specify the chances that, upon the spa
 
 First and foremost, the chance of damaging both limbs is calculated, and in case of failure, the chance of damaging a single limb is then computed.
 
-You can find more detailed information about the injury mechanics [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
+Более подробную информацию о механике травмы вы можете найти [здесь](FAQ#how-does-the-injury-and-debuff-system-work).
 
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если параметр _Zombies.InjuryHandlerIsActive_ отключен.
 
 ***
 
@@ -2197,37 +2197,37 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Параметр принимает логическое значение "0" или "1".
 
-Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
+Отключает все функции _Zombies.DamageToPlayer*_ и систему контроля повреждений этого мода в целом. Отключите этот параметр, если урон игрокам контролируется другим модом.
 
-Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class. Other parameters _Zombies.DamageToPlayer* do not work for players.
+Помимо зараженных, этот параметр работает и для игроков, так как у них упрощенная система контроля повреждений. Эта система нужна, например, для уменьшения урона, который игроки с травмированными руками наносят другим игрокам или для увеличения урона игрокам от множителей оружия. Поэтому, если у вас есть другой мод, который обрабатывает урон игрока, и вы хотите отключить обработчик этого мода, отключите этот параметр для класса «SurvivorBase». Остальные параметры _Zombies.DamageToPlayer* у игроков не работают.
 
 ***
 
 ### Zombies.DamageToPlayerHealthMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Multiplier for health damage dealt by zombie to player.
+Множитель урона здоровью, нанесенного зомби игроку.
 
-"1" is the vanilla damage multiplier.
+«1» — ванильный множитель урона.
 
-In other words, if, for example, a player receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+Другими словами, если, например, игрок получает 80 HP ванильного урона здоровью, то если вы установите множитель на «0,1», он получит только 80 * 0,1 = 8 HP урона.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если параметр _Zombies.DamageToPlayerHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.DamageToPlayerShockMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Multiplier for shock damage dealt by zombie to player.
+Множитель шокового урона, наносимого зомби игроку.
 
-"1" is the vanilla shock multiplier.
+«1» — ванильный множитель шока.
 
-In other words, if, for example, a player receives 10 HP of vanilla shock damage, then if you set the multiplier to "2", it will receive 10 * 2 = 20 HP of shock damage.
+Другими словами, если, например, игрок получает 10 HP ванильного шокового урона, то если вы установите множитель на «2», он получит 10 * 2 = 20 HP шокового урона.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если параметр _Zombies.DamageToPlayerHandlerIsActive_ отключен.
 
 ***
 
@@ -2241,11 +2241,11 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerBloodPercent
 
-Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player.
+С помощью этого параметра можно указать процент кровавого урона, нанесенного зараженным при ударе по игроку.
 
-100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+100 % представляет собой количество крови от полного до критического. То есть, если у игрока полная кровь, получение 100% этого урона снизит значение крови до критического. Если полнокровный игрок получит 101% или даже 100,001%, он умрет.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если параметр _Zombies.DamageToPlayerHandlerIsActive_ отключен.
 
 ***
 
@@ -2253,19 +2253,19 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 Параметр принимает логическое значение "0" или "1".
 
-Enables or disables bleed handler when attacked by zombies.
+Включает или отключает обработчик кровотечения при атаке зомби.
 
-If this parameter is disabled, vanilla bleeding processing will be used, otherwise, vanilla mechanics will be disabled and bleeding will be processed by InediaInfectedAI mod.
+Если этот параметр отключен, будет использоваться ванильная обработка кровотечения, в противном случае ванильная механика будет отключена и кровотечение будет обрабатываться модом InediaInfectedAI.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled. And in this case - vanilla bleeding mechanics will be used.
+Этот параметр не будет работать, если параметр _Zombies.DamageToPlayerHandlerIsActive_ отключен. И в данном случае будет использована ванильная механика кровотечения.
 
 ***
 
 ### Zombies.DamageToPlayerBleedingChancePercent
 
-Percent chance that player is bleeding when zombie hits them.
+Процентная вероятность того, что у игрока течет кровь, когда на него нападает зомби.
 
-This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
+Этот параметр не будет работать, если отключены параметры _Zombies.DamageToPlayerBleedingHandlerIsActive_ или _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
