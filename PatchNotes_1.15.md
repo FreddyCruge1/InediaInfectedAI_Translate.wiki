@@ -220,7 +220,7 @@ For example, a character with damaged arms will now hit not only the infected bu
 
 ### ☑️ 20) Several new administrator console commands have been added (\izmbs \izmbm \ideer \irepauto \ifgm)
 
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#admin-privileges-and-commands
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#Привилегии-и-команды-администратора
 
 ### ☑️ 21) Rebalance and config optimization
 

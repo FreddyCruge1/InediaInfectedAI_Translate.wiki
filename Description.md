@@ -258,7 +258,7 @@ After adding your SteamID, you will become an administrator, and if there are an
 
 Здесь вы можете определить список пользовательских предметов, раздражающих зомби.
 
-Здесь нельзя указать ванильные раздражители (фонарики, химический свет и т. д.) и наследуемые от них объекты мода. Реакция на ванильные раздражители регулируется параметрами _Zombies.React#IRRITANT#_ и _Zombies.ReactAndDestroy#IRRITANT#_. Радиусы ванильных раздражителей фиксированы и на данный момент на них нельзя повлиять. Информацию о радиусах ванильных раздражителей можно найти [здесь](Description#more-information-about-zombiesreactirritant-parameters).
+Здесь нельзя указать ванильные раздражители (фонарики, химический свет и т. д.) и наследуемые от них объекты мода. Реакция на ванильные раздражители регулируется параметрами _Zombies.React#IRRITANT#_ и _Zombies.ReactAndDestroy#IRRITANT#_. Радиусы ванильных раздражителей фиксированы и на данный момент на них нельзя повлиять. Информацию о радиусах ванильных раздражителей можно найти [здесь](Description#больше-информации-о-параметре-zombiesreactirritant).
 
 Теперь о индивидуальных раздражителях...
 
@@ -654,7 +654,7 @@ Example:
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Вероятность того, что дверь сломается при открытии и ее больше нельзя будет закрыть.
 
@@ -668,7 +668,7 @@ The parameter takes a float values >=0.
 
 ### Zombies.BreakingDoorsOpenChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Шанс, что при ударе в дверь - она ​​откроется.
 
@@ -680,7 +680,7 @@ If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Шанс, что при ударе по двери, запертой отмычкой, она откроется.
 
@@ -692,7 +692,7 @@ The parameter takes a float values >=0.
 
 ### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Шанс, что после удара в дверь зомби потеряет интерес к своей текущей цели и выберет новую.
 
@@ -706,7 +706,7 @@ The parameter takes a float values >=0.
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Шанс, что после удара по закрытой отмычкой двери зомби потеряет интерес к своей текущей цели и выберет новую.
 
@@ -1107,7 +1107,7 @@ If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUn
 
 ### Zombies.UpJumpImpulseDamageChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 С помощью этого параметра вы можете установить процентную вероятность того, что зомби в момент столкновения с игроком во время прыжка нанесет ему урон.
 
@@ -1117,7 +1117,7 @@ The parameter takes a float values >=0.
 
 ### Zombies.UpJumpChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 С помощью этого параметра вы можете указать вероятность в процентах, что зараженный прыгнет, когда ему представится такая возможность.
 
@@ -1243,7 +1243,7 @@ This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ### Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 С помощью этого параметра вы можете настроить вероятность того, что существо получит травму конечности при получении урона от взрыва.
 
@@ -1559,7 +1559,7 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarDoorDamagePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1567,7 +1567,7 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarDoorChancePercent
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
 
@@ -1679,7 +1679,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, these parameters will n
 
 Zombie reaction to fireplace at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1689,7 +1689,7 @@ Zombie reaction to fireplace at night.
 
 Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1699,7 +1699,7 @@ Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
 Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1709,7 +1709,7 @@ Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at ni
 
 Zombie reaction to red headtorch at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1719,7 +1719,7 @@ Zombie reaction to red headtorch at night.
 
 Zombie reaction to roadflare at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1729,7 +1729,7 @@ Zombie reaction to roadflare at night.
 
 Zombie reaction to roadflare at daytime.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1739,7 +1739,7 @@ Zombie reaction to roadflare at daytime.
 
 Zombie reaction to chemlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1749,7 +1749,7 @@ Zombie reaction to chemlight at night.
 
 Zombie reaction to red chemlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1759,7 +1759,7 @@ Zombie reaction to red chemlight at night.
 
 Zombie reaction to portable gas lamp at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1769,7 +1769,7 @@ Zombie reaction to portable gas lamp at night.
 
 Zombie reaction to flammable items (torches, burning broom) at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1779,7 +1779,7 @@ Zombie reaction to flammable items (torches, burning broom) at night.
 
 Zombie reaction to spotlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1789,7 +1789,7 @@ Zombie reaction to spotlight at night.
 
 Zombie reaction to car headlights at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1799,7 +1799,7 @@ Zombie reaction to car headlights at night.
 
 Zombie reaction to power generator noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1809,7 +1809,7 @@ Zombie reaction to power generator noise.
 
 Zombie reaction to car horn noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1821,7 +1821,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to kitchen timer noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1833,7 +1833,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to alarm clock noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1845,7 +1845,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to fuel station explosion noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1857,7 +1857,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to fireworks explosions noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1869,7 +1869,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to grenade and other explosive items explosion noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
@@ -1885,7 +1885,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to car engine noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1897,7 +1897,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to smoke from smoke grenades.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1907,7 +1907,7 @@ Zombie reaction to smoke from smoke grenades.
 
 Реакция зомби на крики других зомби.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -1917,7 +1917,7 @@ Zombie reaction to smoke from smoke grenades.
 
 Zombie reaction to weapon shot noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
@@ -1936,7 +1936,7 @@ Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode 
 
 Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
@@ -1955,7 +1955,7 @@ If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter
 
 Zombie reaction to noise made by doors when player opens or closes them, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1968,7 +1968,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to noise of the player falling from obstacles, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1979,13 +1979,13 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactBodyfallDayNoise
 ### Zombies.ReactBodyfallNightNoise
 
-When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+Когда вы убиваете зомби, его тело издает шум при падении. Этот параметр позволяет настроить реакцию других зомби на этот звук.
 
-Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+Также важно помнить, что если зомби один раз отреагировал на падение тела, он не будет реагировать на тот же раздражитель в течение следующих 4-8 минут. Это сделано для того, чтобы предотвратить злоупотребления, связанные с постоянным раздражением зомби на расстоянии с помощью оружия с глушителем.
 
-Separate settings for day and night.
+Отдельные настройки для дня и ночи.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1996,13 +1996,13 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactBodyfallBackstabDayNoise
 ### Zombies.ReactBodyfallBackstabNightNoise
 
-When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+Когда вы убиваете зомби ударом в спину, его тело издает шум при падении. Этот параметр позволяет настроить реакцию других зомби на этот звук.
 
-Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+Также важно помнить, что если зомби один раз отреагировал на падение тела, он не будет реагировать на тот же раздражитель в течение следующих 4-8 минут. Это сделано для того, чтобы предотвратить злоупотребления, связанные с постоянным раздражением зомби на расстоянии с помощью оружия с глушителем.
 
-Separate settings for day and night.
+Отдельные настройки для дня и ночи.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2015,7 +2015,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 When the player coughs, sneezes, laughs, makes a heavy pain sound, or when the player vomits, they irritate the infected. This parameter allows adjusting the infected's reaction to player symptoms. Separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2032,7 +2032,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 The infected's reaction to the player's speech, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2047,7 +2047,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to the noise of light (resulting in small stones and firewood) and hard (resulting in large stones and logs) mining, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2060,7 +2060,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to the noise of building produced by the player, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2073,7 +2073,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to the sounds of the player sawing planks from a stack, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -2095,7 +2095,7 @@ This parameter does not limit the radius of action of any irritant described in 
 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
+[здесь](#больше-информации-о-параметре-zombiesreactirritant) вы можете прочитать о значениях, которые может принимать этот параметр. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -2138,7 +2138,7 @@ If some irritant is not listed in this configuration - default parameters "React
 
 ***
 
-### More information about _Zombies.React\#IRRITANT\#*_ parameters
+### Больше информации о параметре _Zombies.React\#IRRITANT\#*_ 
 
 Это плавающее значение от «0» до «1», определяющее расстояние, на котором зомби будет реагировать на раздражитель. Единственным исключением является параметр _Zombies.ReactVanillaMindstateChange_, который может принимать значения больше «1».
 
@@ -2177,7 +2177,7 @@ If some irritant is not listed in this configuration - default parameters "React
 * Шум шагов при беге, день+ночь = 30 (зависит от покрытия, травы на 20% меньше, гравия на 20% больше)
 * Шум шагов при спринте приседая, день+ночь = 15 (зависит от поверхности, травы на 20% меньше, а гравия на 20% больше)
 * Шум шагов при спринте, день+ночь = 40 (зависит от поверхности, трава на 20% меньше, а гравия на 20% больше)
-* Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and being barefoot results in 60% audibility
+* Шум шагов зависит от поверхности (трава снижает шум на 20 %, а гравий увеличивает его на 20 %) и от типа обуви: тяжелые ботинки имеют 100% слышимость, ботинки с "кроссовками" тип звука имеет 80% слышимости, а босиком - 60%.
 * Симптомы шума (кашель, чихание, смех, сильная боль, рвота), день+ночь = 40
 * Шум шепота, день+ночь = 10 (при использовании мегафона - 50)
 * Шум голоса при разговоре, день+ночь = 40 (при использовании мегафона - 80)
@@ -2212,17 +2212,17 @@ If some irritant is not listed in this configuration - default parameters "React
 ### Zombies.ReactAndDestroyKitchenTimerNoise
 ### Zombies.ReactAndDestroySmokeGrenadeVisual
 
-These parameters are a legacy, they used to be bool, but over time, they've been adapted to adjust the damage inflicted by infected on irritating items. Therefore, the names of these parameters might be slightly misleading, but it's not so crucial, their meaning is described in the documentation.
+Раньше эти параметры были bool, но со временем они были адаптированы для регулировки урона, наносимого зараженными раздражающим предметам. Поэтому названия этих параметров могут немного вводить в заблуждение, но это не столь принципиально, их значение описано в документации.
 
-These parameters take a floating-point value from "0" to "1".
+Эти параметры принимают значение с плавающей точкой от "0" до "1".
 
-These parameters (_Zombies.ReactAndDestroy#IRRITANT#_) adjust the percentage multiplier of damage that the infected will inflict on the irritating item, the reaction to which is determined by the parameter _Zombies.React#IRRITANT#_.
+Эти параметры (_Zombies.ReactAndDestroy#IRRITANT#_) регулируют процентный множитель урона, который зараженные будут наносить раздражающему предмету, реакция на который определяется параметром _Zombies.React#IRRITANT#_.
 
-For example, if this parameter is set to "1", the infected will inflict 100% damage, meaning it will destroy the item with one hit. If set to "0.5", it will inflict 50% damage, meaning it will destroy the item with two hits, and so on. Some items cannot be completely destroyed, such as a campfire or a torch. In this case, instead of the final destructive blow, the infected will simply extinguish the item.
+Например, если этот параметр равен "1", зараженный нанесет 100% урона, то есть уничтожит предмет с одного попадания. Если установить значение "0,5", он нанесет 50% урона, то есть уничтожит предмет с двух попаданий, и так далее. Некоторые предметы нельзя уничтожить полностью, например костер или факел. В этом случае вместо финального разрушительного удара зараженный просто погасит предмет.
 
-If the value of this parameter is set to "0", the infected will not attack the item, but they may still react to it.
+Если значение этого параметра равно "0", зараженные не будут атаковать предмет, но могут реагировать на него.
 
-If the parameter _Zombies.React#IRRITANT#_ corresponding to this parameter equals "0", then this parameter will not work, that is, infected won't attack the item because they don't react to it.
+Если параметр _Zombies.React#IRRITANT#_, соответствующий этому параметру, равен "0", то этот параметр не будет работать, то есть зараженные не будут атаковать предмет, потому что они на него не реагируют.
 
 Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
@@ -2276,9 +2276,9 @@ Other parameters _Zombies.DamageToPlayer*_ do not work for players.
 
 ### Zombies.DamageToPlayerStaminaPercent
 
-Stamina damage percentage inflicted by the infected to the player while the player is not in a block.
+Процент урона выносливости, наносимого зараженным игроку, пока игрок не находится в блоке.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если отключен параметр _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
@@ -2306,7 +2306,7 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerBleedingChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
 Процентная вероятность того, что у игрока течет кровь, когда на него нападает зомби.
 
@@ -2316,105 +2316,105 @@ The parameter takes a float values >=0.
 
 ### Zombies.DamageToPlayerInBlockHealthMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает плавающие значения от "0" до бесконечности.
 
-Multiplier for health damage dealt by zombie to player when the player is in a block.
+Множитель для урона здоровья, наносимого зомби игроку, когда игрок находится в блоке.
 
-"1" is the vanilla damage multiplier.
+"1" множитель ванильного урона.
 
-In other words, if, for example, a player on the block receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+Другими словами, если, например, игрок в блоке получает 80 HP ванильного урона здоровья, то если вы установите множитель на "0,1", он получит только 80 * 0,1 = 8 HP урона.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если отключен параметр _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
 ### Zombies.DamageToPlayerInBlockShockMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает плавающие значения от "0" до бесконечности.
 
-Multiplier for shock damage dealt by zombie to player when the player is in a block.
+Множитель для шокового урона, наносимого зомби игроку, когда игрок находится в блоке.
 
-"1" is the vanilla shock multiplier.
+"1" мультипликатор ванильного шока.
 
-In other words, if, for example, a player on the block receives 80 HP of vanilla shock damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+Другими словами, если, например, игрок в блоке получает 80 HP урона от ванильного шока, то если вы установите множитель на "0,1", он получит только 80 * 0,1 = 8 HP урона.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если отключен параметр _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
 ### Zombies.DamageToPlayerInBlockStaminaPercent
 
-Stamina damage percentage inflicted by the infected on the player while the player is in a block.
+Процент урона выносливости, наносимого зараженным игроку, пока тот находится в блоке.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если отключен параметр _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
 ### Zombies.DamageToPlayerInBlockBloodPercent
 
-Using this parameter, you can specify the percentage of blood damage inflicted by an infected on the player who is blocking the attack.
+С помощью этого параметра вы можете указать процент урона кровью, наносимого зараженным игроку, блокирующему атаку.
 
-100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+100% - это количество крови от полного до критического. То есть, если у игрока полная кровь, получение 100% этого урона снизит значение крови до критического. Если игрок с полной кровью получит 101% или даже 100,001%, он умрет.
 
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+Этот параметр не будет работать, если отключен параметр _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения float >=0.
 
-Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
+Процентный шанс того, что игрок в блоке истечет кровью, когда зомби ударит его. Шанс ванили = 0%.
 
-This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
+Этот параметр не будет работать, если отключены параметры _Zombies.DamageToPlayerBleedingHandlerIsActive_ или _Zombies.DamageToPlayerHandlerIsActive_.
 
 ***
 
 ### Zombies.StunToPlayerChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
-In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+В этом параметре задается процентный шанс того, что при попадании в зомби игрок будет оглушен. Это означает, что будет запущена ошеломляющая анимация, и они не смогут ничего делать в течение примерно одной секунды. Кроме того, при оглушении игрок отталкивается, что может привести к падению с возвышенности.
 
 ***
 
 ### Zombies.StunToPlayerInBlockChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
-In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+В этом параметре задается процентный шанс того, что при получении урона от зомби в блок игрок будет оглушен. Это означает, что будет запущена ошеломляющая анимация, и они не смогут ничего делать в течение примерно одной секунды. Кроме того, при оглушении игрок отталкивается, что может привести к падению с возвышенности.
 
 ***
 
 ### Zombies.DisarmToPlayerChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
-This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon.
+Этот параметр позволяет указать шанс того, что существо, совершающее атаку в ближнем бою по персонажу, заставит его выронить оружие.
 
-This parameter works independently of parameter _Zombies.PainToPlayerArms*DisarmMultiplier_ and was created to allow control over the weapon knock-out chance independently of the Inedia pain system and arms damage level.
+Этот параметр работает независимо от параметра _Zombies.PainToPlayerArms*DisarmMultiplier_ и был создан, чтобы позволить контролировать шанс выбивания оружия независимо от системы боли Inedia и уровня урона оружия.
 
-The weapon knock-out chance triggers on any melee hit to any part of the body and is not dependent on anything other than the chance you have specified.
+Шанс выбить оружие срабатывает при любом ударе ближнего боя в любую часть тела и не зависит ни от чего, кроме указанного вами шанса.
 
-This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+Этот параметр можно настроить не только для зараженных, но и для животных и игроков. Для игроков используйте класс "SurvivorBase".
 
 ***
 
 ### Zombies.DisarmToPlayerInBlockChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
-This parameter is similar to parameter _Zombies.DisarmToPlayerChancePercent_ but works only when the character is in a block.
+Этот параметр аналогичен параметру _Zombies.DisarmToPlayerChancePercent_, но работает только тогда, когда персонаж находится в блоке.
 
-This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+Этот параметр можно настроить не только для зараженных, но и для животных и игроков. Для игроков используйте класс "SurvivorBase".
 
 ***
 
 ### Zombies.FastAttackToPlayerChancePercent
 
-The parameter takes a float values >=0.
+Параметр принимает значения типа float >=0.
 
-This parameter defines the probability (in percentage) that a zombie will skip the delay after an attack, making the next attack occur more quickly. Higher values increase the frequency of consecutive fast attacks on the player.
+Этот параметр определяет вероятность (в процентах) того, что зомби пропустит задержку после атаки, в результате чего следующая атака произойдет быстрее. Более высокие значения увеличивают частоту последовательных быстрых атак на игрока.
 
 ***
 
@@ -2422,19 +2422,19 @@ This parameter defines the probability (in percentage) that a zombie will skip t
 
 Параметр принимает логическое значение "0" или "1".
 
-When damaging a player, infected have a chance to transmit any disease to them.
+Нанося урон игроку, зараженный имеет шанс передать ему любую болезнь.
 
-This parameter allows you to completely disable this mechanic.
+Этот параметр позволяет полностью отключить данную механику.
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.DiseasesToPlayerAgents
 
-Using this parameter, you can configure the list of disease agents that infected will transmit to the player when dealing damage.
+С помощью этого параметра вы можете настроить список возбудителей болезней, которые зараженный будет передавать игроку при нанесении урона.
 
-For example, you can configure 100% transmission of blood infection to the player for all infected if the player starts bleeding upon being hit:
+Например, вы можете настроить 100-процентную передачу заражения крови игроку для всех зараженных, если игрок начинает кровоточить после попадания:
 ```json
 "Zombies": {
     ...
@@ -2455,11 +2455,11 @@ For example, you can configure 100% transmission of blood infection to the playe
 }
 ```
 
-Where:
+Где:
 * _AgentId_
-    * Integer identifier of the agent that will be transmitted to the player;
-    * You can specify both vanilla agent identifiers and identifiers of agents from custom mods;
-    * The following vanilla agent identifiers exist:
+    * Целочисленный идентификатор агента, который будет передан игроку;
+    * Вы можете указывать как идентификаторы ванильных агентов, так и идентификаторы агентов из пользовательских модов;
+    * Существуют следующие идентификаторы ванильных агентов:
         * Cholera: 1
         * Influenza: 2
         * Salmonella: 4
@@ -2470,13 +2470,13 @@ Where:
         * Heavy metal poisoning: 256
 * _AddChance_
 * _AddChanceInBlock_
-    * The parameter accepts float values from "0" to "100".
-    * The percentage chance that an attempt to transmit the agent will occur upon hitting the player (separate chance for regular attacks and attacks while blocking);
+    * Параметр принимает плавающие значения от "0" до "100".
+    * Процентная вероятность того, что при попадании в игрока произойдет попытка передачи агента (отдельно для обычных атак и атак при блокировании);
 * _AddAmount_
 * _AddAmountInBlock_
-    * The parameter accepts float values from "0" to infinity.
-    * The amount of agent units that will be transmitted to the player if all conditions are met (separate amount for regular attacks and attacks while blocking);
-    * The maximum units of various vanilla agents that a player can have (to understand how many agents are needed to reach a certain stage):
+    * Параметр принимает плавающие значения от "0" до бесконечности.
+    * Количество единиц агента, которое будет передано игроку при выполнении всех условий (отдельное количество для обычных атак и атак при блокировании);
+    * Максимальное количество различных ванильных агентов, которое может иметь игрок (чтобы понять, сколько агентов необходимо для достижения определенной стадии):
         * Cholera: 1000
         * Influenza: 1000
         * Salmonella: 300
@@ -2486,14 +2486,14 @@ Where:
         * Blood infection (sepsis): 500
         * Heavy metal poisoning: 600
 * _AddAmountNoMoreThan_
-    * The parameter accepts float values from "0" to infinity.
-    * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
+    * Параметр принимает плавающие значения от "0" до бесконечности.
+    * С помощью этого параметра можно указать максимальное количество агентов, которое зараженный может передать игроку. Например, если этот параметр установлен на 100, зараженный будет передавать агентов до тех пор, пока игрок не наберет 100 агентов. Если у игрока уже есть 100 агентов до попадания в него, зараженный не будет передавать ему новых агентов после попадания;
 * _AddOnlyIfBleeding_
-    * Параметр принимает логическое значение "0" или "1".
-    * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
-    * If bleeding occurs at the moment of hit, the agents are also transmitted;
+    * Параметр принимает логическое значение "0". или "1".
+    * Если значение параметра равно "1", зараженный сможет передавать агентов игроку, только если игрок активно истекает кровью;
+    * Если в момент попадания происходит кровотечение, возбудители также передаются;
 
-You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
+На одного зараженного можно натравить несколько агентов, и каждый из них будет передаваться игроку при попадании в него. Например, так можно нанести игроку холеру и сепсис со 100% вероятностью получения урона:
 ```json
 "Zombies": {
     ...
@@ -3011,7 +3011,7 @@ The following is a list of vanilla ammo types that you can use to adjust damage:
 * "Bullet_FlareGreen" - green signal flare;
 * "Bullet_FlareBlue" - blue signal flare;
 
-You can also determine the exact weapon class and ammo by enabling damage debugging for infected with the command **\idmgdebug** and inflicting damage to the infected entity in the desired manner. This command can only be used with [admin privileges activated](#admin-privileges-and-commands).
+You can also determine the exact weapon class and ammo by enabling damage debugging for infected with the command **\idmgdebug** and inflicting damage to the infected entity in the desired manner. This command can only be used with [admin privileges activated](#Привилегии-и-команды-администратора).
 
 The weapon class is case-insensitive, and you can also use base classes. Meanwhile, the ammo class is case-sensitive, and you cannot use base classes.
 
@@ -3090,7 +3090,7 @@ If the _Zombies.JumpAttackHandlerIsActive_ parameter is disabled, this parameter
 
 If the parameter is enabled, the infected or animal will be able to bleed like a player.
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 If it's disabled, the vanilla mechanic will be used, meaning no bleeding, not even visually.
 
@@ -3104,7 +3104,7 @@ If this parameter is set to "0", the blood volume in liters will be determined f
 
 weightKg * 0.07
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3116,7 +3116,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 This parameter defines the minimum blood loss rate when a wound is sustained.
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3128,7 +3128,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 This parameter defines the maximum blood loss rate when receiving a wound.
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3142,7 +3142,7 @@ This parameter allows you to set the bleeding reduction rate, which is the speed
 
 This should not be confused with the blood regeneration rate, which is a fixed value, "0" for infected and "0.5" for animals.
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -3154,7 +3154,7 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 With this parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
 
-You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#how-does-the-blood-and-bleeding-system-work).
+You can find more detailed information about the mechanics of blood and bleeding [здесь](FAQ#Как-работает-система-крови-и-кровотечения).
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -4534,17 +4534,17 @@ Range multiplier for all noisy items inside building.
 
 ### SuppressorShotCooldownSeconds
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает плавающие значения от "0" до бесконечности.
 
-This modification introduces a mechanic that allows the infected to hear suppressed gunshots if shots are fired more frequently than once per a specified time interval.
+Эта модификация вводит механику, позволяющую зараженным слышать выстрелы с глушителя, если они стреляют чаще, чем один раз за определенный промежуток времени.
 
-This parameter allows you to set that time interval.
+Этот параметр позволяет установить этот временной интервал.
 
-By default, it is set to "5" seconds, meaning the infected will not hear a suppressed shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that.
+По умолчанию установлено значение "5". секунд, то есть зараженный не услышит выстрел с глушителя, если он происходит реже, чем раз в "5" секунд, но они будут отчетливо слышать его, если выстрелы будут раздаваться чаще.
 
-The hearing radius of a suppressed shot depends on the weapon type but cannot exceed 120 meters.
+Радиус слышимости выстрела с глушителем зависит от типа оружия, но не может превышать 120 метров.
 
-If you want to disable this mechanic, set this parameter to "0".
+Если вы хотите отключить эту механику, установите для этого параметра значение "0".
 
 ***
 

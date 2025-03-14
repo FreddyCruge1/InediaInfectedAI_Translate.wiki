@@ -1,6 +1,6 @@
-* [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
-* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
-* [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
+* [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#Есть-ли-руководство-для-начальной-конфигурации-Где-я-могу-найти-параметры-конфигурации-связанные-с-необходимой-мне-функциональностью)
+* [I set some parameters in configuration file, but server ignores them](#Я-устанавливаю-некоторые-параметры-в-файле-конфигурации-но-сервер-игнорирует-их)
+* [Where can I view the default configuration file?](#Где-я-могу-посмотреть-файл-конфигурации-по-умолчанию)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [Why do some Zombies.React* parameters not affect the irritation radius of the infected?](#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
@@ -9,14 +9,14 @@
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
 * [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
-* [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
+* [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#Двери-карты-ключей-могут-быть-открыты-с-использованием-функции-тихого-открытия-двери-и-также-могут-быть-выломаны-зараженными-как-это-исправить)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
 * [How to affect the Inedia pain system with custom medicines and statuses from other mods?](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
-* [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
+* [How does the blood and bleeding system work?](#Как-работает-система-крови-и-кровотечения)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 * [How does the injury and debuff system for the infected work?](#how-does-the-injury-and-debuff-system-for-the-infected-work)
 * [How can I activate the search mode for infected in my scripts?](#how-can-i-activate-the-search-mode-for-infected-in-my-scripts)
@@ -24,15 +24,15 @@
 
 ***
 
-### Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?
+### Есть ли руководство для начальной конфигурации? Где я могу найти параметры конфигурации, связанные с необходимой мне функциональностью?
 
 You can find a detailed guide on the initial configuration [здесь](Configuration-guide).
 
-If the server is ignoring your configuration parameters, please refer to [this FAQ item](#i-set-some-parameters-in-configuration-file-but-server-ignores-them).
+If the server is ignoring your configuration parameters, please refer to [this FAQ item](#Я-устанавливаю-некоторые-параметры-в-файле-конфигурации,-но-сервер-игнорирует-их).
 
 ***
 
-### I set some parameters in configuration file, but server ignores them
+### Я устанавливаю некоторые параметры в файле конфигурации, но сервер игнорирует их
 
 If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
 
@@ -48,9 +48,9 @@ Also be sure to check the server crash report, as the online validator cannot de
 
 ***
 
-### Where can I view the default configuration file?
+### Где я могу посмотреть файл конфигурации по умолчанию?
 
-If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [здесь](Default-configuration-file). It gets updated after each modification update.
+Если вы изменили какой-либо параметр и хотите вернуть его обратно, не удаляя текущий файл конфигурации, вы можете проверить текущий файл конфигурации со значениями по умолчанию [здесь](Default-configuration-file). Он обновляется после каждого обновления модификации.
 
 ***
 
@@ -247,7 +247,7 @@ Refer to the parameter description for instructions on how to do this.
 
 ***
 
-### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
+### Двери карты ключей могут быть открыты с использованием функции тихого открытия двери и также могут быть выломаны зараженными. Как это исправить?
 
 Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov", "DeerIsle", "Sakhal" (for the Sakhal map, all doors of the "Land_WarheadStorage_Main" building are currently completely excluded, which is not quite right, so if you have information on the indexes of specific doors that should be excluded, as well as any other buildings to exclude, please provide it, and I will update the modification and the guide). If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
 
@@ -413,11 +413,11 @@ This modification also includes a mechanic for blood splatters when a creature t
 
 You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
 
-More information on how the blood and bleeding system works can be found [здесь](#how-does-the-blood-and-bleeding-system-work).
+More information on how the blood and bleeding system works can be found [здесь](#Как-работает-система-крови-и-кровотечения).
 
 ***
 
-### How does the blood and bleeding system work?
+### Как работает система крови и кровотечения?
 
 It's quite simple.
 

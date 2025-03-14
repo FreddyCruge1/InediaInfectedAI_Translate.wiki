@@ -1,7 +1,7 @@
 # Reporting bugs
 
 Before reporting a bug, it is very important to read this:
-* [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [I set some parameters in configuration file, but server ignores them](FAQ#Я-устанавливаю-некоторые-параметры-в-файле-конфигурации,-но-сервер-игнорирует-их)
 
 In this modification, I've already implemented everything I initially planned, so the likelihood of adding new mechanics is close to zero, and there's no point in suggesting them.
 
