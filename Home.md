@@ -31,7 +31,7 @@
 
 ### Links
 
-* 🎮 [Страница модификации в мастерской Steam.](https://steamcommunity.com/sharedfiles/filedetails/?id=3249445824)
+* 🎮 [Страница модификации в мастерской Steam.](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 * 💬 [Ссылка на Дискорд](https://discord.gg/y2kF9PjPts)
 * 💬 [Ссылка на группу в телеграмме](https://t.me/inediadayzmods)
 

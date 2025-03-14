@@ -8,6 +8,7 @@
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
+* [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
@@ -17,7 +18,7 @@
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
-* [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
+* [How does the injury and debuff system for the infected work?](#how-does-the-injury-and-debuff-system-for-the-infected-work)
 * [How can I activate the search mode for infected in my scripts?](#how-can-i-activate-the-search-mode-for-infected-in-my-scripts)
 * [How does vanilla weather affect the mechanics of this mod?](#how-does-vanilla-weather-affect-the-mechanics-of-this-mod)
 
@@ -83,36 +84,37 @@ If you are using a custom mod that applies statuses due to this animation and th
 Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
 
 The logic of block piercing animation appearance:
-
-    Zombies.DamageToPlayerHandlerIsActive = 1
-    AND
+```sql
+Zombies.DamageToPlayerHandlerIsActive = 1
+AND
+(
+    Zombies.DamageToPlayerInBlockHealthMultiplier > 0
+    OR
+    Zombies.DamageToPlayerInBlockShockMultiplier > 0
+    OR
     (
-        Zombies.DamageToPlayerInBlockHealthMultiplier > 0
-        OR
-        Zombies.DamageToPlayerInBlockShockMultiplier > 0
-        OR
+        Zombies.DamageToPlayerBleedingHandlerIsActive = 1
+        AND
+        Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
+    )
+    OR
+    (
+        Players.PainSystemIsActive = 1
+        AND
+        Zombies.PainToPlayerHandlerIsActive = 1
+        AND
         (
-            Zombies.DamageToPlayerBleedingHandlerIsActive = 1
-            AND
-            Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
-        )
-        OR
-        (
-            Players.PainSystemIsActive = 1
-            AND
-            Zombies.PainToPlayerHandlerIsActive = 1
-            AND
-            (
-                Zombies.PainToPlayerHeadInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerArmsInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerLegsInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerTorsoInBlockMultiplier > 0
-            )
+            Zombies.PainToPlayerHeadInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerArmsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerLegsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerTorsoInBlockMultiplier > 0
         )
     )
+)
+```
 
 Remember that if there is block piercing animation, regardless of whether the character takes damage or not, the character's clothing will be damaged. To disable clothing damage, you will need to completely disable the block piercing animation by following the conditions above.
 
@@ -143,6 +145,7 @@ As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics a
 First of all, you need to realize that there are several irritants that you might have confused with the reaction of infected to a shot from a silencer:
 * Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
+* Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic);
 
 If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
 
@@ -150,7 +153,7 @@ My trigger reacts to vanilla irritation mechanic and triggers when the infected'
 
 If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
 
-The MKII and AS VAL are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the MKII long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller.
+The "MKII" and "AS VAL" are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the "MKII" long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller. Also, don't forget about the aforementioned [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) mechanic.
 
 After the irritation happens - in my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
 
@@ -175,24 +178,26 @@ This is designed this way in this modification, they are allowed to build a path
 It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
 
 However, you can modify the game configuration by connecting your mod with the following contents in config.cpp:
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_PathGraphFiltersNoWater {
+        requiredAddons[] = {"InediaInfectedAI"};
+    };
+};
 
-    class CfgPatches {
-        class InediaInfectedAI_PathGraphFiltersNoWater {
-            requiredAddons[] = {"InediaInfectedAI"};
+class PathGraphFilters {
+    class ZombieAlerted {
+        class Flags {
+            include[] = {"walk", "door", "inside", "jump", "climb"};
+            exclude[] = {"disabled", "crawl", "crouch"};
         };
     };
-
-    class PathGraphFilters {
-        class ZombieAlerted {
-            class Flags {
-                include[] = {"walk", "door", "inside", "jump", "climb"};
-                exclude[] = {"disabled", "crawl", "crouch"};
-            };
-        };
-    };
-
+};
+```
 
 Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
+
+Also, keep in mind that "InediaInfectedAI" includes a special projectile called "GarbageIfPlayerInWater", which is not assigned to any infected by default. However, if you disable the ability for infected to walk on water, you can assign this projectile to specific infected as needed. Once assigned, the infected will throw projectiles at the player when the player is in water and out of their reach. This helps to prevent potential exploits that allow players to safely shoot infected from the water. You can read more about how to assign projectiles to infected and configure the projectile throwing system in general [here](#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
@@ -203,29 +208,42 @@ It's impossible to achieve through the configuration of this modification due to
 Due to the above-mentioned reasons, it's not possible to influence the damage of individual projectiles, it can only be adjusted universally for all projectiles, as they all use ammo "InediaInfectedAI_ThrowingProjectile".
 
 To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of config.cpp with the following content:
-
-    class CfgPatches {
-        class InediaInfectedAI_ThrowingProjectile {
-            requiredAddons[] = {"InediaInfectedAI"};
-        };
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_ThrowingProjectile {
+        requiredAddons[] = {"InediaInfectedAI"};
     };
+};
 
-    class CfgAmmo
+class CfgAmmo
+{
+    class MeleeDamage;
+    class InediaInfectedAI_ThrowingProjectile: MeleeDamage
     {
-        class MeleeDamage;
-        class InediaInfectedAI_ThrowingProjectile: MeleeDamage
+        class DamageApplied
         {
-            class DamageApplied
+            class Health
             {
-                class Health
-                {
-                    damage=10
-                };
+                damage=10
             };
         };
     };
+};
+```
 
 Instead of "damage=10", you can specify any damage value greater than 0 and less than 30. The default damage is set to 10. It's advisable not to set it higher than 30, as hitting a player in the head could result in death, since the head has just over 30 hit points.
+
+***
+
+### Conflict with mods that modify damage to players or survivors, such as PVEZ.
+
+InediaInfectedAI affects player-to-player damage. For example, a player with injured hands will deal less damage when punching another player.
+
+Some mods may also modify player damage, leading to conflicts where players become unkillable or other strange issues occur.
+
+To resolve this issue, you need to disable the [Zombies.DamageToPlayerHandlerIsActive](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetoplayerhandlerisactive) parameter for the "SurvivorBase" class.
+
+Refer to the parameter description for instructions on how to do this.
 
 ***
 
@@ -304,18 +322,20 @@ Also, please note that damage from projectiles is not considered damage from inf
 If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive), simply set it to "0".
 
 Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive) parameter for class "SurvivorBase":
-
-    "ThrowingProjectilesHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"ThrowingProjectilesHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 Alternatively, if you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
-
-    "ThrowingProjectilesHandlerIsActive": {
-        "all": 0,
-        "SurvivorBase": 1
-    },
+```json
+"ThrowingProjectilesHandlerIsActive": {
+    "all": 0,
+    "SurvivorBase": 1
+},
+```
 
 ***
 
@@ -340,11 +360,12 @@ You can also disable any type of injury (fractures/deep wounds/bullet wounds/int
 You can read more about the Inedia pain system [здесь](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
-
-    "PainToPlayerHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"PainToPlayerHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
 The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
@@ -370,18 +391,19 @@ Due to the fact that the section describing the pain system is very large, it ha
 Есть несколько способов решить эту проблему.
 
 Вы можете полностью отключить систему кровотечения для конкретного босса/мутанта, установив для параметра _Zombies.BloodHandlerIsActive_ значение «0» для этого босса/мутанта:
-
-    {
-        "Zombies": {
-            ...
-            "BloodHandlerIsActive": {
-                "all": 1,
-                "YourBossMutantClass": 0
-            },
-            ...
+```json
+{
+    "Zombies": {
+        ...
+        "BloodHandlerIsActive": {
+            "all": 1,
+            "YourBossMutantClass": 0
         },
         ...
-    }
+    },
+    ...
+}
+```
 
 If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
@@ -476,7 +498,7 @@ Alternatively, you can influence the effects of the debuffs themselves. You can 
 
 ***
 
-### How does the injury and debuff system work?
+### How does the injury and debuff system for the infected work?
 
 When taking sufficient damage to a limb, the infected incurs limb injury.
 
@@ -513,22 +535,23 @@ Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is dis
 ### How can I activate the search mode for infected in my scripts?
 
 For this purpose, the class _InediaInfectedAI_IrritantsManager_ has a special static method _ModMassSearchActivation(...)_:
+```cpp
+class InediaInfectedAI_IrritantsManager
+{
+    ...
 
-    class InediaInfectedAI_IrritantsManager
-    {
-        ...
+    static void ModMassSearchActivation(
+        vector fromPosition,
+        float irritantRadius,
+        int irritantType = 0,
+        int irritantPriority = 777,
+        vector toPosition = vector.Zero
+    )
+    { ... }
 
-        static void ModMassSearchActivation(
-            vector fromPosition,
-            float irritantRadius,
-            int irritantType = 0,
-            int irritantPriority = 777,
-            vector toPosition = vector.Zero
-        )
-        { ... }
-
-        ...
-    }
+    ...
+}
+```
 
 Where:
 * **fromPosition** - The epicenter of the irritation sphere is usually the coordinates of the irritant's position;
@@ -540,9 +563,9 @@ Where:
 Exapmle:
 
 For example, we have an object that emits a loud noise within a radius of 120 meters at a certain moment. In this case, when the noise trigger activates, we simply call the aforementioned static method for this object:
-
-    InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
-
+```cpp
+InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
+```
 ***
 
 ### How does vanilla weather affect the mechanics of this mod?
