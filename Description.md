@@ -1407,98 +1407,98 @@ First and foremost, the chance of damaging both limbs is calculated, and in case
 
 Параметр принимает логическое значение "0" или "1".
 
-If "0" - disables all _Zombies.AttackCar*_ functions.
+Если "0" - отключает все функции _Zombies.AttackCar*_.
 
-All _Zombies.AttackCar*_ parameters can also accept animals (predator classes groups: "bears", "wolves") alongside zombie classes.
+Все параметры _Zombies.AttackCar*_ также могут принимать животных (группы классов хищников: «медведи», «волки») наряду с классами зомби.
 
 ***
 
 ### Zombies.AttackCarPlayersIsActive
 
-Whether zombies or animals (bears, wolves) can attack players in car.
+Могут ли зомби или животные (медведи, волки) нападать на игроков в машине.
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarPlayersDistanceMeters
 
-Distance at which zombie or animals (bears, wolves) can attack player (if there are no doors with intact glass on the way).
+Расстояние, на котором зомби или животные (медведи, волки) могут атаковать игрока (если на пути нет дверей с целым стеклом).
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarElementsIsActive
 
-Whether zombies or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
+Могут ли зомби или животные (медведи, волки) атаковать элементы автомобиля (крылья, бамперы, двигатель и т. д.).
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarElementsDistanceMeters
 
-Distance at which zombie or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
+Расстояние, на котором зомби или животные (медведи, волки) могут атаковать элементы автомобиля (крылья, бамперы, двигатель и т. д.).
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarElementsGlobalDamageMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Global damage multiplier for car elements when receiving damage from zombies or animals (bears, wolves).
+Глобальный множитель урона элементов автомобиля при получении урона от зомби или животных (медведей, волков).
 
-The resulting damage that the car element will sustain is calculated using the formula:
+Итоговый ущерб, который получит элемент автомобиля, рассчитывается по формуле:
 
 `Zombies.AttackCar#ELEMENT#DamagePercent * Zombies.AttackCarElementsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
 
-For example, if:
-* Radiator takes damage (Zombies.AttackCarRadiatorDamagePercent = 10%);
+Например, если:
+* Радиатор получает урон (Zombies.AttackCarRadiatorDamagePercent = 10%);
 * Zombies.AttackCarElementsGlobalDamageMultiplier = 1;
-* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
+* Для этой машины Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
 
-In this case, the radiator will take damage:
+В этом случае радиатор получит повреждения:
 
 `10% x 1 x 0.35 = 3.5%`
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarElementsByCollisionsIsActive
 
-Whether car can be damaged by a collision with zombies or animals (bears, wolves).
+Может ли машина быть повреждена при столкновении с зомби или животными (медведями, волками).
 
-This parameter can be configured not only for infected but also for animals.
+Этот параметр можно настроить не только для зараженных, но и для животных.
 
 ***
 
 ### Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier
 
-This parameter accepts float values from "0" to infinity.
+Этот параметр принимает значения с плавающей запятой от «0» до бесконечности.
 
-Global damage multiplier for car elements when colliding with zombies or animals (bears, wolves).
+Глобальный множитель урона элементов автомобиля при столкновении с зомби или животными (медведями, волками).
 
-The resulting damage that the car element will sustain is calculated using the formula:
+Итоговый ущерб, который получит элемент автомобиля, рассчитывается по формуле:
 
 `Zombies.AttackCar#ELEMENT#DamagePercent * 0.05 * ZombieDamageReceivedInHP * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
 
 For example, if:
-* Radiator takes damage during a collision (Zombies.AttackCarRadiatorDamagePercent = 10%);
+* Радиатор получает повреждения при столкновении (Zombies.AttackCarRadiatorDamagePercent = 10%);
 * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 1;
-* Zombie takes 27 HP damage (ZombieDamageReceivedInHP);
-* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
+* Зомби получает урон в 27 HP. (ZombieDamageReceivedInHP);
+* Для этой машины Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
 
-In this case, the radiator will take damage after collision:
+В этом случае радиатор получит повреждения после столкновения:
 
 `10% x 0.05 x 27 x 1 x 0.35 = 4.725%`
 
-This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+Этот параметр можно настроить не только для зараженных, но и для животных и игроков. Для игроков используйте класс SurvivorBase.
 
-This parameter will not work if _Zombies.AttackCarElementsByCollisionsIsActive_ parameter is disabled.
+Этот параметр не будет работать, если параметр _Zombies.AttackCarElementsByCollisionsIsActive_ отключен.
 
 ***
 
@@ -1646,9 +1646,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, these parameters will n
 
 Zombie reaction to fireplace at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1656,9 +1656,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1666,9 +1666,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1676,9 +1676,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to red headtorch at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1686,9 +1686,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to roadflare at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1696,9 +1696,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to roadflare at daytime.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1706,9 +1706,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to chemlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1716,9 +1716,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to red chemlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1726,9 +1726,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to portable gas lamp at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1736,9 +1736,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to flammable items (torches, burning broom) at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1746,9 +1746,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to spotlight at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1756,9 +1756,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car headlights at night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1766,9 +1766,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to power generator noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1776,11 +1776,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car horn noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1788,11 +1788,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to kitchen timer noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1800,11 +1800,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to alarm clock noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1812,11 +1812,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fuel station explosion noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1824,11 +1824,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to fireworks explosions noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1836,7 +1836,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to grenade and other explosive items explosion noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
@@ -1844,7 +1844,7 @@ Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode 
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1852,11 +1852,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to car engine noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1864,19 +1864,19 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to smoke from smoke grenades.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### Zombies.ReactScreamNoise
 
-Zombie reaction to other zombies screams.
+Реакция зомби на крики других зомби.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1884,13 +1884,13 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to weapon shot noise.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
 Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla gunshot noise until they exit this mode and calm down.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1903,7 +1903,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [здесь](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
@@ -1913,7 +1913,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1922,11 +1922,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise made by doors when player opens or closes them, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1935,11 +1935,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to noise of the player falling from obstacles, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1952,11 +1952,11 @@ Also, it's important to remember that if a zombie has reacted to a body fall onc
 
 Separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1969,11 +1969,11 @@ Also, it's important to remember that if a zombie has reacted to a body fall onc
 
 Separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1982,11 +1982,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 When the player coughs, sneezes, laughs, makes a heavy pain sound, or when the player vomits, they irritate the infected. This parameter allows adjusting the infected's reaction to player symptoms. Separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -1999,11 +1999,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 The infected's reaction to the player's speech, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -2014,11 +2014,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the noise of light (resulting in small stones and firewood) and hard (resulting in large stones and logs) mining, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -2027,11 +2027,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the noise of building produced by the player, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -2040,11 +2040,11 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Zombie reaction to the sounds of the player sawing planks from a stack, separate settings for day and night.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -2062,9 +2062,9 @@ This parameter does not limit the radius of action of any irritant described in 
 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters.
 
-[здесь](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
+[здесь](#more-information-about-zombiesreactirritant-parameters) вы можете прочитать о значениях, которые может принимать этот параметр. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -2100,62 +2100,62 @@ Where:
 
 If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
-This is floating value from "0" to "1" that determines distance at which zombie will react to irritant. The only exception is the _Zombies.ReactVanillaMindstateChange_ parameter, which can take values greater than "1".
+Это плавающее значение от «0» до «1», определяющее расстояние, на котором зомби будет реагировать на раздражитель. Единственным исключением является параметр _Zombies.ReactVanillaMindstateChange_, который может принимать значения больше «1».
 
-Each irritant has fixed range of action. For example, for flashlight it is 50 meters.
+Каждый раздражитель имеет фиксированный диапазон действия. Например, для фонаря это 50 метров.
 
-Accordingly, by setting this parameter to "0.5", the zombie will react only from distance of _50 * 0.5 = 25_ meters.
+Соответственно, выставив этот параметр равным «0,5», зомби будет реагировать только с расстояния _50 * 0,5 = 25_ метров.
 
-In this way, it is possible to create zombies that are less or more sensitive to various irritants, such as red light flashlight or footsteps noise.
+Таким образом, можно создавать зомби, менее или более чувствительных к различным раздражителям, таким как красный свет фонарика или шум шагов.
 
-You cannot specify a value greater than "1", since zombie cannot react outside range of irritant beacon.
+Вы не можете указать значение больше «1», поскольку зомби не может реагировать за пределами радиуса действия раздражающего маяка.
 
-If you set this value to "0", zombie will stop reacting to this irritant and will not attack it.
+Если вы установите значение «0», зомби перестанет реагировать на этот раздражитель и не будет его атаковать.
 
-Fixed range (meters) for various irritants:
-* Explosive grenade, day+night = 120
-* Gas canister explosion, day+night = 120
-* Flash grenade, day = 80, night = 120
-* Smoke grenade, day = 60, night = 0
-* Fireworks launcher, day+night = 120
-* Fuelstation explosion, day+night = 120
-* Power generator, day+night = 80
-* Alarm clock, day+night = 50
-* Kitchen timer, day+night = 50
-* Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
-* Car horn, day+night = 100
-* Car light, day = 0, night = 120
-* Weapon shot, day+night = depending on the weapon type and silencer, data is taken from the game configuration, but no more than 120 meters
-* Flashlights (all), day = 0, night = 50
-* Roadflare, day = 40, night = 60
-* Chemlight, day = 0, night = 40
-* Portable gas lamp, day = 0, night = 60
-* Torch, day = 0, night = 60
-* Broom, day = 0, night = 50
-* Spotlight, day = 0, night = 100
-* Fireplace, day = 50, night = 100 (at night, being inside a building reduces the irritation radius, but during the day it does not, as during the day there is also the factor of smoke from the campfire)
-* Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
-* Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
-* Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
-* Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
-* Whisper voice noise, day+night = 10 (when using the megaphone - 50)
-* Talk voice noise, day+night = 40 (when using the megaphone - 80)
-* Shout voice noise, day+night = 80 (when using the megaphone - 120)
-* Hard mining noise, day+night = 100
-* Light mining noise, day+night = 70
-* Building noise, day+night = 70
-* Saw planks noise, day+night = 70
-* Opening/Closing door noise, day+night = 30
-* Player fall (e.g., jumping from a height) = 40 (this is the maximum radius, but the noise depends on the height of the fall)
-* Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
-* Zombie body fall noise, day+night = 30
-* Vanilla mindstate change, day+night = 200 (it depends on nothing but the _Zombies.ReactVanillaMindstateChange_ parameter)
+Фиксированная дальность (метры) для различных раздражителей:
+* Разрывная граната, день+ночь = 120
+* Взрыв газового баллона, день+ночь = 120
+* Световая граната, день = 80, ночь = 120
+* Дымовая граната, день = 60, ночь = 0
+* Фейерверк, день+ночь = 120
+* Взрыв заправочной станции, день+ночь = 120
+* Генератор энергии, день+ночь = 80
+* Будильник, день+ночь = 50
+* Кухонный таймер, день+ночь = 50
+* Двигатель автомобиля, день+ночь = в зависимости от оборотов двигателя и настроек в _Vehicles.Noise_
+* Автомобильный сигнал, день+ночь = 100
+* Свет автомобиля, день = 0, ночь = 120
+* Выстрел из оружия, день+ночь = в зависимости от типа оружия и глушителя, данные берутся из конфигурации игры, но не более 120 метров
+* Фонарики (все), день = 0, ночь = 50
+* Вспышка, день = 40, ночь = 60
+* Химсвет, день = 0, ночь = 40
+* Переносная газовая лампа, день = 0, ночь = 60
+* Факел, день = 0, ночь = 60
+* Метла, день = 0, ночь = 50
+* Прожектор, день = 0, ночь = 100
+* Камин, день = 50, ночь = 100 (ночью нахождение внутри здания уменьшает радиус раздражения, а днём нет, так как днём ещё присутствует фактор дыма от костра)
+* Шум шагов при беге, день+ночь = 30 (зависит от покрытия, травы на 20% меньше, гравия на 20% больше)
+* Шум шагов при спринте приседая, день+ночь = 15 (зависит от поверхности, травы на 20% меньше, а гравия на 20% больше)
+* Шум шагов при спринте, день+ночь = 40 (зависит от поверхности, трава на 20% меньше, а гравия на 20% больше)
+* Симптомы шума (кашель, чихание, смех, сильная боль, рвота), день+ночь = 40
+* Шум шепота, день+ночь = 10 (при использовании мегафона - 50)
+* Шум голоса при разговоре, день+ночь = 40 (при использовании мегафона - 80)
+* Шум голоса, день+ночь = 80 (при использовании мегафона - 120)
+* Жесткий шум майнинга, день+ночь = 100
+* Легкий шум добычи, день+ночь = 70
+* Строительный шум, день+ночь = 70
+* Шум пилы, день+ночь = 70
+* Шум открытия/закрытия дверей, день+ночь = 30
+* Падение игрока (например, прыжок с высоты) = 40 (это максимальный радиус, но шум зависит от высоты падения)
+* Крик зомби, день+ночь = 50, но настраивается параметром Zombies.ScreamAttractsZombiesInRadius
+* Шум падения тела зомби, день+ночь = 30
+* Ванильное изменение состояния сознания, день+ночь = 200 (это не зависит ни от чего, кроме параметра _Zombies.ReactVanillaMindstateChange_)
 
 ***
 
@@ -2189,7 +2189,7 @@ If the value of this parameter is set to "0", the infected will not attack the i
 
 If the parameter _Zombies.React#IRRITANT#_ corresponding to this parameter equals "0", then this parameter will not work, that is, infected won't attack the item because they don't react to it.
 
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+Если параметр _Zombies.ReactHandlerIsActive_ отключен, этот параметр не будет работать.
 
 ***
 
@@ -3225,41 +3225,41 @@ To restore the vanilla method of attracting infected by officers, you need to cr
 
 If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
 
-This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.ScreamHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.ScreamChancePercent
 
-Chance that when a player is detected - the zombie will scream.
+Шанс, что при обнаружении игрока зомби закричит.
 
-If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
+Если зомби кричит при обнаружении игрока - все зомби в радиусе "_Zombies.ScreamAttractsZombiesInRadius_" метров от зомби переходят в режим поиска, центр которого находится на позиции игрока.
 
-This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.ScreamHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.ScreamCooldownSeconds
 
-With this parameter, you can specify the number of seconds an infected won't be able to use the scream ability after attempting to use it (regardless of success).
+С помощью этого параметра вы можете указать количество секунд, в течение которых зараженный не сможет использовать способность крика после попытки ее использования (независимо от успеха).
 
-By default, this parameter is set to 60 seconds.
+По умолчанию этот параметр установлен на 60 секунд.
 
-This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.ScreamHandlerIsActive_ отключен.
 
 ***
 
 ### Zombies.ScreamNearbyInfectedSilenceSeconds
 
-After an infected has screamed, all infected attracted by their scream lose the ability to scream for a set number of seconds.
+После того, как зараженный закричал, все зараженные, привлеченные его криком, теряют способность кричать на определенное количество секунд.
 
-This is done to prevent infected around the player from screaming too frequently regardless of their chance, as once one has screamed, there's no significant point in others screaming as everyone has already reacted. Additionally, it slightly conserves the server's FPS.
+Это сделано для того, чтобы зараженные вокруг игрока не кричали слишком часто, независимо от их шанса, поскольку, как только один из них закричал, нет смысла кричать другим, поскольку все уже отреагировали. Кроме того, это немного сохраняет FPS сервера.
 
-However, infected officers are immune to this mechanic and will still be able to scream regardless of this parameter setting.
+Однако зараженные офицеры невосприимчивы к этой механике и все равно смогут кричать независимо от настройки этого параметра.
 
-By default, this parameter is set to 60 seconds.
+По умолчанию этот параметр установлен на 60 секунд.
 
-This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
+Этот параметр не будет работать, если _Zombies.ScreamHandlerIsActive_ отключен.
 
 ***
 
