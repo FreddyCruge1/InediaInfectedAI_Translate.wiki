@@ -261,13 +261,13 @@ Now, situations where an infected deals damage to the player while standing near
 As a result, it was quite easy to gather all the infected inside such a container and leave them there.
 Fixing this through some other means was not feasible, as the game engine does not register collisions of the infected with such objects, thus there was no way to determine when they should be stopped in jump.
 ☑️ 14) The \iiaiheal command now removes agents, bleedings, broken legs, bloody hands, arrows, and also adds a temperature boost.
-Also, several more commands have been added to facilitate testing irritants: \iiaihealeq \iiaieq \iiaiday \iiainight \iiairain
+Also, several more commands have been added to facilitate testing раздражители: \iiaihealeq \iiaieq \iiaiday \iiainight \iiairain
 More details here:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#adminssteamids
 ☑️ 15) Rebalance default parameters and mechanics:
 The amount of shock inflicted by a projectile with unspecified exact shock damage but calculated based on the projectile's weight has been doubled, meaning the maximum shock damage inflicted by such a projectile is now 60 instead of 30.
 The default multiplier for noise suppression inside the building (parameter "SoundInHouseMultiplier") has been changed from "0.6" to "0.5".
-The default range of the door opener irritant has been changed from 20 meters to 15 meters.
+The default range of the door opener раздражитель has been changed from 20 meters to 15 meters.
 Since only quiet door closing remains enabled by default, and this action itself is rare, the duration of quiet door closing (parameter "Players.QuietDoorOpeningMechanicSeconds") has been increased from "2" to "3" seconds.
 
 You can view all the aforementioned changes in the default configuration file, which is updated after each modification update:
@@ -393,8 +393,8 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiespaintoplayer
 
 These parameters have been configured for various types of zombies. Details can always be found in the default configuration file, which is updated after each modification update:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
-☑️ 6) Added Inedia-reaction for zombies to many irritants they previously did not react to.
-Now the infected will be very sensitive to such irritants if they fall within their range of action.
+☑️ 6) Added Inedia-reaction for zombies to many раздражители they previously did not react to.
+Now the infected will be very sensitive to such раздражители if they fall within their range of action.
 
 This includes:
 Inedia-reaction for infected to player symptoms - coughing, sneezing, laughter, severe pain, and vomiting. The default radius is 40 meters.
@@ -413,7 +413,7 @@ Inedia-reaction to the noise of sawing planks from a stack. The default radius i
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactsawplanksdaynoise
 
 Inedia-reaction to the noise from the gas canister explosion. The default radius is 120 meters.
-The sensitivity of zombies to this type of irritant is regulated by the same parameter that regulates sensitivity to the noise of explosions:
+The sensitivity of zombies to this type of раздражитель is regulated by the same parameter that regulates sensitivity to the noise of explosions:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactexplosiveitemnoise
 
 Inedia-reaction to the noise of the roadflare. Now the roadflare can irritate infected during the day with its noise. The default radius is 40 meters.
@@ -440,8 +440,8 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerstinnituswhen
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playersblurwhenheadreceivinghits
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerssoundattenuationwhenheadreceivinghits
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playersmovementcoordinationimpairmentwhenheadreceivinghits
-☑️ 11) Now you can customize the percentage damage that infected inflict on irritants, including custom irritants.
-To avoid introducing new parameters for this purpose, the type of parameters Zombies.ReactAndDestroy* was changed from bool to float. Now they accept values from "0" to "1", and with their help, you can adjust the percentage damage for any irritating item. The same applies to the "Destroy" parameter for custom irritants.
+☑️ 11) Now you can customize the percentage damage that infected inflict on раздражители, including custom раздражители.
+To avoid introducing new parameters for this purpose, the type of parameters Zombies.ReactAndDestroy* was changed from bool to float. Now they accept values from "0" to "1", and with their help, you can adjust the percentage damage for any irritating item. The same applies to the "Destroy" parameter for custom раздражители.
 More details:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactanddestroyflashlightsvisual
 ☑️ 12) Now, after searching a corpse, all players within a radius of "Zombies.SearchBodyExtendLootingToPlayersInRadiusMeters" meters from the searched corpse will not need to search it. This is logically explained by the fact that players nearby witness the search of the corpse and receive information about the items found.
@@ -574,7 +574,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesinjuryhandle
 ☑️ 5) Now, if the infected has damaged arms, the chance that they will inflict a bleeding on the player when dealing damage is reduced. This will only work with the bleeding mechanics introduced by this mod (parameters Zombies.DamageToPlayerBleeding*) and will not work with the vanilla mechanics.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesinjuryhandlerinjuredonearmbleedingchancemultiplier
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesinjuryhandlerinjuredbotharmsbleedingchancemultiplier
-☑️ 6) Added parameter "Zombies.FriendlyNPC", allowing to specify survivor NPC character classes that infected will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light.
+☑️ 6) Added parameter "Zombies.FriendlyNPC", allowing to specify survivor NPC character classes that infected will not attack. They will also not react to the раздражители of these NPCs, such as shots, smells, noise, and light.
 An important condition is that the NPC class must be a descendant of "SurvivorBase".
 More details:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesfriendlynpc
@@ -590,7 +590,7 @@ If one or both arms of the infected are damaged, the level of camera shake will 
 The error has been fixed, which prevented infected from killing non-player characters (such as AI or NPCs). It was caused by a conflict between the Inedia damage handler and the eAI and Expansion mod damage handlers. Therefore, it was decided to disable all "Zombies.DamageToPlayer*" functions for NPCs.
 Additionally, smell creation for NPCs has been disabled, which will slightly improve performance.
 Fixed a bug that caused infected in chase mode to attack car doors and players in the car from any distance if there was a player sitting in the back right seat of the car.
-The "body fall" irritant will no longer trigger if the infected dies in a crawling state.
+The "body fall" раздражитель will no longer trigger if the infected dies in a crawling state.
 Additional checks have been added to the PlayerBase class to prevent errors "NULL pointer to instance" in situations where the character is controlled by AI or the character is an NPC.
 The hand shake mechanics didn't work correctly, the weapon would only shift up and to the right instead of shifting in all directions.
 ☑️ 11) Rebalance default configuration parameters for more realism.
@@ -736,17 +736,17 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessizedamagesc
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessizebloodvolumescalingisactive
 4)
 Изображение
-Now, if the irritant is behind the infected (within a 90-degree zone), the infected will react worse to it. That is, for example, shining a light in the face and in the back of the infected will have a different effect.
-The same applies to sounds and other irritants. Now stealth killing will be even easier.
+Now, if the раздражитель is behind the infected (within a 90-degree zone), the infected will react worse to it. That is, for example, shining a light in the face and in the back of the infected will have a different effect.
+The same applies to sounds and other раздражители. Now stealth killing will be even easier.
 Accordingly, the parameters "Zombies.ReactBehindVisualMultiplier" and "Zombies.ReactBehindNoiseMultiplier" have been added to allow you to specify a multiplier to the object's irritation radius if it is behind the infected, for visual and noise sources of irritation, respectively.
-The default multipliers are "0.2" for visual irritants and "0.6" for noise irritants.
+The default multipliers are "0.2" for visual раздражители and "0.6" for noise раздражители.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactbehindvisualmultiplier-zombiesreactbehindnoisemultiplier
 5) A new parameter "Zombies.SmellsAllowStealthKills" has been added, allowing the disabling of the infected reaction to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
 By default, the parameter is enabled.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessmellsallowstealthkills
 6) The default values of the configuration parameters "Zombies.ReactFootstepsCrouchSprintDayNoise" and "Zombies.ReactFootstepsCrouchSprintNightNoise" have been changed to "0.7".
 Like a few changes above - this is done for balance and to increase the relevance of stealth killing mechanics, as in this modification it is extremely difficult to kill a few infected in some other way without involving all the infected in the neighborhood.
-7) A new "Type" field has been added for custom irritants. In old configs where type is not specified - default type "visual" will be used.
+7) A new "Type" field has been added for custom раздражители. In old configs where type is not specified - default type "visual" will be used.
 More details (Where -> Type):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiescustomirritants
 8) Now the infected when irritated - does not always turn and run towards the player, but sometimes waits for a while, and sometimes turns its head without turning its torso, listening, which is closer to vanilla mechanics and looks more realistic.
@@ -799,7 +799,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 5) For "Zombies.ItemsAfterButchering", the option to specify the food stage has been added if the item is edible.
 More details (Where -> Foodstages):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesitemsafterbutchering
-6) The default ranges of action of certain irritants have been slightly increased.
+6) The default ranges of action of certain раздражители have been slightly increased.
 Information on current ranges is available here:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#more-information-about-zombiesreactirritant-parameters
 7) Error messages from the engine JSON parser have been added, as the parser does not accept float values in boolean parameters.
@@ -869,11 +869,11 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesbloodvolumem
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesbloodlossrateminml
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesbloodlossratemaxml
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesbloodlossrateregenml
-2) The extensive refactoring of the zombie irritants functionality. Almost everything is being redone from scratch for the second time, I hope nothing got broken.
-It was decided to completely abandon the "Timer" object. "Timer" used to trigger the irritant every 5 seconds, but it did so simultaneously for all active irritants, negatively impacting server performance. Those were the drawbacks of the "Timer" object, but now everything works without it.
-Now, each irritating item initiates its own internal irritation loop that is not connected to other items. This way, the load is distributed over time, and any performance issues when a large number of irritants are active simultaneously are eliminated.
-3) Given that now each irritant has its own cycle independent of the "ComponentEnergyManager," it has become possible to implement custom irritants. You can now add your own irritants, but with certain conditions.
-Support for the "SimpleMatch" modification is added by default. If you already have a configuration, this irritant will not be added automatically, as it is not the default value. You will need to add it manually. You can check the default configuration file to understand how to do it (the "Zombies.CustomIrritants" parameter):
+2) The extensive refactoring of the zombie раздражители functionality. Almost everything is being redone from scratch for the second time, I hope nothing got broken.
+It was decided to completely abandon the "Timer" object. "Timer" used to trigger the раздражитель every 5 seconds, but it did so simultaneously for all active раздражители, negatively impacting server performance. Those were the drawbacks of the "Timer" object, but now everything works without it.
+Now, each irritating item initiates its own internal irritation loop that is not connected to other items. This way, the load is distributed over time, and any performance issues when a large number of раздражители are active simultaneously are eliminated.
+3) Given that now each раздражитель has its own cycle independent of the "ComponentEnergyManager," it has become possible to implement custom раздражители. You can now add your own раздражители, but with certain conditions.
+Support for the "SimpleMatch" modification is added by default. If you already have a configuration, this раздражитель will not be added automatically, as it is not the default value. You will need to add it manually. You can check the default configuration file to understand how to do it (the "Zombies.CustomIrritants" parameter):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 More details here:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiescustomirritants
@@ -961,7 +961,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozomb
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozombiefromhotitemshp
 7) The suppression of footsteps sound inside buildings has been added:
 https://github.com/ysaroka/InediaInfectedAI/issues/15
-8) The audibility radius of sound during rain has been reworked. Regardless of the rain intensity, zombies will always hear at a distance of 10% from the original irritant radius. Now zombies will have a much harder time hearing sounds during rain.
+8) The audibility radius of sound during rain has been reworked. Regardless of the rain intensity, zombies will always hear at a distance of 10% from the original раздражитель radius. Now zombies will have a much harder time hearing sounds during rain.
 The formula for adjusting the audibility radius based on rain intensity, where the rainModifier varies from "0" (most intense rain) to "1" (no rain), is as follows:
 radius * 1/10 + radius * 9/10 * rainModifier.
 9) Many animation issues have been fixed. For instance, if a zombie gets irritated in CALM mode, the turning animation will now play correctly. Additionally, the scream animation has been fixed, previously, it rarely triggered.
@@ -1008,7 +1008,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessizehandleri
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessizefrommultiplier-zombiessizetomultiplier
 8) Added "Zombies.RespawnInCrawlingChancePercent" parameter. Using this parameter, you can specify the percentage chance of spawning zombies in crawling state:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesrespawnincrawlingchancepercent
-9) Parameter "Zombies.ReactVanillaMindstateChange" has been added. This parameter allows configuring the maximum radius from the target within which zombies will still switch to search mode in response to any vanilla irritant.
+9) Parameter "Zombies.ReactVanillaMindstateChange" has been added. This parameter allows configuring the maximum radius from the target within which zombies will still switch to search mode in response to any vanilla раздражитель.
 More details:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactvanillamindstatechange
 10) I believe I made the car damage from zombies too hardcore.
@@ -1026,7 +1026,7 @@ https://github.com/ysaroka/InediaInfectedAI/issues/10
 ---------------------------------
 1) Now zombies react to the noise of other zombies falling.
 When you kill a zombie - the sound of its body falling irritates other zombies. The irritation radius is 30 meters, but the parameters "Zombies.ReactBodyfallNoise" is set to "0.5" by default for all types of zombies, so the actual irritation radius is 15 meters. The parameters "Zombies.ReactBodyfallBackstabNoise" is set to "0" by default for all types of zombies, which means that there will be no irritation when killing with backstab.
-Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same раздражитель for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
 Parameters:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactbodyfalldaynoise
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactbodyfallnightnoise
@@ -1177,7 +1177,7 @@ A target correcction system has been added, thanks to which zombies have become 
 They will no longer stupidly run past you without noticing you if you disturbed them and moved a short distance from a position of irritation. Most likely they will notice you.
 2) Added system for irritating zombies with noise of footsteps. Thanks to this, many zombie behavior bugs were fixed.
 For example, when zombie was in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation and change search goal, so the zombie stopped responding to vanilla footstep noise.
-Now sound of footsteps activates them in any state in the same way as other irritants, such as flashlights, etc., and with highest priority.
+Now sound of footsteps activates them in any state in the same way as other раздражители, such as flashlights, etc., and with highest priority.
 Now, to avoid problems, you will have to move really silently!
 This mechanic works in parallel with vanilla mechanic and disabling it will not disable the vanilla mechanic.
 New parameters have been added to customize how zombies react to footsteps.
@@ -1188,7 +1188,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootste
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootstepscrouchsprintnightnoise
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootstepssprintdaynoise
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootstepssprintnightnoise
-3) All "Zombies.React*" parameters are now floating parameters, which will allow you to flexibly adjust sensitivity of zombies to various irritants.
+3) All "Zombies.React*" parameters are now floating parameters, which will allow you to flexibly adjust sensitivity of zombies to various раздражители.
 You can read more here:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#more-information-about-zombiesreactirritant-parameters
 4) Added ability to separately configure reaction of zombies to red light.
@@ -1229,9 +1229,9 @@ Therefore, now after the player loses consciousness, the zombies that were chasi
     The mod has been updated.
 ---------------------------------
 Problem with FPS drop has been fixed, for which system for attracting zombies has been greatly reworked.
-In addition to fact that zombies now have a priority irritant, irritants among themselves also have priority.
+In addition to fact that zombies now have a priority раздражитель, раздражители among themselves also have priority.
 For example, zombie will first react to strong light source, and only then to weak one.
-If irritants have equal priority, then the zombie will follow first one to which it reacted, ignoring others, and will only begin to react to others after 10 seconds have passed since the priority irritant has been lost.
+If раздражители have equal priority, then the zombie will follow first one to which it reacted, ignoring others, and will only begin to react to others after 10 seconds have passed since the priority раздражитель has been lost.
 
 ---------------------------------
     johnkind — 15.09.2023 12:36
@@ -1278,8 +1278,8 @@ Default parameter value:
 If "Vehicles" or "Noise" option is missing in configuration, the following parameters will be set for all vehicles:
 RpmIdleMeters = 40, RpmMaxMeters = 120
 2) Major reworking of zombie attraction functionality (more hardcore!):
-Frequency of response to irritants has been increased to once every 5 seconds. Now they will react to light, etc. much more often and more realistically;
-Zombie now has a priority irritant that it will follow, ignoring others, and will only begin to react to others after 10 seconds have passed since the priority irritant has been lost. This was done to eliminate situations where a zombie, caught between two or more irritants, began to run back and forth in place, torn between the irritants.
+Frequency of response to раздражители has been increased to once every 5 seconds. Now they will react to light, etc. much more often and more realistically;
+Zombie now has a priority раздражитель that it will follow, ignoring others, and will only begin to react to others after 10 seconds have passed since the priority раздражитель has been lost. This was done to eliminate situations where a zombie, caught between two or more раздражители, began to run back and forth in place, torn between the раздражители.
 3) Doors:
 Fixed Bohemia bugs with door sound positioning that prevented zombies from opening some doors, for example, in prison:
 https://www.youtube.com/watch?v=SaWJT4tOagc

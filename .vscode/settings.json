@@ -1,0 +1,12 @@
+{
+  "search.exclude": {
+        "**/.history/**": true,
+        "**/Default-configuration-file.md": true,
+        "**/PatchNotes**.md": true,
+        "**/Compatibility-with-Syberia-Project.md": true,
+        "**/OldPatchNotes.txt": true,
+        "**/*.code-search": false,
+        "**/bower_components": false,
+        "**/node_modules": false
+    }
+}

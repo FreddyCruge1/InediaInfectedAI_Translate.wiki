@@ -27,7 +27,7 @@
 
 ### Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?
 
-You can find a detailed guide on the initial configuration [here](Configuration-guide).
+You can find a detailed guide on the initial configuration [здесь](Configuration-guide).
 
 If the server is ignoring your configuration parameters, please refer to [this FAQ item](#i-set-some-parameters-in-configuration-file-but-server-ignores-them).
 
@@ -47,13 +47,13 @@ Also be sure to check the server crash report, as the online validator cannot de
 
     %DayZserverDir%/profiles/crash_*.log
 
-However, to avoid constantly checking the configuration file for errors, I recommend adding your SteamID to the administrators configuration to gain access to additional commands (entered in the game chat) and features of this mod. For example, this will allow you to reload the mod configuration without restarting the server or receive chat notifications about the damage dealt to a zombie, animal, or survivor. Most importantly, in case of errors in the configuration file, you as an administrator will receive a message about it in the game chat when logging into the server or reloading the configuration, preventing any issues with a non-working config. Learn more about how to do this [here](Description#admin-privileges-and-commands).
+However, to avoid constantly checking the configuration file for errors, I recommend adding your SteamID to the administrators configuration to gain access to additional commands (entered in the game chat) and features of this mod. For example, this will allow you to reload the mod configuration without restarting the server or receive chat notifications about the damage dealt to a zombie, animal, or survivor. Most importantly, in case of errors in the configuration file, you as an administrator will receive a message about it in the game chat when logging into the server or reloading the configuration, preventing any issues with a non-working config. Learn more about how to do this [здесь](Description#admin-privileges-and-commands).
 
 ***
 
 ### Where can I view the default configuration file?
 
-If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [здесь](Default-configuration-file). It gets updated after each modification update.
 
 ***
 
@@ -62,7 +62,7 @@ If you've changed a parameter and want to revert it back without deleting the cu
 In this modification, zombies can react to player noise and enter search mode through multiple methods:
 
 1. Reacting to player's vanilla noise;
-2. Reacting to the irritant specific to this mod, activated by the player when moving every 5 seconds, with a radius that depends on the type of movement;
+2. Reacting to the раздражитель specific to this mod, activated by the player when moving every 5 seconds, with a radius that depends on the type of movement;
 
 In the first case, you can try adjusting the  "[Players.NoiseMultiplier*](Description#playersnoisemultiplierday)" and "[Players.NoiseMultiplierCrouch*](Description#playersnoisemultipliercrouchday)" parameters.
 
@@ -70,7 +70,7 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
-You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
+You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the раздражитель mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
 
 ***
 
@@ -126,31 +126,31 @@ Remember that if there is block piercing animation, regardless of whether the ch
 ### Why do some Zombies.React* parameters not affect the irritation radius of the infected?
 
 This is because, in addition to the irritation mechanics introduced by "InediaInfectedAI", there is also the vanilla irritation mechanic. "InediaInfectedAI" reacts to the vanilla mechanic, which means that the infected have two ways to switch to search mode:
-* Entering the radius of the Inedia irritant;
+* Entering the radius of the Inedia раздражитель;
 * Through vanilla irritation;
 
-In the Inedia configuration, there are certain _Zombies.React*_ parameters that overlap with the vanilla mechanics. For example, the infected's reaction to the noise of a gunshot, _Zombies.ReactWeaponShotNoise_. This can lead to confusion as to why adjusting the radius through these parameters doesn't affect the irritation radius. It's because you're only disabling the effect of the Inedia irritant, while the vanilla irritant remains active.
+In the Inedia configuration, there are certain _Zombies.React*_ parameters that overlap with the vanilla mechanics. For example, the infected's reaction to the noise of a gunshot, _Zombies.ReactWeaponShotNoise_. This can lead to confusion as to why adjusting the radius through these parameters doesn't affect the irritation radius. It's because you're only disabling the effect of the Inedia раздражитель, while the vanilla раздражитель remains active.
 
-So, the question arises: why introduce these Inedia irritants and parameters to configure them if the vanilla mechanic overrides them?
+So, the question arises: why introduce these Inedia раздражители and parameters to configure them if the vanilla mechanic overrides them?
 
 Originally, I didn't plan to introduce this parameters because I was completely satisfied with activating the search mode when zombies react to the vanilla noises.
-Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal (for example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time).
-That's precisely why this Inedia irritants was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
+Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal (for example, a zombie will run towards a gunshot or any other раздражитель and won't react to the vanilla footsteps noise for some time).
+That's precisely why this Inedia раздражители was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
 
 As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics and how they can still be used.
 
-"InediaInfectedAI" allows you to limit the search mode activation radius for vanilla irritants. This is done using the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter. If you limit this radius to, for example, 50 meters, the only way to switch the infected to search mode outside of those 50 meters will be through the Inedia irritant, which is configured via the _Zombies.React*_ parameters. Accordingly, these parameters gain some purpose. You can read more about it in the description of the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter."
+"InediaInfectedAI" allows you to limit the search mode activation radius for vanilla раздражители. This is done using the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter. If you limit this radius to, for example, 50 meters, the only way to switch the infected to search mode outside of those 50 meters will be through the Inedia раздражитель, which is configured via the _Zombies.React*_ parameters. Accordingly, these parameters gain some purpose. You can read more about it in the description of the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter."
 
 ***
 
 ### The infected can hear the silencer shot very well. Why is that?
 
-First of all, you need to understand that there are several irritants you might have confused with the vanilla reaction of the infected to a shot from a silencer:
+First of all, you need to understand that there are several раздражители you might have confused with the vanilla reaction of the infected to a shot from a silencer:
 * Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
 * Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic, or you can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor);
 
-If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
+If it's not about these раздражители, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
 
 My trigger reacts to vanilla irritation mechanic and triggers when the infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
 
@@ -202,7 +202,7 @@ class PathGraphFilters {
 
 Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
 
-Also, keep in mind that "InediaInfectedAI" includes a special projectile called "GarbageIfPlayerInWater", which is not assigned to any infected by default. However, if you disable the ability for infected to walk on water, you can assign this projectile to specific infected as needed. Once assigned, the infected will throw projectiles at the player when the player is in water and out of their reach. This helps to prevent potential exploits that allow players to safely shoot infected from the water. You can read more about how to assign projectiles to infected and configure the projectile throwing system in general [here](#how-to-configure-the-projectiles-throwing-system).
+Also, keep in mind that "InediaInfectedAI" includes a special projectile called "GarbageIfPlayerInWater", which is not assigned to any infected by default. However, if you disable the ability for infected to walk on water, you can assign this projectile to specific infected as needed. Once assigned, the infected will throw projectiles at the player when the player is in water and out of their reach. This helps to prevent potential exploits that allow players to safely shoot infected from the water. You can read more about how to assign projectiles to infected and configure the projectile throwing system in general [здесь](#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
@@ -366,7 +366,7 @@ You can completely disable the pain system (including fractures/deep wounds/bull
 
 You can also disable any type of injury (fractures/deep wounds/bullet wounds/internal bleedings) individually. More detailed information can be found in the Inedia pain system description.
 
-You can read more about the Inedia pain system [here](Inedia-Pain-system-guide).
+You can read more about the Inedia pain system [здесь](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 ```json
@@ -379,13 +379,13 @@ If you want to disable the pain system for the damage that players receive from 
 Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
 The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-You can find information on how to configure the parameters for different types of entities [here](Description#configuration-options).
+You can find information on how to configure the parameters for different types of entities [здесь](Description#configuration-options).
 
 ***
 
 ### How does the player pain system work?
 
-Due to the fact that the section describing the pain system is very large, it has been moved [here](Inedia-Pain-system-guide).
+Due to the fact that the section describing the pain system is very large, it has been moved [здесь](Inedia-Pain-system-guide).
 
 ***
 
@@ -456,7 +456,7 @@ Keep in mind that for bullet damage, the Blood defense multiplier cannot exceed 
 
 ### How to affect the Inedia pain system with custom medicines and statuses from other mods?
 
-You can read about the medical items introduced by this mod, as well as how to make your own custom item medical with specific properties, [here](Inedia-Medicine-guide).
+You can read about the medical items introduced by this mod, as well as how to make your own custom item medical with specific properties, [здесь](Inedia-Medicine-guide).
 
 ***
 
@@ -511,9 +511,9 @@ Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. This setting limits 
 
 This modification also includes a mechanic for blood splatters when a creature takes damage, blood trails when a creature is wounded, and blood pools that form when a creature dies with an open wound. Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable/disable this blood particles.
 
-You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
 
-More information on how the blood and bleeding system works can be found [here](#how-does-the-blood-and-bleeding-system-work).
+More information on how the blood and bleeding system works can be found [здесь](#how-does-the-blood-and-bleeding-system-work).
 
 ***
 
@@ -605,9 +605,9 @@ You can disable the injury system entirely for the specific boss/mutant by setti
 
 If you don't want to disable the injury system entirely, you can try increasing the amount of damage the infected needs to incur limb injury (parameters _InjuryHandlerDamageThresholdToInjury(Arm/Leg)_). By default, it is set to 30 HP, but you can adjust it to 500 HP, 1000 HP, and beyond.
 
-You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
 
-Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-for-the-infected-work).
+Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [здесь](#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 ***
 
@@ -667,10 +667,10 @@ class InediaInfectedAI_IrritantsManager
 ```
 
 Where:
-* **fromPosition** - The epicenter of the irritation sphere is usually the coordinates of the irritant's position;
+* **fromPosition** - The epicenter of the irritation sphere is usually the coordinates of the раздражитель's position;
 * **irritantRadius** - The radius of the irritation sphere, with a maximum value of 1000 meters;
-* **irritantType** - Irritant type: "1" - visual, "2" - noise, "0" - custom. The irritant type affects the suppression and reduction of the radius by various conditions, such as weather or the irritant being inside a building. If type "0" is chosen, no conditions will affect the radius of this irritant.
-* **irritantPriority** - Irritant priority. You can read more about what priority is in the text at the bottom of the [linked page](Description#zombiescustomirritants).
+* **irritantType** - раздражитель type: "1" - visual, "2" - noise, "0" - custom. The раздражитель type affects the suppression and reduction of the radius by various conditions, such as weather or the раздражитель being inside a building. If type "0" is chosen, no conditions will affect the radius of this раздражитель.
+* **irritantPriority** - раздражитель priority. You can read more about what priority is in the text at the bottom of the [linked page](Description#zombiescustomirritants).
 * **toPosition** - In 99% of cases, this parameter is not used. If not specified, it will be set equal to _fromPosition_. The purpose of this parameter is to allow you to specify the coordinates where the search mode target will be set. For example, we can select infected in one position but send them not to the center of the irritation sphere, but to any other position. This works similarly to a strategy game: you select the infected with a sphere at the center of _fromPosition_ and send them to the coordinates of _toPosition_. If _fromPosition_ and _toPosition_ are the same, or _toPosition_ is not specified, they will go to the center of the selection sphere.
 
 Exapmle:
@@ -684,32 +684,32 @@ InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 
 ### How does vanilla weather affect the mechanics of this mod?
 
 - **Rain**
-    - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the rain. For example, at 100% rain intensity, the range of noise irritants will be only 40% of their default range.
-    - Linearly reduces the effectiveness of visual irritants by up to 30% depending on the intensity of the rain. For example, at 100% rain intensity, the range of visual irritants will be only 70% of their default range.
+    - Linearly reduces the effectiveness of noise раздражители by up to 60% depending on the intensity of the rain. For example, at 100% rain intensity, the range of noise раздражители will be only 40% of their default range.
+    - Linearly reduces the effectiveness of visual раздражители by up to 30% depending on the intensity of the rain. For example, at 100% rain intensity, the range of visual раздражители will be only 70% of their default range.
     - Affects the smell detection radius of infected, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the smell detection radius of the infected will be zero.
     - Affects the lifespan of player smells, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the player will not emit any smells.
 
 - **Snowfall (introduced in DayZ 1.26)**
-    - The effect of snowfall on noise irritants depends on the wind speed:
+    - The effect of snowfall on noise раздражители depends on the wind speed:
         - Wind speed up to 10 m/s (light wind):
-            - Linearly reduces the effectiveness of noise irritants by up to 20% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 80% of their default range.
+            - Linearly reduces the effectiveness of noise раздражители by up to 20% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise раздражители will be 80% of their default range.
         - Wind speed from 10 to 15 m/s (light snowstorm):
-            - Linearly reduces the effectiveness of noise irritants by up to 40% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 60% of their default range.
+            - Linearly reduces the effectiveness of noise раздражители by up to 40% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise раздражители will be 60% of their default range.
         - Wind speed above 15 m/s (heavy snowstorm):
-            - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 40% of their default range.
-    - Linearly reduces the effectiveness of visual irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of visual irritants will be only 40% of their default range.
+            - Linearly reduces the effectiveness of noise раздражители by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise раздражители will be 40% of their default range.
+    - Linearly reduces the effectiveness of visual раздражители by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of visual раздражители will be only 40% of their default range.
     - Affects the smell detection radius of infected, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the smell detection radius of the infected will be 40% of its original size.
     - Affects the lifespan of player smells, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the lifespan of player smells will be only 40% of their original lifespan.
 
 - **Fog**
-    - Does not affect visual and noise irritants.
+    - Does not affect visual and noise раздражители.
     - Affects the smell detection radius of infected, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the smell detection radius of the infected will be 70% of its original size.
     - Affects the lifespan of player smells, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the lifespan of player smells will be only 70% of their original lifespan.
 
 - **Wind**
-    - Affects the effectiveness of noise irritants during snowfall, for more details, see the snowfall description.
+    - Affects the effectiveness of noise раздражители during snowfall, for more details, see the snowfall description.
     - Affects the direction and speed of player smell dispersal. Smell objects spread at the speed of the wind in the direction of the wind's movement.
 
-The percentage impact of different factors on the same irritant is not added but multiplied. For example, if rain reduces the effectiveness of noise irritants to 40% of their original effectiveness, and snowfall reduces it to 70%, the final effectiveness will be: 40% * 70% = 28%.
+The percentage impact of different factors on the same раздражитель is not added but multiplied. For example, if rain reduces the effectiveness of noise раздражители to 40% of their original effectiveness, and snowfall reduces it to 70%, the final effectiveness will be: 40% * 70% = 28%.
 
 ***

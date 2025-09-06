@@ -2,7 +2,7 @@
 
 "InediaInfectedAI" is fully compatible with the "TerjeSkills" and "TerjeMedicine" mods.
 
-Inedia noise irritants from footsteps take into account "TerjeSkills" perks: _Stealth->QuietStep_, _Stealth->Ninja_, and _Stealth->ShadowTracker_.
+Inedia noise раздражители from footsteps take into account "TerjeSkills" perks: _Stealth->QuietStep_, _Stealth->Ninja_, and _Stealth->ShadowTracker_.
 
 If you use "TerjeSkills" without "TerjeMedicine", the _Athletic->StrongBones_ perk will affect the chance of fractures added by the Inedia pain system.
 
@@ -47,7 +47,7 @@ Therefore, you need to completely disable the Inedia pain system:
 },
 ```
 
-However, if you still want to use Inedia pain debuffs in some form, I recommend keeping only the pain system, disabling fractures, deep wounds, bullet wounds, internal bleeding, and increasing the pain reduction speed, thus making Inedia pain debuffs something temporary and short-lived, but still capable of causing problems in a fight with an infected:
+Однако если вы все же хотите использовать болевые дебаффы Inedia в той или иной форме, я рекомендую оставить только систему боли, отключить переломы, глубокие раны, пулевые ранения, внутреннее кровотечение и увеличить скорость снижения боли, превратив таким образом болевые дебаффы Inedia в нечто временное и недолговечное, но все же способное создать проблемы в бою с зараженным:
 ```json
 "Players": {
     ...

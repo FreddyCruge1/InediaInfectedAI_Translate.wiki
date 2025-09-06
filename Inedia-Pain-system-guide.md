@@ -77,7 +77,7 @@ When damage is received, the corresponding icon appears at the bottom right of t
 
 Each limb has a percentage of pain ranging from 0% to 100%. When an pain is sustained to a limb, the percentage increases.
 
-The pain received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. You can read about how to set up the character's armor to protect against pain system debuffs [here](FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs).
+The pain received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. You can read about how to set up the character's armor to protect against pain system debuffs [здесь](FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs).
 
 There is also the possibility to influence the resulting pain damage for any type of infected and any limb using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable pain to a particular limb, simply set this multiplier to "0".
 
@@ -305,7 +305,7 @@ When receiving gunshot or piercing weapon damage to the torso from other players
 
 # Other settings and parameters
 * Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, _Players.ExplosionsPainMultiplier_, and _Players.FireDamagePainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, explosions and fireplace.
-* Using the parameter _Players.ArmsPainUnrestrainItems_ you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
+* С помощью параметра _Players.ArmsPainUnrestrainItems_ вы можете настроить количество урона боли в секунду для любого предмета, от которого персонаж пытается освободиться (например, наручников).
 * If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
 * The _Players.PainSystemNotificationsType_ parameter allows you to change the notification type for the pain system (to in-game chat, pop-up, or disable notifications altogether).
 * The parameter _Players.ShowMedicationInfo_ can be used to disable the effect list tips that appear before use, globally for all medical items.

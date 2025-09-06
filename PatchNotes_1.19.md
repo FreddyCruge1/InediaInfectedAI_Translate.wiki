@@ -13,10 +13,10 @@ This change will not affect infected in CALM mode, meaning when they have settle
 
 If for any reason you are not satisfied with this change, you can limit their speed in search mode using the _Zombies.SpeedLimitInSearchMode_ parameter by setting its value to "2.1", thereby restoring the old mechanics where infected cannot exceed a speed of "2.1" in search mode.
 
-### ☑️ 3) The influence of footwear on step noise for Inedia-irritants has been added.
+### ☑️ 3) The influence of footwear on step noise for Inedia-раздражители has been added.
 Now a character without footwear will produce only 60% of the noise, a character in light footwear (soundAttType="Sneakers") will produce 80% of the noise, and a character in heavy footwear (soundAttType="Boots") will, as before, produce 100% of the noise.
 
-Keep in mind that this only affects Inedia-irritants and does not impact the vanilla mechanics.
+Keep in mind that this only affects Inedia-раздражители and does not impact the vanilla mechanics.
 
 ### ☑️ 4) A new parameter has been introduced for throwable projectiles: "Parameters.ThrowConditionTargetInWater".
 This parameter allows you to control whether the projectile can be thrown depending on whether the target is in water.

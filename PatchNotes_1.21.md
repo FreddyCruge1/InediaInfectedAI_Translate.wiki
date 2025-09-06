@@ -28,7 +28,7 @@ Accordingly, visual guides have been updated to reflect this information:
 ### ☑️ 3) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
 Fixed an issue where infected continued to react to gunfire from "DayZ-Expansion-AI" bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
 
-However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
+However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other раздражители. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
 
 ### ☑️ 4) Now, the amount of blood damage affects the chance of receiving a deep wound.
@@ -55,8 +55,8 @@ Now, leveling up this skill will affect the chance of fractures, regardless of w
 
 By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything, so feel free to adjust this value in the "TerjeSkills" settings at your discretion.
 
-### ☑️ 7) Added an Inedia-irritant for horse hoofstep noise when it runs (mod "DayZ Horse").
-The Inedia irritant was added because infected reacted very weakly to the vanilla irritation method. Now, they will respond to the noise of horse hooves from a distance of approximately 60 meters (depending on the surface type).
+### ☑️ 7) Added an Inedia-раздражитель for horse hoofstep noise when it runs (mod "DayZ Horse").
+The Inedia раздражитель was added because infected reacted very weakly to the vanilla irritation method. Now, they will respond to the noise of horse hooves from a distance of approximately 60 meters (depending on the surface type).
 
 Accordingly, parameters have been added to adjust the infected's reaction to this sound:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreacthorsehoofstepsdaynoise

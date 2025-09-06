@@ -1,24 +1,24 @@
 ### ☑️ 1) Many issues related to the DayZ 1.26 update have been fixed
 
-Interaction between Inedia-irritants and the new vanilla snowfall mechanics has been added.
+Interaction between Inedia-раздражители and the new vanilla snowfall mechanics has been added.
 
 The impact of rain and snowfall on the visual detection of other creatures by the infected has also been added, which, as it turned out, was not present in the vanilla game.
 
-You can read more about how the weather now affects Inedia-irritants here: https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-does-vanilla-weather-affect-the-mechanics-of-this-mod
+You can read more about how the weather now affects Inedia-раздражители here: https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-does-vanilla-weather-affect-the-mechanics-of-this-mod
 
-The admin commands **\isnow <0...100>** and **\iwind <0...20>** have been added, allowing control over snowfall and wind levels for testing irritants.
+The admin commands **\isnow <0...100>** and **\iwind <0...20>** have been added, allowing control over snowfall and wind levels for testing раздражители.
 
-### ☑️ 2) A major refactoring of the irritants functionality
+### ☑️ 2) A major refactoring of the раздражители functionality
 
-- The slow method of searching for objects within a certain radius, _GetGame().GetObjectsAtPosition3D(...)_, has been replaced with _DayZPlayerUtils.SceneGetEntitiesInBox(...)_, which works thousands of times faster. As a result, the impact of irritants on the server's FPS has been significantly reduced.
-  This gave me the idea to completely redesign the irritant functionality, allowing for practically unlimited configurable reaction radii for the infected, as well as adding levels of alertness for the infected. However, since this would break backward compatibility with the configs, I decided against it for now. A future version 2.0 of the modification with a new irritant system and many possibilities and optimizations in the config structure may be released, but for the time being, this is on hold.
-- If anyone has used the method _ZombieBase.InediaInfectedAI_MassSearchActivation(...)_ in their scripts, please note that it has been moved to the _InediaInfectedAI_IrritantsManager_ class, and its format has changed - the priority and irritant radius parameters have been removed. Yes, I broke backward compatibility, but I had no other choice.
+- The slow method of searching for objects within a certain radius, _GetGame().GetObjectsAtPosition3D(...)_, has been replaced with _DayZPlayerUtils.SceneGetEntitiesInBox(...)_, which works thousands of times faster. As a result, the impact of раздражители on the server's FPS has been significantly reduced.
+  This gave me the idea to completely redesign the раздражитель functionality, allowing for practically unlimited configurable reaction radii for the infected, as well as adding levels of alertness for the infected. However, since this would break backward compatibility with the configs, I decided against it for now. A future version 2.0 of the modification with a new раздражитель system and many possibilities and optimizations in the config structure may be released, but for the time being, this is on hold.
+- If anyone has used the method _ZombieBase.InediaInfectedAI_MassSearchActivation(...)_ in their scripts, please note that it has been moved to the _InediaInfectedAI_IrritantsManager_ class, and its format has changed - the priority and раздражитель radius parameters have been removed. Yes, I broke backward compatibility, but I had no other choice.
   In general, I do not recommend using the _ZombieBase.InediaInfectedAI_MassSearchActivation(...)_ method. Instead, to activate search mode using your custom triggers, you should use the new method specifically created for this purpose, _InediaInfectedAI_IrritantsManager.ModMassSearchActivation(...)_.
   More details here:
 
   https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts
 
-Also a command **\iirrdebug** has been added, allowing the activation of debug message output for various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected.
+Also a command **\iirrdebug** has been added, allowing the activation of debug message output for various Inedia-раздражители affecting the activation of the infected search mode (раздражитель name, раздражитель type, раздражитель radius, etc.). Note that the command shows a fixed radius of effect for the раздражитель, without taking into account the sensitivity of the infected, which is configured individually for each infected.
 
 ### ☑️ 3) An extended limb fracture system has been added as part of the Inedia pain system
 
@@ -228,7 +228,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#admin-privileges-an
 - The chance of scream activation and the attraction radius for the officer have been increased. Additionally, officers are no longer affected by the mechanic of scream deactivation by the screams of other infected (parameter _Zombies.ScreamNearbyInfectedSilenceSeconds_).
 - The maximum jump height of the infected (parameter _Zombies.UpJumpHeightMax_) has been increased from "1.7" to "1.8" meters.
 - The probability of an infected hitting the player's head has been increased from 15% to 19%.
-- The fixed radius of some irritants has been increased:
+- The fixed radius of some раздражители has been increased:
   - Fireplace: from 40 to 50 meters during the day, and from 80 to 100 meters at night;
   - Hard mining: from 80 to 100 meters;
   - Light mining/Building/Saw planks: from 60 to 70 meters;

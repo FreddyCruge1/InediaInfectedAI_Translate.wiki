@@ -73,7 +73,7 @@ Disabling these mechanics for "InediaInfectedAI" mod:
 Zombies.SpeedHandlerIsActive = 0
 ```
 
-More information about speed parameters [here](Description#zombiesspeedhandlerisactive).
+More information about speed parameters [здесь](Description#zombiesspeedhandlerisactive).
 
 ### ☑️ 5) Mechanics of attacking unconscious players
 
