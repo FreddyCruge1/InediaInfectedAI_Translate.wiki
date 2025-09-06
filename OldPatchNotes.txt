@@ -146,7 +146,7 @@ The modification configuration will now become much easier!
 
 Due to this change, the parameter "AdminsSteamIds" has been removed from the mod configuration and moved to a separate configuration file that will be used by all Inedia mods.
 Here you can read where this file is located and how to obtain administrator privileges:
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#Привилегии-и-команды-администратора
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#admin-privileges-and-commands
 ☑️ 2) Significant changes in the functionality of infected speed control:
 The ability to control the speed of infected in CALM mode has been added, for which parameter "Zombies.SpeedLimitInCalmMode" have been introduced.
 Added parameters "Zombies.SpeedMinimumIn*Mode", allowing to specify the minimum value of infected speed in various modes:
@@ -193,7 +193,7 @@ The command \iiaigm has been removed, and instead, two commands are now availabl
 The command for repairing equipment \iiaihealeq has been renamed to \irep.
 Also new test admin commands \iammo, \icar, \izmb, \iplayer, \iwolf, \ibear, \iclear have been added.
 Details:
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#Привилегии-и-команды-администратора
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#admin-privileges-and-commands
 ☑️ 13) Fixes:
 Fixed the logic of damage inflicted by infected, animals, and projectiles, which previously prevented entities from causing damage if they were more than 3 meters away from the player.
   Consequently, long-range damage introduced by the long-range damage mechanic (parameters "Zombies.RangeAttacksHandler*") now functions correctly and is not limited to 3 meters.
@@ -421,7 +421,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactroadfla
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactanddestroyroadflarenoise
 ☑️ 7) The mechanics of ranged attacks by infected have been introduced. By default, this mechanic is disabled.
 Typically, this is necessary to prevent situations where a player kills infected with melee attacks by climbing onto obstacles. That is, the player can reach them, but they cannot reach the player. This mechanic addresses this issue by allowing infected to reach the player in such situations.
-In this modification, there are other mechanics as well that allow infected to reach the player. For example, jumping mechanics ("Zombies.UpJumpHandlerIsActive") or projectile throwing ("Zombies.ThrowingHandlerIsActive") mechanics.
+In this modification, there are other mechanics as well that allow infected to reach the player. For example, jumping mechanics ("Zombies.UpJumpHandlerIsActive") or projectile throwing ("Zombies.ThrowingProjectilesHandlerIsActive") mechanics.
 Only use this mechanic if the aforementioned mechanics for some reason do not suit you and are disabled.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesrangeattackshandlerisactive
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesrangeattackshandlerzombieplayerdistance
@@ -801,7 +801,7 @@ More details (Where -> Foodstages):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesitemsafterbutchering
 6) The default ranges of action of certain irritants have been slightly increased.
 Information on current ranges is available here:
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#больше-информации-о-параметре-zombiesreactirritant
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#more-information-about-zombiesreactirritant-parameters
 7) Error messages from the engine JSON parser have been added, as the parser does not accept float values in boolean parameters.
 This results in the online validator (jsonlint.com) not detecting the error, even though it exists.
 Now, the error will be displayed in the profiles/crash_*.log file.
@@ -861,7 +861,7 @@ Demonstration of the blood and bleeding system in a video:
 https://www.youtube.com/watch?v=7slen4aUZTw
 
 A detailed description of how the blood and bleeding system works:
-https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#Как-работает-система-крови-и-кровотечения
+https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-does-the-blood-and-bleeding-system-work
 
 New parameters:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesbloodhandlerisactive
@@ -1190,7 +1190,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootste
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfootstepssprintnightnoise
 3) All "Zombies.React*" parameters are now floating parameters, which will allow you to flexibly adjust sensitivity of zombies to various irritants.
 You can read more here:
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#больше-информации-о-параметре-zombiesreactirritant
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#more-information-about-zombiesreactirritant-parameters
 4) Added ability to separately configure reaction of zombies to red light.
 You can add this parameters manually or recreate default config by deleting config file and restarting server.
 Parameters (default values for all = 1):

@@ -1,8 +1,16 @@
 # Compatibility with TerjeMods (Syberia 2.0)
 
+"InediaInfectedAI" is fully compatible with the "TerjeSkills" and "TerjeMedicine" mods.
+
+Inedia noise irritants from footsteps take into account "TerjeSkills" perks: _Stealth->QuietStep_, _Stealth->Ninja_, and _Stealth->ShadowTracker_.
+
+If you use "TerjeSkills" without "TerjeMedicine", the _Athletic->StrongBones_ perk will affect the chance of fractures added by the Inedia pain system.
+
+Below is a list of actions (compatibility details) provided by mod users that need to be performed for proper compatibility between "InediaInfectedAI", "TerjeSkills", and "TerjeMedicine".
+
 If you know of any additional compatibility details not covered in this guide, please write about them in Discord, and I will update the guide.
 
-### Information on compatibility with TerjeMods received from other players
+### Information on compatibility with TerjeMods received from mod users
 
 Please note that the dot in the Inedia parameter indicates JSON nesting.
 
@@ -13,7 +21,14 @@ That is, for example, the parameter _Zombies.ParameterName_ means:
 }
 ```
 
-### ☑️ 1) Inedia Pain System
+### ☑️ 1) Compatibility mod with TerjeSkills
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+For proper compatibility of this mod with "TerjeSkills", it is recommended to use the compatibility mod [InediaTerjeCompatibility](https://steamcommunity.com/sharedfiles/filedetails/?id=3471553607). Please note that this is a general compatibility mod for all Inedia mods with Terje mods, which, in addition to the necessary fixes, also makes some balancing adjustments to the bonuses provided by various perks. For more details, refer to the compatibility mod's steam page. You are free to modify, repackage, and do anything you like with the compatibility mod.
+
+### ☑️ 2) Inedia Pain System
+
+This point is relevant only if you are using the "TerjeMedicine" mod.
 
 The "InediaInfectedAI" modification includes a fully-fledged [limb pain debuff system](Inedia-Pain-system-guide).
 
@@ -46,7 +61,9 @@ However, if you still want to use Inedia pain debuffs in some form, I recommend 
 },
 ```
 
-### ☑️ 2) _Players.NoiseMultiplier*_ parameters
+### ☑️ 3) _Players.NoiseMultiplier*_ parameters
+
+This point is relevant only if you are using the "TerjeSkills" mod.
 
 "TerjeSkills" has its own increased multipliers of noise produced by the player, which are multiplied by the multipliers of this mod, and infected start hearing the player too well.
 
@@ -62,7 +79,9 @@ To prevent this, it is necessary to set all the noise multipliers of "InediaInfe
 },
 ```
 
-### ☑️ 3) Transmission of disease agents
+### ☑️ 4) Transmission of disease agents
+
+This point is relevant only if you are using the "TerjeMedicine" mod.
 
 The "InediaInfectedAI" supports transmitting disease agents to the player when taking damage from infected.
 
@@ -72,13 +91,51 @@ By default, the mod is configured to transmit vanilla sepsis when the player get
 
 Essentially, this mechanic is fully compatible with "TerjeMedicine", and you can use it to transmit any custom diseases to the player.
 
-However, the default parameters are not suitable for "TerjeMedicine", and if you do not need to transmit any custom diseases to the player, simply disable it in "InediaInfectedAI":
-```cpp
-Zombies.DiseasesToPlayerHandlerIsActive = 0
+However, the default parameters are not suitable for "TerjeMedicine", and if you do not need to transmit any custom diseases to the player, simply disable it in "InediaInfectedAI" config:
+```json
+"Zombies": {
+    ...
+    "DiseasesToPlayerHandlerIsActive": {
+        "all": 0
+    },
+    ...
+},
 ```
 
-### ☑️ 4) Mechanics of attacking unconscious players
+### ☑️ 5) Mechanics of attacking unconscious players
 
-If you are using "TerjeSkills", disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players.
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players:
+```json
+"Zombies": {
+    ...
+    "AttackPlayersUnconsciousHandlerIsActive": {
+        "all": 0
+    },
+    ...
+},
+```
 
 If you do not do this, the perk "TerjeSkills" that allows the player to disable these attacks will not work.
+
+### ☑️ 6) Disabling Inedia-damage from infected to player stamina
+
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+"TerjeSkills" already includes its own stamina damage system, which depends on certain perks. Therefore, it is recommended to completely disable Inedia stamina damage.
+If not disabled, stamina damage will be applied both by "TerjeSkills" and "InediaInfectedAI". However, "TerjeSkills" perks do not affect the damage from "InediaInfectedAI", which will break the intended perk logic.
+
+Inedia stamina damage from infected can be disabled via the Inedia-config:
+```json
+"Zombies": {
+    ...
+    "DamageToPlayerStaminaPercent": {
+        "all": 0
+    },
+    "DamageToPlayerInBlockStaminaPercent": {
+        "all": 0
+    },
+    ...
+},
+```

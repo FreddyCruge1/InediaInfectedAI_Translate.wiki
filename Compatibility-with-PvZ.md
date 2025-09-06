@@ -73,7 +73,7 @@ Disabling these mechanics for "InediaInfectedAI" mod:
 Zombies.SpeedHandlerIsActive = 0
 ```
 
-More information about speed parameters [здесь](Description#zombiesspeedhandlerisactive).
+More information about speed parameters [here](Description#zombiesspeedhandlerisactive).
 
 ### ☑️ 5) Mechanics of attacking unconscious players
 
@@ -86,7 +86,7 @@ Features_Activation.Zombies_Hit_Unconscious_Players_Activated = 0
 
 Disabling these mechanics for "InediaInfectedAI" mod:
 ```cpp
-Zombies.AttackPlayersUnconscious = 0
+Zombies.AttackPlayersUnconsciousHandlerIsActive = 0
 ```
 
 ### ☑️ 6) Disabling projectile throwing system in one of the mods
@@ -101,5 +101,5 @@ Zombies_Throw_Stones.Zombies_Throw_Stones_Activated = 0
 
 Disabling the projectiles throwing system in "InediaInfectedAI":
 ```cpp
-Zombies.ThrowingHandlerIsActive = 0
+Zombies.ThrowingProjectilesHandlerIsActive = 0
 ```

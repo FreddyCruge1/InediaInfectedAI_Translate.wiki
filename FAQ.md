@@ -1,6 +1,6 @@
-* [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#Есть-ли-руководство-для-начальной-конфигурации-Где-я-могу-найти-параметры-конфигурации-связанные-с-необходимой-мне-функциональностью)
-* [I set some parameters in configuration file, but server ignores them](#Я-устанавливаю-некоторые-параметры-в-файле-конфигурации-но-сервер-игнорирует-их)
-* [Where can I view the default configuration file?](#Где-я-могу-посмотреть-файл-конфигурации-по-умолчанию)
+* [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
+* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [Why do some Zombies.React* parameters not affect the irritation radius of the infected?](#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
@@ -9,14 +9,15 @@
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
 * [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
-* [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#Двери-карты-ключей-могут-быть-открыты-с-использованием-функции-тихого-открытия-двери-и-также-могут-быть-выломаны-зараженными-как-это-исправить)
+* [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
-* [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
+* [How to configure the projectiles throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
+* [How to set up the character's armor to protect against pain system debuffs?](#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs)
 * [How to affect the Inedia pain system with custom medicines and statuses from other mods?](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
-* [How does the blood and bleeding system work?](#Как-работает-система-крови-и-кровотечения)
+* [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 * [How does the injury and debuff system for the infected work?](#how-does-the-injury-and-debuff-system-for-the-infected-work)
 * [How can I activate the search mode for infected in my scripts?](#how-can-i-activate-the-search-mode-for-infected-in-my-scripts)
@@ -24,15 +25,15 @@
 
 ***
 
-### Есть ли руководство для начальной конфигурации? Где я могу найти параметры конфигурации, связанные с необходимой мне функциональностью?
+### Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?
 
-You can find a detailed guide on the initial configuration [здесь](Configuration-guide).
+You can find a detailed guide on the initial configuration [here](Configuration-guide).
 
-If the server is ignoring your configuration parameters, please refer to [this FAQ item](#Я-устанавливаю-некоторые-параметры-в-файле-конфигурации,-но-сервер-игнорирует-их).
+If the server is ignoring your configuration parameters, please refer to [this FAQ item](#i-set-some-parameters-in-configuration-file-but-server-ignores-them).
 
 ***
 
-### Я устанавливаю некоторые параметры в файле конфигурации, но сервер игнорирует их
+### I set some parameters in configuration file, but server ignores them
 
 If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
 
@@ -46,11 +47,13 @@ Also be sure to check the server crash report, as the online validator cannot de
 
     %DayZserverDir%/profiles/crash_*.log
 
+However, to avoid constantly checking the configuration file for errors, I recommend adding your SteamID to the administrators configuration to gain access to additional commands (entered in the game chat) and features of this mod. For example, this will allow you to reload the mod configuration without restarting the server or receive chat notifications about the damage dealt to a zombie, animal, or survivor. Most importantly, in case of errors in the configuration file, you as an administrator will receive a message about it in the game chat when logging into the server or reloading the configuration, preventing any issues with a non-working config. Learn more about how to do this [here](Description#admin-privileges-and-commands).
+
 ***
 
-### Где я могу посмотреть файл конфигурации по умолчанию?
+### Where can I view the default configuration file?
 
-Если вы изменили какой-либо параметр и хотите вернуть его обратно, не удаляя текущий файл конфигурации, вы можете проверить текущий файл конфигурации со значениями по умолчанию [здесь](Default-configuration-file). Он обновляется после каждого обновления модификации.
+If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
 
 ***
 
@@ -142,10 +145,10 @@ As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics a
 
 ### The infected can hear the silencer shot very well. Why is that?
 
-First of all, you need to realize that there are several irritants that you might have confused with the reaction of infected to a shot from a silencer:
+First of all, you need to understand that there are several irritants you might have confused with the vanilla reaction of the infected to a shot from a silencer:
 * Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
-* Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic);
+* Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic, or you can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor);
 
 If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
 
@@ -165,7 +168,9 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 ### Is there a way to make infected and NPCs (AI Bots) friendly towards each other?
 
-Yes, you can do it using parameter "[Zombies.FriendlyNPC](Description#zombiesfriendlynpc)", but not all mods introducing NPCs are available.
+Yes, you can do it using parameter "[Zombies.FriendlyNPC](Description#zombiesfriendlynpc)".
+
+Unfortunately, this parameter only allows you to make the creatures friendly toward the NPC, but not the other way around. That is, the infected will stop attacking the specified NPC, but the NPC may still attack the infected. To prevent this from happening, you need to configure the NPC’s friendliness toward the infected in the specific mod you’re using. For example, if you are using "DayZ-Expansion-AI", you can add the bot to the "Shamans" faction, and it will stop attacking the infected.
 
 This parameter can be set not only for infected classes, but also for animals, meaning animals can be befriended with NPC and AI bots.
 
@@ -177,7 +182,7 @@ This is designed this way in this modification, they are allowed to build a path
 
 It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
 
-However, you can modify the game configuration by connecting your mod with the following contents in config.cpp:
+However, you can modify the game configuration by connecting your mod with the following contents in `config.cpp`:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_PathGraphFiltersNoWater {
@@ -203,11 +208,13 @@ Also, keep in mind that "InediaInfectedAI" includes a special projectile called 
 
 ### How to change the damage of players clothing by projectiles thrown by infected and players?
 
-It's impossible to achieve through the configuration of this modification due to the specific implementation details of damage application in this modification. It utilizes the vanilla method of damage application, which calculates player clothing damage based on the ammo type provided. For all projectiles, it uses ammo "InediaInfectedAI_ThrowingProjectile", so by modifying the damage of ammo "InediaInfectedAI_ThrowingProjectile" in config.cpp, we can influence the degree of clothing damage caused to the player when hit by a projectile.
+This information is intended only for those who know how to override the vanilla game configuration through the `config.cpp` of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
+
+Now, regarding the change in clothing damage from projectiles. It's impossible to achieve through the configuration of this modification due to the specific implementation details of damage application in this modification. It utilizes the vanilla method of damage application, which calculates player clothing damage based on the ammo type provided. For all projectiles, it uses ammo "InediaInfectedAI_ThrowingProjectile", so by modifying the damage of ammo "InediaInfectedAI_ThrowingProjectile" in `config.cpp`, we can influence the degree of clothing damage caused to the player when hit by a projectile.
 
 Due to the above-mentioned reasons, it's not possible to influence the damage of individual projectiles, it can only be adjusted universally for all projectiles, as they all use ammo "InediaInfectedAI_ThrowingProjectile".
 
-To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of config.cpp with the following content:
+To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of `config.cpp` with the following content:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_ThrowingProjectile {
@@ -247,7 +254,7 @@ Refer to the parameter description for instructions on how to do this.
 
 ***
 
-### Двери карты ключей могут быть открыты с использованием функции тихого открытия двери и также могут быть выломаны зараженными. Как это исправить?
+### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
 Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov", "DeerIsle", "Sakhal" (for the Sakhal map, all doors of the "Land_WarheadStorage_Main" building are currently completely excluded, which is not quite right, so if you have information on the indexes of specific doors that should be excluded, as well as any other buildings to exclude, please provide it, and I will update the modification and the guide). If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
 
@@ -301,7 +308,9 @@ If no players are detected around the entity, all possible elements of the vehic
 
 First and foremost, you need to configure the projectiles themselves, their type, conditions of use, this is done using parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-If you have an updated configuration file, then by default the following types of projectiles are already set up: "GarbageIfPlayerOnObstacle", "FlashGrenade", "HEGrenade", "GasGrenade", as well as some thematic projectiles. If you have an old configuration file or you deleted some projectiles, you can always find the default parameter values in the [default configuration file](Default-configuration-file).
+To make it easier to understand how the entire system works, you can think of each projectile in this list as something like a weapon permanently attached to the infected. This weapon will shoot according to certain rules that you set (for example, ammo type, damage, ammo limits, shooting conditions depending on the target’s position, characteristics of the target itself, and so on). After configuring the projectile (weapon), you will then attach it to the infected. If more than one projectile (weapon) is attached to an infected, it will randomly switch between them while checking the conditions and the possibility to shoot.
+
+If you have an updated configuration file, then by default the following projectiles are already set up: "GarbageIfPlayerOnObstacle", "FlashGrenade", "HEGrenade", "GasGrenade", as well as some thematic projectiles. If you have an old configuration file or you deleted some projectiles, you can always find the default parameter values in the [default configuration file](Default-configuration-file).
 
 After you have configured the projectiles or if you are satisfied with the default projectiles, you need to bind them to the infected. This is done using parameter [Zombies.ThrowingProjectilesHandlerProjectilesList](Description#zombiesthrowingprojectileshandlerprojectileslist).
 
@@ -313,7 +322,7 @@ After binding the projectiles, or if you are satisfied with the default binding,
 
 Since the same projectile, for example a stick, can cause different damage depending on the person who threw it, a multiplier [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) has been added. This global multiplier allows for adjusting the damage of all projectiles associated with the infected, thereby implementing the logic of damage alteration based on the infected's strength. By default, this parameter is already configured for infected groups "lowstr", "mediumstr", and "highstr".
 
-You can also disable their ability to throw projectiles at vehicles using parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter to "0".
+You can also disable or adjust the damage that different types of infected deal to vehicles with projectiles by using the parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter within the range "0...1", or set it to "0" to completely disable vehicle damage for the infected type you want.
 
 Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
 
@@ -357,7 +366,7 @@ You can completely disable the pain system (including fractures/deep wounds/bull
 
 You can also disable any type of injury (fractures/deep wounds/bullet wounds/internal bleedings) individually. More detailed information can be found in the Inedia pain system description.
 
-You can read more about the Inedia pain system [здесь](Inedia-Pain-system-guide).
+You can read more about the Inedia pain system [here](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 ```json
@@ -370,27 +379,92 @@ If you want to disable the pain system for the damage that players receive from 
 Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
 The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-You can find information on how to configure the parameters for different types of entities [здесь](Description#configuration-options).
+You can find information on how to configure the parameters for different types of entities [here](Description#configuration-options).
 
 ***
 
 ### How does the player pain system work?
 
-Due to the fact that the section describing the pain system is very large, it has been moved [здесь](Inedia-Pain-system-guide).
+Due to the fact that the section describing the pain system is very large, it has been moved [here](Inedia-Pain-system-guide).
+
+***
+
+### How to set up the character's armor to protect against pain system debuffs?
+
+This information is intended only for those who know how to override the vanilla game configuration through the `config.cpp` of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
+
+The pain system in this modification is built around the vanilla `Shock` damage and vanilla `Blood` damage mechanics. Therefore, by increasing the armor's defense in `config.cpp` against various types of damage, you also increase its protection against the pain system debuffs.
+* Increasing armor's `Shock` damage protection will reduce the amount of pain damage the character receives on the limb with armor equipped, and will also indirectly lower the chances of a fracture.
+* Increasing armor's `Blood` damage protection will lower the chances of the character sustaining a deep wound in the limb with armor equipped. Consequently, this also reduces the chances of gunshot wounds and internal bleeding.
+
+For example, this is how you can change the `Shock` protection and `Blood` damage protection of the armor using `config.cpp`:
+```cpp
+class CfgVehicles
+{
+    class Clothing;
+    class YourClotingItem: Clothing
+    {
+        class DamageSystem
+        {
+            class GlobalArmor
+            {
+                class Projectile
+                {
+                    class Blood
+                    {
+                        damage=0.1;
+                    };
+                    class Shock
+                    {
+                        damage=0.6;
+                    };
+                };
+                class Melee
+                {
+                    class Blood
+                    {
+                        damage=0;
+                    };
+                    class Shock
+                    {
+                        damage=0.2;
+                    };
+                };
+                class Infected
+                {
+                    class Blood
+                    {
+                        damage=0;
+                    };
+                    class Shock
+                    {
+                        damage=0.2;
+                    };
+                };
+            };
+        };
+    };
+```
+
+In this case, a player with the clothing item _YourClotingItem_ equipped on their limb will receive only 20% of the close-range pain damage (Shock multiplier -> `damage=0.2;`), and the chance of receiving a deep wound from close-range damage will be zero (Blood multiplier -> `damage=0;`).
+
+However, when taking damage from bullets (`Projectile`), they will receive significantly more pain damage, 60% (Shock multiplier -> `damage=0.6;`), and the probability of receiving a deep wound, and therefore a gunshot wound/internal bleeding, will be just 10% (Blood multiplier -> `damage=0.1;`).
+
+Keep in mind that for bullet damage, the Blood defense multiplier cannot exceed 50%, i.e., Blood multiplier -> `damage=0.5`, because any blood damage greater than 50% when calculating the chance of a deep wound from a gunshot is considered 100%. This is done to prevent situations where a bullet, for example, loses 20% of its energy due to distance but hits an unprotected character and doesn't result in a deep wound.
 
 ***
 
 ### How to affect the Inedia pain system with custom medicines and statuses from other mods?
 
-Вы можете прочитать о медицинских предметах, представленных в этом моде, а также о том, как создать свой собственный медицинский предмет с определенными свойствами, [здесь] (Inedia-Medicine-guide).
+You can read about the medical items introduced by this mod, as well as how to make your own custom item medical with specific properties, [here](Inedia-Medicine-guide).
 
 ***
 
-### Сильные боссы и мутанты на моем сервере умирают от кровотечения как это настроить?
+### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
 
-Есть несколько способов решить эту проблему.
+There are several ways to address this issue.
 
-Вы можете полностью отключить систему кровотечения для конкретного босса/мутанта, установив для параметра _Zombies.BloodHandlerIsActive_ значение «0» для этого босса/мутанта:
+You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0" for that boss/mutant:
 ```json
 {
     "Zombies": {
@@ -405,19 +479,45 @@ Due to the fact that the section describing the pain system is very large, it ha
 }
 ```
 
-If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+If you disable _Zombies.BloodHandlerIsActive_, the mutant will no longer bleed - meaning it will be considered as having no blood. As a result, there will be no blood splatter when it's hit, and no blood puddle will remain after its death. If this doesn't suit you and you still want bleeding effects, but without the mutant dying from blood loss, you can increase its blood volume by setting it to a very high value, such as 1 000 000 ml. The default value for a regular zombie is 5000 ml.
+```json
+{
+    "Zombies": {
+        ...
+        "BloodVolumeMl": {
+            ...,
+            "YourBossMutantClass": 1000000
+        },
+        ...
+    },
+    ...
+}
+```
 
-Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. This setting limits the maximum bleeding rate. If you set it to a low value, the mutant will also bleed slowly. However, keep in mind that this will also affect the size of the blood droplets the mutant leaves on the ground and walls, as well as the size of the blood puddles left after death. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 10 ml or even 5 ml, and the boss will bleed very slowly:
+```json
+{
+    "Zombies": {
+        ...
+        "BloodLossRateMaxMl": {
+            ...,
+            "YourBossMutantClass": 5
+        },
+        ...
+    },
+    ...
+}
+```
 
 This modification also includes a mechanic for blood splatters when a creature takes damage, blood trails when a creature is wounded, and blood pools that form when a creature dies with an open wound. Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable/disable this blood particles.
 
-You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
-More information on how the blood and bleeding system works can be found [здесь](#Как-работает-система-крови-и-кровотечения).
+More information on how the blood and bleeding system works can be found [here](#how-does-the-blood-and-bleeding-system-work).
 
 ***
 
-### Как работает система крови и кровотечения?
+### How does the blood and bleeding system work?
 
 It's quite simple.
 
@@ -484,17 +584,30 @@ The _Zombies.BloodParticlesBirthRateLimit_ parameter allows you to reduce the "b
 
 ***
 
-### Сильные боссы и мутанты на моем сервере получают дебаффы атаки и скорости от урона как это настроить?
+### Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?
 
 There are several ways to address this issue.
 
-You can disable the injury system entirely for the specific boss/mutant by setting the parameter _Zombies.InjuryHandlerIsActive_ to "0".
+You can disable the injury system entirely for the specific boss/mutant by setting the parameter _Zombies.InjuryHandlerIsActive_ to "0":
+```json
+{
+    "Zombies": {
+        ...
+        "InjuryHandlerIsActive": {
+            "all": 1,
+            "YourBossMutantClass": 0
+        },
+        ...
+    },
+    ...
+}
+```
 
 If you don't want to disable the injury system entirely, you can try increasing the amount of damage the infected needs to incur limb injury (parameters _InjuryHandlerDamageThresholdToInjury(Arm/Leg)_). By default, it is set to 30 HP, but you can adjust it to 500 HP, 1000 HP, and beyond.
 
-You can find information on how to configure the parameter for different types of zombies [здесь](Description#configuration-options).
+You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
-Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [здесь](#how-does-the-injury-and-debuff-system-work).
+Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 ***
 

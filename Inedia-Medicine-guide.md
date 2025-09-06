@@ -1,3 +1,14 @@
+# Contents
+
+* [Introduction](#introduction)
+* [List of medicine and changes to vanilla items that are already present in this modification](#list-of-medicine-and-changes-to-vanilla-items-that-are-already-present-in-this-modification)
+* [Modifying the properties of current medications and medical items and adding custom ones](#modifying-the-properties-of-current-medications-and-medical-items-and-adding-custom-ones)
+    * [Properties of medications](#properties-of-medications)
+    * [Properties of medical tools](#properties-of-medical-tools)
+    * [How to make your custom item attachable to Inedia medkit slots](#how-to-make-your-custom-item-attachable-to-inedia-medkit-slots)
+    * [Troubleshooting](#troubleshooting)
+* [Auxiliary methods in scripts that can influence the pain system](#auxiliary-methods-in-scripts-that-can-influence-the-pain-system)
+
 # Introduction
 
 In addition to the [pain system](Inedia-Pain-system-guide), this modification introduces a certain number of medications and medical tools that help counteract debuffs and injuries from the pain system, and also allows you to equip any vanilla or custom item and liquids with these properties.
@@ -15,9 +26,9 @@ To make dealing with debuffs and injuries from the pain system easier, this modi
 * While active, increases health regeneration by 4 times.
 * Duration: 180 seconds.
 
-##### **Vikasol pills**
-![Vikasol-128](Vikasol-128.png)
-* Item class: _InediaPain_Vikasol_
+##### **Tranexam pills**
+![Tranexam-128](Tranexam-128.png)
+* Item class: _InediaPain_Tranexam_
 * Affects blood clotting, slowing any bleeding by 2 times and reducing blood loss during various procedures.
 * Increases deep wound regeneration by 2 times.
 * Duration: 300 seconds.
@@ -109,17 +120,29 @@ To make dealing with debuffs and injuries from the pain system easier, this modi
 * Allows performing procedure for extracting bullets.
     * Chance to extract a bullet: self - 20%, assist - 30%, blood loss: 300 ml.
 
+##### **Small First Aid Kit**
+![FirstAid_Kit_Black](FirstAid_Kit_Black.png)
+![FirstAid_Kit_White](FirstAid_Kit_White.png)
+* Item classes: _InediaPain_FirstAidKit_Black_, _InediaPain_FirstAidKit_White_
+* Small first aid kit for medicine aggregation, attaches to the player's belt instead of a canteen.
+
+##### **First Aid Case**
+![FirstAid_Case_Black](FirstAid_Case_Black.png)
+![FirstAid_Case_White](FirstAid_Case_White.png)
+* Item classes: _InediaPain_FirstAidCase_Black_, _InediaPain_FirstAidCase_White_
+* Large medical case for medicine aggregation, attaches to the player's belt instead of a canteen.
+
 ***
 
 # Modifying the properties of current medications and medical items and adding custom ones
 
 I strongly recommend not changing the default duration of fractures and deep wounds (1800 seconds), as well as the duration and parameters of default medical items and medications, as they are perfectly balanced for treating injuries with a duration of 1800 seconds.
 
-For example, when consuming Vikasol (regen x2), the recovery time of a deep wound will be halved, which, in combination with a Hemostatic Dressing (regen x3), will give a recovery multiplier of 6 times, and the deep wound will heal in 1800 / 6 = 300 seconds, which is the duration of one Vikasol tablet.
+For example, when consuming Tranexam (regen x2), the recovery time of a deep wound will be halved, which, in combination with a Hemostatic Dressing (regen x3), will give a recovery multiplier of 6 times, and the deep wound will heal in 1800 / 6 = 300 seconds, which is the duration of one Tranexam tablet.
 
 The same applies to fractures: a tablet of Calcium hydroxyapatite combined with a Splint Kit will heal the fracture in 300 seconds, i.e., the time of one tablet's effect.
 
-Alternatively, when treating a deep wound with vanilla bandages, which last for 600 seconds and have a limb regeneration rate of 1.5, you will heal the deep wound with exactly 1 bandage and 2 Vikasol tablets, i.e., 1800 / (1.5 * 2) = 600 seconds (the duration of one bandage and two tablets).
+Alternatively, when treating a deep wound with vanilla bandages, which last for 600 seconds and have a limb regeneration rate of 1.5, you will heal the deep wound with exactly 1 bandage and 2 Tranexam tablets, i.e., 1800 / (1.5 * 2) = 600 seconds (the duration of one bandage and two tablets).
 
 Thus, only change the vanilla values for fracture and deep wound durations, as well as medications, if you are fully aware of what you're doing and confident you won't break the balance.
 
@@ -378,6 +401,103 @@ class CfgVehicles
 
 Naturally, these parameters can also be combined to create multitools.
 
+### How to make your custom item attachable to Inedia medkit slots
+Depending on the item type, you will need to add an association of this item with specific slots:
+```cpp
+class CfgVehicles
+{
+    class Inventory_Base;
+
+    // Tablets:
+    class YourTabletItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_Pills1",
+            "InediaPain_Pills2",
+            "InediaPain_Pills3",
+            "InediaPain_Pills4",
+            "InediaPain_Pills5",
+            "InediaPain_Pills6",
+            "InediaPain_Pills7",
+            "InediaPain_Pills8"
+        };
+    };
+
+    // Surgical Kits
+    class YourSurgicalKitItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_SurgicalKits1",
+            "InediaPain_SurgicalKits2"
+        };
+    };
+
+    // Splint Kits
+    class YourSplintKitItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_Splints1"
+        };
+    };
+
+    // Blood Supplies Items
+    class YourBloodSupplyItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_BloodSupplies1",
+            "InediaPain_BloodSupplies2",
+            "InediaPain_BloodSupplies3"
+        };
+    };
+
+    // Rags
+    class YourRagItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "Rags"
+        };
+    };
+
+    // Disinfectants
+    class YourDisinfectantItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_Disinfectants1"
+        };
+    };
+
+    // Bandages
+    class YourBandageItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_Bandages1",
+            "InediaPain_Bandages2",
+            "InediaPain_Bandages3",
+            "InediaPain_Bandages4"
+        };
+    };
+
+    // Injectors
+    class YourInjectorItem: Inventory_Base
+    {
+        inventorySlot[]+=
+        {
+            "InediaPain_Injectors1",
+            "InediaPain_Injectors2",
+            "InediaPain_Injectors3",
+            "InediaPain_Injectors4"
+        };
+    };
+}
+```
+
 ### Troubleshooting
 
 If you need to make an item that does not have a consumption action consumable, you can add an Inedia consumption action to it, allowing it to provide various medication buffs described above. For example (just as an example), we can make "Firewood" an item that regenerates health as follows:
@@ -427,7 +547,7 @@ Keep in mind that after this, the item will lose all modded and vanilla actions,
 
 ***
 
-# Auxiliary methods in scripts that can influence the pain system.
+# Auxiliary methods in scripts that can influence the pain system
 
 In order to enable the activation of different levels of painkillers based on specific logic, this modification introduces the following auxiliary methods that should be overridden and return true if the activation conditions for the desired painkiller action are met:
 ```cpp

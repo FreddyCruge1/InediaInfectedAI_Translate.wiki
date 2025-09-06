@@ -3,25 +3,6 @@
 {
     "Zombies": {
         "Groups": {
-            "police": [
-                "ZmbF_PoliceWomanNormal_Base",
-                "ZmbM_PolicemanFat_Base",
-                "ZmbM_PolicemanSpecForce_Base"
-            ],
-            "highstr": [
-                "military",
-                "police",
-                "firefighters",
-                "hunters",
-                "ZmbM_Gamedev_Base"
-            ],
-            "highdef": [
-                "military",
-                "police",
-                "firefighters",
-                "hunters",
-                "ZmbM_Gamedev_Base"
-            ],
             "priests": [
                 "ZmbM_priestPopSkinny_Base"
             ],
@@ -29,6 +10,69 @@
                 "city",
                 "villagers",
                 "fishermen"
+            ],
+            "city": [
+                "ZmbF_CitizenANormal_Base",
+                "ZmbF_CitizenBSkinny_Base",
+                "ZmbF_Clerk_Normal_Base",
+                "ZmbF_Clerk_Normal_LT_Base",
+                "ZmbF_JournalistNormal_Base",
+                "ZmbF_JournalistNormal_LT_Base",
+                "ZmbF_ShortSkirt_Base",
+                "ZmbF_ShortSkirt_LT_Base",
+                "ZmbF_SkaterYoung_Base",
+                "ZmbM_SkaterYoung_Base",
+                "ZmbM_SkaterYoung_LT_Base",
+                "ZmbF_SurvivorNormal_Base",
+                "ZmbF_SurvivorNormal_LT_Base",
+                "ZmbM_CitizenASkinny_Base",
+                "ZmbM_CitizenASkinny_LT_Base",
+                "ZmbM_CitizenBFat_Base",
+                "ZmbM_ClerkFat_Base",
+                "ZmbM_ClerkFat_LT_Base",
+                "ZmbF_ClerkFat_Base",
+                "ZmbM_CommercialPilotOld_Base",
+                "ZmbM_CommercialPilotOld_LT_Base",
+                "ZmbM_JournalistSkinny_Base",
+                "ZmbM_MotobikerFat_Base"
+            ],
+            "prisoners": [
+                "ZmbM_PrisonerSkinny_Base"
+            ],
+            "mediumdef": [
+                "medics",
+                "industrial",
+                "priests",
+                "prisoners"
+            ],
+            "firefighters": [
+                "ZmbM_FirefighterNormal_Base"
+            ],
+            "lowdef": [
+                "city",
+                "villagers",
+                "fishermen"
+            ],
+            "medics": [
+                "ZmbF_DoctorSkinny_Base",
+                "ZmbF_NurseFat_Base",
+                "ZmbF_ParamedicNormal_Base",
+                "ZmbM_ParamedicNormal_Base",
+                "ZmbM_DoctorFat_Base",
+                "ZmbF_PatientOld_Base",
+                "ZmbM_PatientSkinny_Base"
+            ],
+            "police": [
+                "ZmbF_PoliceWomanNormal_Base",
+                "ZmbM_PolicemanFat_Base",
+                "ZmbM_PolicemanSpecForce_Base"
+            ],
+            "highdef": [
+                "military",
+                "police",
+                "firefighters",
+                "hunters",
+                "ZmbM_Gamedev_Base"
             ],
             "industrial": [
                 "ZmbF_BlueCollarFat_Base",
@@ -56,62 +100,24 @@
                 "ZmbM_HermitSkinny_Base",
                 "ZmbM_HikerSkinny_Base"
             ],
-            "mediumdef": [
-                "medics",
-                "industrial",
-                "priests",
-                "prisoners"
+            "wolves": [
+                "Animal_CanisLupus"
             ],
             "bears": [
                 "Animal_UrsusArctos"
             ],
-            "lowdef": [
-                "city",
-                "villagers",
-                "fishermen"
+            "highstr": [
+                "military",
+                "police",
+                "firefighters",
+                "hunters",
+                "ZmbM_Gamedev_Base"
             ],
-            "wolves": [
-                "Animal_CanisLupus"
+            "fishermen": [
+                "ZmbM_FishermanOld_Base"
             ],
-            "city": [
-                "ZmbF_CitizenANormal_Base",
-                "ZmbF_CitizenBSkinny_Base",
-                "ZmbF_Clerk_Normal_Base",
-                "ZmbF_Clerk_Normal_LT_Base",
-                "ZmbF_JournalistNormal_Base",
-                "ZmbF_JournalistNormal_LT_Base",
-                "ZmbF_ShortSkirt_Base",
-                "ZmbF_ShortSkirt_LT_Base",
-                "ZmbF_SkaterYoung_Base",
-                "ZmbM_SkaterYoung_Base",
-                "ZmbM_SkaterYoung_LT_Base",
-                "ZmbF_SurvivorNormal_Base",
-                "ZmbF_SurvivorNormal_LT_Base",
-                "ZmbM_CitizenASkinny_Base",
-                "ZmbM_CitizenASkinny_LT_Base",
-                "ZmbM_CitizenBFat_Base",
-                "ZmbM_ClerkFat_Base",
-                "ZmbM_ClerkFat_LT_Base",
-                "ZmbF_ClerkFat_Base",
-                "ZmbM_CommercialPilotOld_Base",
-                "ZmbM_CommercialPilotOld_LT_Base",
-                "ZmbM_JournalistSkinny_Base",
-                "ZmbM_MotobikerFat_Base"
-            ],
-            "firefighters": [
-                "ZmbM_FirefighterNormal_Base"
-            ],
-            "medics": [
-                "ZmbF_DoctorSkinny_Base",
-                "ZmbF_NurseFat_Base",
-                "ZmbF_ParamedicNormal_Base",
-                "ZmbM_ParamedicNormal_Base",
-                "ZmbM_DoctorFat_Base",
-                "ZmbF_PatientOld_Base",
-                "ZmbM_PatientSkinny_Base"
-            ],
-            "prisoners": [
-                "ZmbM_PrisonerSkinny_Base"
+            "hunters": [
+                "ZmbM_HunterOld_Base"
             ],
             "mediumstr": [
                 "medics",
@@ -119,21 +125,16 @@
                 "priests",
                 "prisoners"
             ],
-            "hunters": [
-                "ZmbM_HunterOld_Base"
-            ],
             "military": [
                 "ZmbM_SoldierNormal_Base"
-            ],
-            "fishermen": [
-                "ZmbM_FishermanOld_Base"
             ]
         },
         "CustomIrritants": {
             "matches": {
                 "Classes": [
                     "Single_Match",
-                    "New_Candle"
+                    "New_Candle",
+                    "PetrolLighter"
                 ],
                 "RadiusOutdoorDay": 0.0,
                 "RadiusOutdoorNight": 40.0,
@@ -181,11 +182,11 @@
                     "SmallStone"
                 ],
                 "Parameters": {
+                    "ThrowConditionTargetInWater": 1.0,
+                    "TargetBleedingChancePercent": 5.0,
                     "TargetStunChancePercent": 50.0,
                     "TargetShockDamage": 20.0,
                     "TargetHealthDamage": 5.0,
-                    "TargetBleedingChancePercent": 5.0,
-                    "ThrowConditionTargetInWater": 1.0,
                     "ThrowConditionCooldownSeconds": 5.0
                 }
             },
@@ -276,11 +277,11 @@
                 ],
                 "Parameters": {
                     "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
+                    "TargetBleedingChancePercent": 5.0,
                     "TargetStunChancePercent": 50.0,
                     "ThrowConditionGroundTargetDistanceMin": 0.5,
                     "TargetShockDamage": 20.0,
                     "TargetHealthDamage": 5.0,
-                    "TargetBleedingChancePercent": 5.0,
                     "ThrowConditionCooldownSeconds": 5.0
                 }
             },
@@ -380,27 +381,28 @@
         },
         "BreakingDoorsRestrictedDoors": {
             "all": {
-                "DNA_Lockout_OneWayDoor": [],
+                "DNA_Lockout_ColourBase": [],
+                "Jmc_Security_Door_Carrier": [],
+                "DNA_Strongroom_Open_Base": [],
+                "land_bunker_door_area04": [],
+                "Land_KlimaX_T3Door": [],
+                "DNA_Door_NoLock_ColourBase": [],
+                "Land_WarheadStorage_Main": [],
+                "DNA_WarpDoor_NoLock": [],
                 "Jmc_Security_Door": [],
                 "DNA_Lockout_Dbl_ColourBase": [],
                 "land_bunker_entrance": [],
                 "land_bunker_entrance1": [],
                 "land_bunker_entrance2": [],
-                "DNA_Lockout_ColourBase": [],
+                "ContainerLockedBase": [],
+                "Land_KlimaX_T2Door": [],
                 "DNA_Strongroom_ColourBase": [],
-                "Jmc_Security_Door_Carrier": [],
                 "land_bunker_door_base": [],
-                "Land_KlimaX_T3Door": [],
                 "EVG_KeycardDoor": [],
-                "DNA_Strongroom_Open_Base": [],
-                "land_bunker_door_area04": [],
-                "DNA_WarpDoor_NoLock": [],
+                "DNA_Lockout_OneWayDoor": [],
                 "DNA_Door_NoLock_Dbl_ColourBase": [],
                 "Land_KlimaX_T1Door": [],
-                "DNA_LockoutSteel_ColourBase": [],
-                "Land_KlimaX_T2Door": [],
-                "DNA_Door_NoLock_ColourBase": [],
-                "Land_WarheadStorage_Main": []
+                "DNA_LockoutSteel_ColourBase": []
             }
         },
         "BreakingDoorsDestroyAfterOpenChancePercent": {
@@ -519,8 +521,14 @@
         "SmellsHandlerIsActive": {
             "all": 1
         },
-        "SmellsSphereRadius": {
-            "all": 2.0
+        "SmellsSphereRadiusInCalmMode": {
+            "all": 1.5
+        },
+        "SmellsSphereRadiusInSearchMode": {
+            "all": 3.0
+        },
+        "SmellsChaseMultiplier": {
+            "all": 0.6000000238418579
         },
         "SmellsAllowStealthKills": {
             "all": 1
@@ -601,7 +609,7 @@
             "all": 0.5
         },
         "InjuryHandlerInjuredBothArmsPainMultiplier": {
-            "all": 0.0
+            "all": 0.20000000298023225
         },
         "InjuryHandlerInjuredOneArmBleedingChanceMultiplier": {
             "all": 0.5
@@ -797,6 +805,9 @@
         "ReactWeaponShotNoise": {
             "all": 1.0
         },
+        "ReactFriendlyWeaponShotNoise": {
+            "all": 0.0
+        },
         "ReactFootstepsJogDayNoise": {
             "all": 1.0
         },
@@ -813,6 +824,12 @@
             "all": 1.0
         },
         "ReactFootstepsSprintNightNoise": {
+            "all": 1.0
+        },
+        "ReactHorseHoofstepsDayNoise": {
+            "all": 1.0
+        },
+        "ReactHorseHoofstepsNightNoise": {
             "all": 1.0
         },
         "ReactDoorsDayNoise": {
@@ -958,11 +975,23 @@
             "mediumstr": 1.2999999523162842,
             "lowstr": 1.2000000476837159
         },
+        "DamageToPlayerInBlockHealthMultiplier": {
+            "all": 0.6000000238418579,
+            "highstr": 0.699999988079071,
+            "mediumstr": 0.6499999761581421,
+            "lowstr": 0.6000000238418579
+        },
         "DamageToPlayerShockMultiplier": {
             "all": 1.2000000476837159,
             "highstr": 1.399999976158142,
             "mediumstr": 1.2999999523162842,
             "lowstr": 1.2000000476837159
+        },
+        "DamageToPlayerInBlockShockMultiplier": {
+            "all": 0.6000000238418579,
+            "highstr": 0.699999988079071,
+            "mediumstr": 0.6499999761581421,
+            "lowstr": 0.6000000238418579
         },
         "DamageToPlayerStaminaPercent": {
             "all": 12.0,
@@ -970,7 +999,16 @@
             "mediumstr": 16.0,
             "lowstr": 12.0
         },
+        "DamageToPlayerInBlockStaminaPercent": {
+            "all": 6.0,
+            "highstr": 10.0,
+            "mediumstr": 8.0,
+            "lowstr": 6.0
+        },
         "DamageToPlayerBloodPercent": {
+            "all": 0.0
+        },
+        "DamageToPlayerInBlockBloodPercent": {
             "all": 0.0
         },
         "DamageToPlayerBleedingHandlerIsActive": {
@@ -981,27 +1019,6 @@
             "highstr": 16.0,
             "mediumstr": 13.0,
             "lowstr": 10.0
-        },
-        "DamageToPlayerInBlockHealthMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
-        },
-        "DamageToPlayerInBlockShockMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
-        },
-        "DamageToPlayerInBlockStaminaPercent": {
-            "all": 6.0,
-            "highstr": 10.0,
-            "mediumstr": 8.0,
-            "lowstr": 6.0
-        },
-        "DamageToPlayerInBlockBloodPercent": {
-            "all": 0.0
         },
         "DamageToPlayerInBlockBleedingChancePercent": {
             "all": 5.0,
@@ -1042,7 +1059,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ],
             "all": [],
@@ -1054,18 +1072,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
-                }
-            ],
-            "mediumstr": [
-                {
-                    "AgentId": 64,
-                    "AddChance": 15.0,
-                    "AddChanceInBlock": 7.5,
-                    "AddAmount": 10.0,
-                    "AddAmountInBlock": 5.0,
-                    "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ],
             "lowstr": [
@@ -1076,7 +1084,20 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
+                }
+            ],
+            "mediumstr": [
+                {
+                    "AgentId": 64,
+                    "AddChance": 15.0,
+                    "AddChanceInBlock": 7.5,
+                    "AddAmount": 10.0,
+                    "AddAmountInBlock": 5.0,
+                    "AddAmountNoMoreThan": 50.0,
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ]
         },
@@ -1090,71 +1111,71 @@
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
             "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "lowstr": 1.2000000476837159,
+            "mediumstr": 1.2999999523162842
         },
         "PainToPlayerHeadInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
             "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "lowstr": 0.6000000238418579,
+            "mediumstr": 0.6499999761581421
         },
         "PainToPlayerArmsMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
             "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "lowstr": 1.2000000476837159,
+            "mediumstr": 1.2999999523162842
         },
         "PainToPlayerArmsInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
             "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "lowstr": 0.6000000238418579,
+            "mediumstr": 0.6499999761581421
         },
         "PainToPlayerArmsDisarmMultiplier": {
             "all": 0.30000001192092898,
             "SurvivorBase": 0.30000001192092898,
             "highstr": 0.5,
-            "mediumstr": 0.4000000059604645,
-            "lowstr": 0.30000001192092898
+            "lowstr": 0.30000001192092898,
+            "mediumstr": 0.4000000059604645
         },
         "PainToPlayerArmsInBlockDisarmMultiplier": {
             "all": 0.15000000596046449,
             "SurvivorBase": 0.15000000596046449,
             "highstr": 0.25,
-            "mediumstr": 0.20000000298023225,
-            "lowstr": 0.15000000596046449
+            "lowstr": 0.15000000596046449,
+            "mediumstr": 0.20000000298023225
         },
         "PainToPlayerLegsMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
             "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "lowstr": 1.2000000476837159,
+            "mediumstr": 1.2999999523162842
         },
         "PainToPlayerLegsInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
             "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "lowstr": 0.6000000238418579,
+            "mediumstr": 0.6499999761581421
         },
         "PainToPlayerTorsoMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
             "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "lowstr": 1.2000000476837159,
+            "mediumstr": 1.2999999523162842
         },
         "PainToPlayerTorsoInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
             "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "lowstr": 0.6000000238418579,
+            "mediumstr": 0.6499999761581421
         },
         "PainToPlayerLimbsBreakChancesMultiplier": {
             "all": 1.0
@@ -1234,6 +1255,9 @@
         "DamageToZombieShockToStunCumulativeDamage": {
             "all": 1
         },
+        "DamageToZombieShockToStunCumulativeDamageTimeFrameSeconds": {
+            "all": 0.10000000149011612
+        },
         "DamageToZombieWeaponsMultipliers": {
             "all": {
                 "all": 1.0
@@ -1292,9 +1316,9 @@
         },
         "ResistContaminatedEffect": {
             "all": 0,
-            "ZmbM_NBC_Grey": 1,
             "SurvivorBase": 0,
             "ZmbM_Mummy": 1,
+            "ZmbM_NBC_Grey": 1,
             "ZmbM_NBC_Yellow": 1
         },
         "AllowCrawling": {
@@ -1449,15 +1473,15 @@
             "all": 0.8999999761581421,
             "SurvivorBase": 1.100000023841858,
             "highstr": 1.100000023841858,
-            "mediumstr": 1.0,
-            "lowstr": 0.8999999761581421
+            "lowstr": 0.8999999761581421,
+            "mediumstr": 1.0
         },
         "ThrowingProjectilesHandlerVehiclesDamageMultiplier": {
             "all": 1.7999999523162842,
             "SurvivorBase": 2.200000047683716,
             "highstr": 2.200000047683716,
-            "mediumstr": 2.0,
-            "lowstr": 1.7999999523162842
+            "lowstr": 1.7999999523162842,
+            "mediumstr": 2.0
         },
         "ThrowingProjectilesHandlerProjectilesList": {
             "police": [
@@ -1473,9 +1497,13 @@
                 "GarbageIfPlayerOnObstacle",
                 "IndustrialProjectile"
             ],
-            "villagers": [
+            "prisoners": [
                 "GarbageIfPlayerOnObstacle",
-                "VillagersProjectile"
+                "GarbageIfPlayerNonObstacle"
+            ],
+            "fishermen": [
+                "GarbageIfPlayerOnObstacle",
+                "FishermenProjectile"
             ],
             "city": [
                 "GarbageIfPlayerOnObstacle",
@@ -1485,25 +1513,21 @@
                 "GarbageIfPlayerOnObstacle",
                 "FirefightersProjectile"
             ],
-            "medics": [
-                "GarbageIfPlayerOnObstacle",
-                "MedicsProjectile"
-            ],
-            "fishermen": [
-                "GarbageIfPlayerOnObstacle",
-                "FishermenProjectile"
-            ],
             "hunters": [
                 "GarbageIfPlayerOnObstacle",
                 "HuntersProjectile"
             ],
+            "villagers": [
+                "GarbageIfPlayerOnObstacle",
+                "VillagersProjectile"
+            ],
+            "medics": [
+                "GarbageIfPlayerOnObstacle",
+                "MedicsProjectile"
+            ],
             "military": [
                 "GarbageIfPlayerOnObstacle",
                 "MilitaryProjectile"
-            ],
-            "prisoners": [
-                "GarbageIfPlayerOnObstacle",
-                "GarbageIfPlayerNonObstacle"
             ]
         },
         "RangeAttacksHandlerIsActive": {
@@ -1549,7 +1573,8 @@
             "land_bunker_door_area04",
             "Land_WarheadStorage_Main",
             "Jmc_Security_Door",
-            "Jmc_Security_Door_Carrier"
+            "Jmc_Security_Door_Carrier",
+            "ContainerLockedBase"
         ],
         "DisableVanillaDoorNoiseSystem": 1,
         "OverrideGetHitComponentChances": 1,
@@ -1559,11 +1584,13 @@
         "ShowPainBlur": 1,
         "ShowMedicationInfo": 1,
         "PainHealingRatePerSecondPercent": 0.10000000149011612,
-        "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
+        "HealthDrainWithCriticalPainLimbPerSecondPercent": 0.15000000596046449,
+        "HealthDrainWithRedPainLimbPerSecondPercent": 0.0,
         "VehicleCrashPainMultiplier": 1.0,
         "VehicleCollisionsPainMultiplier": 1.0,
         "FallPainMultiplier": 1.0,
         "ExplosionsPainMultiplier": 1.0,
+        "FireDamagePainMultiplier": 1.0,
         "UnconsciousWhenOverPainedHeadReceivingHits": 1,
         "CrouchWhenOverPainedTorsoReceivingHits": 1,
         "ArmsLowerWhenAimingWithPainedArms": 1,
@@ -1585,6 +1612,7 @@
         "MovementCoordinationImpairmentWhenHeadReceivingHits": 1,
         "PainArmsWhenHitWithoutGloves": 1,
         "ShockIfRunsWithPainedLegs": 1,
+        "ShockIfRunsWithPainedArms": 1,
         "ShockIfAttackingWithPainedArms": 1,
         "LimbsBreakSystemIsActive": 1,
         "LimbsBreakPainThresholdPercent": 30.0,
@@ -1600,6 +1628,8 @@
         "ArmsDeepWoundDurationSeconds": 1800.0,
         "LegsDeepWoundDurationSeconds": 1800.0,
         "TorsoDeepWoundDurationSeconds": 1800.0,
+        "LimbsDeepWoundConsciousBleedRateMultiplier": 1.0,
+        "LimbsDeepWoundUnconsciousBleedRateMultiplier": 1.0,
         "LimbsDeepWoundVanillaCutBleedRateMultiplier": 0.10000000149011612,
         "LimbsDeepWoundFromFalls": 1,
         "LegsDeepWoundFromTraps": 1,
@@ -1641,7 +1671,7 @@
             }
         },
         "CollisionsSoundThreshold": {
-            "all": 30.0
+            "all": 50.0
         },
         "CollisionsSpeedReductionMultiplier": {
             "all": 1.0
